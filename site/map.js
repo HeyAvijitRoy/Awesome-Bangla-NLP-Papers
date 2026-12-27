@@ -114,7 +114,7 @@
     if (i < 0) { tip.hidden = true; return; }
     const n = N[i];
     const best = [...adj[i]].sort((a, b) => b[1] - a[1]).slice(0, 3).map((e) => esc(N[e[0]][0]));
-    tip.innerHTML = `<b>${esc(n[0])}</b><span>${n[2]} paper${n[2] === 1 ? "" : "s"}${n[4] ? `, ${n[4] === n[5] ? n[4] : `${n[4]} to ${n[5]}`}` : ""}</span>
+    tip.innerHTML = `<b>${esc(n[0])}</b>${n._ambiguous ? `<span>${esc(n._detail)}</span>` : ""}<span>${n[2]} paper${n[2] === 1 ? "" : "s"}${n[4] ? `, ${n[4] === n[5] ? n[4] : `${n[4]} to ${n[5]}`}` : ""}</span>
       <span>${n[3] >= 0 ? `Mostly ${esc(T[n[3]].toLowerCase())}` : ""}</span>${best.length ? `<span>Writes most with ${best.join(", ")}</span>` : ""}
       ${i === picked ? `<span class="tip-a"><a href="author/${encodeURIComponent(n[1])}.html">Open page</a><button type="button" data-from="${i}">Start a connection here</button></span>` : ""}`;
     tip.hidden = false;
@@ -177,7 +177,7 @@
   const pick = { fa: -1, fb: -1 };
   function choose(id, i) {
     pick[id] = i;
-    $(id).value = N[i][0];
+    $(id).value = N[i][0] + (N[i]._ambiguous ? ` (${N[i]._detail})` : "");
     shut(id);
     if (pick.fa >= 0 && pick.fb >= 0) connect();
     else { picked = i; path = []; if (N[i].length > 7) { frame([i, ...adj[i].map((e) => e[0])]); card(i); } }
@@ -190,7 +190,7 @@
       const w = fold(inp.value).split(/\s+/).filter(Boolean);
       opts = w.length ? N.map((_, i) => i).filter((i) => w.every((x) => N[i]._f.includes(x))).slice(0, 7) : [];
       cur = 0;
-      ul.innerHTML = opts.map((i, j) => `<li role="option" data-i="${i}" aria-selected="${j === cur}">${esc(N[i][0])}<small>${N[i][2]}</small></li>`).join("");
+      ul.innerHTML = opts.map((i, j) => `<li role="option" data-i="${i}" aria-selected="${j === cur}">${esc(N[i][0])}${N[i]._ambiguous ? ` <small>${esc(N[i]._detail)}</small>` : ""}<small>${N[i][2]}</small></li>`).join("");
       ul.hidden = !opts.length; inp.setAttribute("aria-expanded", String(!!opts.length));
     };
     inp.addEventListener("input", () => { pick[id] = -1; list(); });
@@ -236,8 +236,8 @@
       r.forEach((i, j) => {
         const s = el.querySelector(`[data-hop="${j}"]`);
         if (!s) return;
-        const x = N[r[j - 1]][0], y = N[i][0];
-        const both = P.filter((p) => p.role !== "passing" && p.a.length <= 40 && p.a.includes(x) && p.a.includes(y)).sort((p, q) => q.cited - p.cited);
+        const x = N[r[j - 1]][1], y = N[i][1];
+        const both = P.filter((p) => p.role !== "passing" && p.a.length <= 40 && (p.ai || p.a.map(ABN.slug)).includes(x) && (p.ai || p.a.map(ABN.slug)).includes(y)).sort((p, q) => q.cited - p.cited);
         if (both.length) s.innerHTML = `wrote <a href="paper/${esc(both[0].k)}.html">${esc(both[0].t)}</a>${both.length > 1 ? ` and ${both.length - 1} more` : ""} with`;
       });
     });
@@ -255,7 +255,7 @@
   // ------------------------------------------------------------ start
   fetch(`people.json?v=${V}`).then((r) => r.json()).then((d) => {
     N = d.nodes; T = d.topics;
-    N.forEach((n) => { n._f = fold(n[0]); });
+    ABN.identifyPeople(d);
     adj = N.map(() => []);
     d.edges.forEach(([a, b, w]) => { adj[a].push([b, w]); adj[b].push([a, w]); });
     adj.forEach((l) => l.sort((x, y) => y[1] - x[1]));
@@ -272,7 +272,7 @@
     new ResizeObserver(size).observe(box);
     size();
     if (document.fonts) document.fonts.ready.then(redraw);
-    const h = new URLSearchParams(location.hash.slice(1)), find = (s) => N.findIndex((n) => n[1] === s);
+    const h = new URLSearchParams(location.hash.slice(1)), find = (s) => N.findIndex((n) => n[1] === s || (d.aliases?.[s]?.length === 1 && n[1] === d.aliases[s][0]));
     const a = find(h.get("a")), b = find(h.get("b"));
     if (a >= 0) choose("fa", a);
     if (b >= 0) choose("fb", b);

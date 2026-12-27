@@ -200,5 +200,16 @@ window.ABN = (() => {
   const here = document.querySelector('.sections [aria-current="page"]');
   if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.offsetLeft - 60;
 
-  return { group, bindGroups, chips, popular, esc, fold, slug, toast, copy, download, saved, save, badge };
+  // The same display name can belong to multiple author profiles.
+  function identifyPeople(data) {
+    const counts = new Map();
+    for (const n of data.nodes) counts.set(fold(n[0]), (counts.get(fold(n[0])) || 0) + 1);
+    for (const n of data.nodes) {
+      const p = data.profiles?.[n[1]] || {};
+      n._detail = p.orcid ? `ORCID ${p.orcid}` : p.openalex?.length ? `OpenAlex ${p.openalex.join(", ")}` : "Unresolved name";
+      n._ambiguous = counts.get(fold(n[0])) > 1;
+      n._f = fold(`${n[0]} ${n._detail}`);
+    }
+  }
+  return { group, bindGroups, chips, popular, esc, fold, slug, identifyPeople, toast, copy, download, saved, save, badge };
 })();

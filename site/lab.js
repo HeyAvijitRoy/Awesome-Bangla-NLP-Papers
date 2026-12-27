@@ -186,7 +186,7 @@
     const d = new Date();
     $("raised").innerHTML = `<div class="rz"><div class="rz-l"><p class="rz-m">${thisMonth ? `Raised for ${MONTHS[d.getMonth()]} ${d.getFullYear()}` : "Raised by you"}</p>
         <h3><a href="paper/${esc(r.k)}.html">${esc(r.t)}</a></h3>
-        <p class="rz-a">${r.a.slice(0, 4).map((a) => `<a href="author/${encodeURIComponent(ABN.slug(a))}.html">${esc(a)}</a>`).join(", ")}${r.a.length > 4 ? ` and ${r.a.length - 4} more` : ""}, ${r.y}</p>
+        <p class="rz-a">${r.a.slice(0, 4).map((a, i) => `<a href="author/${encodeURIComponent((r.ai?.[i] || ABN.slug(a)))}.html">${esc(a)}</a>`).join(", ")}${r.a.length > 4 ? ` and ${r.a.length - 4} more` : ""}, ${r.y}</p>
         <p class="rz-t">${esc(r.task)}</p>
         <p class="pg-note">${r.cited ? `Cited by ${r.cited} here now, so it is coming back to life.` : `We found no paper in this list that cites it${r.n ? `, and only ${r.n} anywhere else` : ", or anywhere else"}.`}</p></div>
       <div class="rz-s"><span>Score to beat, from ${r.y}</span><b>${esc(r.score)}</b><span>${esc(r.what)}</span></div></div>

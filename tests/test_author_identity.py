@@ -1,0 +1,178 @@
+"""Offline regression tests for author identities (fictional IDs, not real people)."""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from author_identity import align, extract, match_key, openalex_id, orcid, resolve
+from enrich import record
+
+# Valid checksums on artificial inputs; no claim about registration/ownership.
+O1 = "0000-0000-0000-0001"
+O2 = "0000-0000-0000-001X"
+
+
+def row(name, a=None, o=None, display=None):
+    return {"name": name, "id": a, "orcid": o, "display": display or name}
+
+
+def run(bylines, rows):
+    papers = [{"k": str(i), "a": names[:]} for i, names in enumerate(bylines)]
+    meta = {str(i): {"authorships": r} for i, r in enumerate(rows)}
+    profiles, aliases = resolve(papers, meta)
+    return papers, profiles, aliases
+
+
+class IdentifierTests(unittest.TestCase):
+    def test_orcid_formats_and_checksum(self):
+        self.assertEqual(orcid(" https://orcid.org/" + O1 + " "), O1)
+        self.assertEqual(orcid(O2.lower()), O2)
+        for invalid in (None, 123, "", "0000-0000-0000-0002", "https://example.org/" + O1,
+                        O1 + "/other", "0000-0000-0000-000１"):
+            self.assertIsNone(orcid(invalid), invalid)
+
+    def test_openalex_formats_and_validation(self):
+        self.assertEqual(openalex_id("https://openalex.org/A123"), "A123")
+        self.assertEqual(openalex_id("a123"), "A123")
+        for invalid in (None, "", "W123", "A0", "https://evil.test/A123", "A123?x", "A9999999999", "A5317838346"):
+            self.assertIsNone(openalex_id(invalid))
+
+    def test_enrichment_preserves_order_and_same_name_authorships(self):
+        work = {"id": "https://openalex.org/W1", "authorships": [
+            {"raw_author_name": "Test, Person", "author": {"id": "https://openalex.org/A1", "orcid": O1}},
+            {"raw_author_name": "Person Test", "author": {"id": "A2", "orcid": O2}},
+            {"raw_author_name": "Missing ID", "author": None},
+            None,
+        ]}
+        out = record(work)
+        self.assertEqual(out["a"], ["Person Test", "Missing ID"])
+        self.assertEqual([r["id"] for r in out["authorships"]], ["A1", "A2", None])
+        self.assertEqual([r["orcid"] for r in out["authorships"]], [O1, O2, None])
+
+    def test_missing_metadata(self):
+        self.assertEqual(extract({}), [])
+        self.assertEqual(record({"id": "W1"})["authorships"], [])
+
+
+class AlignmentTests(unittest.TestCase):
+    def test_reordered_byline(self):
+        self.assertEqual([r["id"] for r in align(["Avi Test", "Sam Test"],
+                         [row("Sam Test", "A2"), row("Avi Test", "A1")])], ["A1", "A2"])
+
+    def test_partial_match_without_positional_guess(self):
+        self.assertEqual(align(["Avi Test", "Sam Test"], [row("Wrong Name", "A1"), row("Sam Test", "A2")]),
+                         [{}, row("Sam Test", "A2")])
+
+    def test_ambiguous_reordered_byline(self):
+        self.assertEqual(align(["Same Name"], [row("Same Name", "A1"), row("Same Name", "A2")]), [{}])
+
+    def test_raw_name_takes_precedence(self):
+        self.assertEqual(align(["Different Person"], [row("Raw Author", "A1", O1, "Different Person")]), [{}])
+
+    def test_bengali_distinctions_and_normalization(self):
+        import unicodedata
+        self.assertNotEqual(match_key("রিমা"), match_key("রামা"))
+        self.assertEqual(match_key("নয়ন"), match_key(unicodedata.normalize("NFD", "নয়ন")))
+        self.assertNotEqual(match_key("আ বি"), match_key("আবি"))
+
+    def test_latin_accents_initials(self):
+        self.assertEqual(match_key("A. K. José"), match_key("AK Jose"))
+
+
+class ResolutionTests(unittest.TestCase):
+    def test_same_name_different_orcids(self):
+        p, profiles, older = run([["Same Name"], ["Same Name"]],
+                                 [[row("Same Name", "A1", O1)], [row("Same Name", "A2", O2)]])
+        self.assertNotEqual(p[0]["ai"], p[1]["ai"])
+        self.assertEqual(p[0]["a"], p[1]["a"])
+        self.assertEqual(set(older["same-name"]), set(profiles))
+
+    def test_same_orcid_different_names_and_openalex_ids(self):
+        p, profiles, _ = run([["Sam Test"], ["S Test"]], [[row("Sam Test", "A1", O1)], [row("S Test", "A2", O1)]])
+        self.assertEqual(p[0]["ai"], p[1]["ai"])
+        self.assertEqual(len(profiles), 1)
+        self.assertEqual(next(iter(profiles.values()))["openalex"], ["A1", "A2"])
+
+    def test_openalex_fallback(self):
+        p, _, _ = run([["Sam Test"], ["S Test"], ["Sam Test"]],
+                       [[row("Sam Test", "A1")], [row("S Test", "A1")], [row("Sam Test", "A2")]])
+        self.assertEqual(p[0]["ai"], p[1]["ai"])
+        self.assertNotEqual(p[0]["ai"], p[2]["ai"])
+
+    def test_unambiguous_orcid_propagation_via_same_openalex(self):
+        p, _, older = run([["Sam Test"], ["S Test"]], [[row("Sam Test", "A1", O1)], [row("S Test", "A1")]])
+        self.assertEqual(p[0]["ai"], p[1]["ai"])
+        self.assertEqual(older["id-openalex-a1"], p[0]["ai"])
+
+    def test_conflicting_orcids_never_merge_or_propagate(self):
+        p, profiles, _ = run([["Sam Test"]] * 3,
+            [[row("Sam Test", "A1", O1)], [row("Sam Test", "A1", O2)], [row("Sam Test", "A1")]])
+        self.assertEqual(len(profiles), 3)
+        self.assertTrue(all(x["conflict"] for x in profiles.values()))
+        self.assertIsNone(profiles[p[2]["ai"][0]]["orcid"])
+
+    def test_work_level_orcid_precedence_and_conflict(self):
+        r = dict(row("Sam Test", "A1", O1), raw_orcid=O2)
+        p, profiles, _ = run([["Sam Test"], ["Sam Test"]], [[r], [row("Sam Test", "A1")]])
+        self.assertEqual(profiles[p[0]["ai"][0]]["orcid"], O2)
+        self.assertIsNone(profiles[p[1]["ai"][0]]["orcid"])
+        self.assertTrue(all(profile["conflict"] for profile in profiles.values()))
+
+    def test_multiple_observed_orcids_abstain_without_work_level_id(self):
+        r = dict(row("Sam Test", "A1", O1), observed_orcids=[O1, O2])
+        p, profiles, _ = run([["Sam Test"]], [[r]])
+        self.assertIsNone(profiles[p[0]["ai"][0]]["orcid"])
+        self.assertTrue(profiles[p[0]["ai"][0]]["conflict"])
+
+    def test_special_openalex_ids_do_not_group_unrelated_authors(self):
+        p, profiles, _ = run([["First Name"], ["Other Name"]],
+            [[row("First Name", "A9999999999")], [row("Other Name", "A9999999999")]])
+        self.assertEqual(len(profiles), 2)
+        self.assertNotEqual(p[0]["ai"], p[1]["ai"])
+
+    def test_name_only_not_attached_to_known_identifier(self):
+        p, profiles, _ = run([["Sam Test"]] * 3, [[row("Sam Test", "A1", O1)], [], []])
+        self.assertNotEqual(p[0]["ai"], p[1]["ai"])
+        self.assertEqual(p[1]["ai"], p[2]["ai"])
+        self.assertIsNone(profiles[p[1]["ai"][0]]["orcid"])
+
+    def test_two_homonyms_on_one_paper(self):
+        p, profiles, _ = run([["Same Name", "Same Name"]],
+                             [[row("Same Name", "A1", O1), row("Same Name", "A2", O2)]])
+        self.assertEqual(len(p[0]["a"]), 2)
+        self.assertEqual(len(set(p[0]["ai"])), 2)
+        self.assertEqual(len(profiles), 2)
+
+    def test_same_identity_on_one_paper_deduplicated(self):
+        p, _, _ = run([["Sam Test", "S Test"]], [[row("Sam Test", "A1", O1), row("S Test", "A1", O1)]])
+        self.assertEqual(len(p[0]["a"]), 1)
+
+    def test_invalid_orcid_falls_back_to_openalex(self):
+        p, profiles, _ = run([["Sam Test"]], [[row("Sam Test", "A42", "invalid")]])
+        self.assertEqual(p[0]["ai"], ["id-openalex-a42"])
+        self.assertIsNone(profiles["id-openalex-a42"]["orcid"])
+
+    def test_legacy_name_urls_and_old_cache(self):
+        p, profiles, older = run([["First Last"], ["First Last"], []], [[], [], []])
+        self.assertEqual(p[0]["ai"], ["first-last"])
+        self.assertEqual(p[1]["ai"], p[0]["ai"])
+        self.assertEqual(p[2]["ai"], [])
+        self.assertEqual(older, {})
+        self.assertEqual(len(profiles), 1)
+
+    def test_non_latin_slug_collisions_do_not_merge(self):
+        p, profiles, older = run([["রিমা"], ["রামা"]], [[], []])
+        self.assertEqual(len(profiles), 2)
+        self.assertNotEqual(p[0]["ai"], p[1]["ai"])
+        self.assertEqual(len(older["র-ম"]), 2)
+
+    def test_resolution_order_independent_for_identifiers(self):
+        p, profiles, older = run([["Sam Test"], ["S Test"]], [[row("Sam Test", "A1", O1)], [row("S Test", "A2", O1)]])
+        q, second, aliases = run([["S Test"], ["Sam Test"]], [[row("S Test", "A2", O1)], [row("Sam Test", "A1", O1)]])
+        self.assertEqual(profiles, second)
+        self.assertEqual(older, aliases)
+        self.assertEqual(p[0]["ai"], q[1]["ai"])
+
+
+if __name__ == "__main__":
+    unittest.main()

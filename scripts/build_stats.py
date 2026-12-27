@@ -23,7 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import seo  # noqa: E402
 from build_site import SITE_URL  # noqa: E402
-from people import slug  # noqa: E402
+from author_identity import author_ids, labels  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -469,12 +469,13 @@ def shared_tasks(papers, B):
 
 
 def network(papers):
+    names = labels(papers)
     import networkx as nx
-    count = collections.Counter(a for p in papers for a in p.get("a", []))
+    count = collections.Counter(a for p in papers for a in author_ids(p))
     top = {a for a, _ in count.most_common(90)}
     G = nx.Graph()
     for p in papers:
-        au = [a for a in p.get("a", []) if a in top]
+        au = [a for a in author_ids(p) if a in top]
         for i in range(len(au)):
             for j in range(i + 1, len(au)):
                 w = G.get_edge_data(au[i], au[j], {"weight": 0})["weight"]
@@ -505,8 +506,8 @@ def network(papers):
                  f"stroke-opacity='{0.35 if same else 0.22}' stroke-width='{min(4, 0.8 + d['weight'] * 0.4):.1f}'/>")
     for n in sorted(G, key=lambda n: count[n]):
         x, y = px(n)
-        tip = f"{n}: {count[n]} papers, {G.degree(n)} co-authors among the most active"
-        body += link(f"author/{slug(n)}.html", f"<circle cx='{x:.1f}' cy='{y:.1f}' r='{rad(n):.1f}' fill='{colr(n)}' stroke='{SURFACE}' stroke-width='2' class='node'><title>{esc(tip)}</title></circle>", n)
+        tip = f"{names[n]}: {count[n]} papers, {G.degree(n)} co-authors among the most active"
+        body += link(f"author/{n}.html", f"<circle cx='{x:.1f}' cy='{y:.1f}' r='{rad(n):.1f}' fill='{colr(n)}' stroke='{SURFACE}' stroke-width='2' class='node'><title>{esc(tip)}</title></circle>", names[n])
     # label the most prolific author in each of the larger groups
     labelled = []
     for c in comms[:8]:
@@ -517,33 +518,34 @@ def network(papers):
         r = rad(n)
         anchor = "start" if x < W - 220 else "end"
         dx = r + 6 if anchor == "start" else -(r + 6)
-        wtxt = len(n) * 7.6
+        wtxt = len(names[n]) * 7.6
         box = (x + dx, x + dx + wtxt) if anchor == "start" else (x + dx - wtxt, x + dx)
         if any(box[0] < bx1 + 8 and bx0 < box[1] + 8 and abs(y - ly) < 22 for bx0, bx1, ly in labelled):
             continue
         labelled.append((box[0], box[1], y))
-        body += t(x + dx, y + 4, esc(n), 13, INK, anchor, 700, f"paint-order='stroke' stroke='{PAPER}' stroke-width='5' stroke-linejoin='round'")
-    groups = [{"size": len(c), "lead": max(c, key=lambda n: count[n]),
-               "papers": len({p["k"] for p in papers if set(p.get("a", [])) & set(c)})} for c in comms[:8]]
+        body += t(x + dx, y + 4, esc(names[n]), 13, INK, anchor, 700, f"paint-order='stroke' stroke='{PAPER}' stroke-width='5' stroke-linejoin='round'")
+    groups = [{"size": len(c), "lead": names[max(c, key=lambda n: count[n])],
+               "papers": len({p["k"] for p in papers if set(author_ids(p)) & set(c)})} for c in comms[:8]]
     return svg(W, H, body, "Co-author network of the most active authors", "", 900), {"nodes": len(G), "edges": G.number_of_edges(), "groups": groups}
 
 
 def top_authors(papers, B):
-    count = collections.Counter(a for p in papers for a in p.get("a", []))
+    names = labels(papers)
+    count = collections.Counter(a for p in papers for a in author_ids(p))
     years = list(range(2010, B + 1))
     rows = ""
     data = []
     for i, (a, n) in enumerate(count.most_common(10)):
-        per = collections.Counter(p["y"] for p in papers if a in p.get("a", []) and p.get("y"))
+        per = collections.Counter(p["y"] for p in papers if a in author_ids(p) and p.get("y"))
         vals = [per[y] for y in years]
         mx = max(vals + [1])
         sp = smooth([(k * 120 / (len(years) - 1), 26 - 22 * v / mx) for k, v in enumerate(vals)])
         first = min(per) if per else ""
         rows += (f"<li class='st-author'><span class='st-rank'>{i + 1}</span>"
-                 f"<a class='st-name' href='author/{slug(a)}.html'>{esc(a)}</a>"
-                 + svg(122, 28, f"<path d='{sp}' fill='none' stroke='{VIO}' stroke-width='2'/>", f"Papers per year by {a}", "st-spark")
+                 f"<a class='st-name' href='author/{a}.html'>{esc(names[a])}</a>"
+                 + svg(122, 28, f"<path d='{sp}' fill='none' stroke='{VIO}' stroke-width='2'/>", f"Papers per year by {names[a]}", "st-spark")
                  + f"<span class='st-n'>{n}</span></li>")
-        data.append({"author": a, "papers": n, "first": first})
+        data.append({"author": names[a], "id": a, "papers": n, "first": first})
     return f"<ol class='st-authors'>{rows}</ol>", data
 
 
@@ -772,7 +774,7 @@ def build():
     B = last_full_year(papers)
     repos = datasets + models
     years = [p["y"] for p in papers if p.get("y")]
-    authors = {a for p in papers for a in p.get("a", [])}
+    authors = {a for p in papers for a in author_ids(p)}
     cnt = collections.Counter(years)
     growth = (cnt[B] - cnt[B - 1]) / max(1, cnt[B - 1])
     recent = sum(v for y, v in cnt.items() if y >= B - 4) / max(1, len(years))

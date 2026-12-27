@@ -91,18 +91,11 @@ def wid(url: str) -> str:
 
 
 def record(w: dict) -> dict:
-    names = []
-    for x in w.get("authorships") or []:
-        n = " ".join((x.get("raw_author_name") or x["author"].get("display_name") or "").split())
-        if n.count(",") == 1:
-            last, first = [t.strip() for t in n.split(",")]
-            n = f"{first} {last}".strip()
-        if n.isupper():
-            n = n.title()
-        if n and n not in names:
-            names.append(n)
+    from author_identity import extract
+    authorships = extract(w)
+    names = list(dict.fromkeys(r["name"] for r in authorships if r["name"]))
     pdf = next((l["pdf_url"] for l in w.get("locations") or [] if l.get("is_oa") and l.get("pdf_url")), "")
-    return {"id": wid(w["id"]), "a": names, "n": w.get("cited_by_count") or 0,
+    return {"id": wid(w["id"]), "a": names, "authorships": authorships, "n": w.get("cited_by_count") or 0,
             "_refs": [wid(r) for r in w.get("referenced_works") or []], "pdf": pdf}
 
 

@@ -244,8 +244,10 @@ RAISED = [
 ]
 
 
-def lab_data(M, D, Mo, cells, keys, topics, angles, this_year, slug) -> dict:
+def lab_data(M, D, Mo, cells, keys, topics, angles, this_year) -> dict:
     """Everything the page needs apart from papers.json."""
+    from author_identity import author_ids, labels
+    names = labels(M)
     rx = [re.compile(r, re.I) for _, r in angles]
     ok = lambda rs: sorted((r for r in rs if r["role"] == "primary"), key=lambda r: -r["downloads"])
     res = lambda r: [r["id"], r["url"], r["downloads"]]
@@ -255,11 +257,11 @@ def lab_data(M, D, Mo, cells, keys, topics, angles, this_year, slug) -> dict:
     T, ideas = [], []
     for ti, k in enumerate(keys):
         ps = [p for p in focus if p["task"] == k]
-        now = Counter(a for p in ps if (p["y"] or 0) >= this_year - 2 for a in p["a"])
+        now = Counter(a for p in ps if (p["y"] or 0) >= this_year - 2 for a in author_ids(p))
         T.append({"k": k, "n": topics[k][0], "read": [[p["k"], p["t"], p["y"]] for p in rank(ps)[:2]],
                   "data": [res(r) for r in ok([r for r in D if r["task"] == k])[:2]],
                   "models": [res(r) for r in ok([r for r in Mo if r["task"] == ("language_models_representations" if k == "llm_evaluation" else k) and not re.search(r"gguf|onnx|coreml|ct2|quant", r["id"], re.I)])[:2]],
-                  "people": [[a, slug(a), n] for a, n in now.most_common(3)]})
+                  "people": [[names[a], a, n] for a, n in now.most_common(3)]})
         for ai, code in enumerate(ANGLE_CODE):
             idea, c = IDEAS.get(k, {}).get(code), cells[ti][ai]
             if not idea or len(c) > THIN:
@@ -275,7 +277,7 @@ def lab_data(M, D, Mo, cells, keys, topics, angles, this_year, slug) -> dict:
     for k, task, score, what in RAISED:
         p = by.get(k)
         if p:
-            old.append({"k": k, "t": p["t"], "a": p["a"], "y": p["y"], "v": p["v"], "cited": p["cited"], "n": p["n"], "task": task, "score": score, "what": what,
+            old.append({"k": k, "t": p["t"], "a": p["a"], "ai": author_ids(p), "y": p["y"], "v": p["v"], "cited": p["cited"], "n": p["n"], "task": task, "score": score, "what": what,
                         "data": [res(r) for r in ok([r for r in D if r["task"] == p["task"]])[:3]], "topic": p["task"], "tn": topics[p["task"]][0] if p["task"] in topics else ""})
         else:
             print("lab: no paper", k)
