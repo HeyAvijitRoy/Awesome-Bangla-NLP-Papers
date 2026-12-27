@@ -130,9 +130,9 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, re, urllib.request
-          site, key = "https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/", "e84e4000fc13b3e4b2b6a8140537551a"
+          site, key = "https://awesomebanglanlp.org/", "e84e4000fc13b3e4b2b6a8140537551a"
           urls = re.findall(r"<loc>([^<]+)</loc>", urllib.request.urlopen(site + "sitemap.xml").read().decode())
-          body = json.dumps({"host": "sakhadib.github.io", "key": key, "keyLocation": f"{site}{key}.txt", "urlList": urls[:10000]}).encode()
+          body = json.dumps({"host": "awesomebanglanlp.org", "key": key, "keyLocation": f"{site}{key}.txt", "urlList": urls[:10000]}).encode()
           r = urllib.request.urlopen(urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"}))
           print(len(urls), "pages announced, status", r.status)
           PY

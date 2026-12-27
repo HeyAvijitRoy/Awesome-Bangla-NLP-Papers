@@ -8,7 +8,7 @@ body:
     attributes:
       label: Page
       description: The address of the page on the site
-      placeholder: https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/
+      placeholder: https://awesomebanglanlp.org/
     validations:
       required: true
   - type: dropdown

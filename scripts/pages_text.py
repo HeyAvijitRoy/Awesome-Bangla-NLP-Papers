@@ -51,7 +51,7 @@ def static_pages(sh, hero, sec, n) -> None:
              ("people.json", "Every person with their paper counts, and every co-author pair."),
              ("datasets.json", "Bangla datasets on Hugging Face, with task, licence and downloads."),
              ("models.json", "Bangla models on Hugging Face."), ("gaps.json", "The gap map: papers for each topic and angle."), ("stats.json", "Every number on the Stats page.")]
-    base = "https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/"
+    base = "https://awesomebanglanlp.org/"
     main = ('<main class="pg-main pg-read" id="results">'
         + sec("How the list is made", "<ol class='steps'>"
               "<li><b>Collect.</b> On the first of every month a program reads the whole ACL Anthology and searches OpenReview, which also carries papers from arXiv, journals and other conferences. It keeps every paper that names Bangla or Bengali in its title, abstract or venue.</li>"

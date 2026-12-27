@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/">
+  <a href="https://awesomebanglanlp.org/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
       <img alt="Awesome Bangla NLP: the shapla logo and a chart of Bangla NLP papers per year. Papers, datasets and models from the ACL Anthology, OpenReview, arXiv and Hugging Face." src="assets/hero-light.svg" width="100%">
@@ -9,24 +9,24 @@
 
 <p align="center"><!-- BADGES:START -->
   <a href="https://awesome.re"><img alt="Awesome" src="https://awesome.re/badge.svg"></a>
-  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/"><img alt="1573 papers" src="https://img.shields.io/badge/papers-1573-3D33E0?style=flat-square"></a>
+  <a href="https://awesomebanglanlp.org/"><img alt="1573 papers" src="https://img.shields.io/badge/papers-1573-3D33E0?style=flat-square"></a>
   <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/actions/workflows/update.yml"><img alt="Updated 2026-12" src="https://img.shields.io/badge/updated-2026--12-E0306E?style=flat-square"></a>
-  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/"><img alt="Search the website" src="https://img.shields.io/badge/search-website-11142B?style=flat-square"></a>
+  <a href="https://awesomebanglanlp.org/"><img alt="Search the website" src="https://img.shields.io/badge/search-website-11142B?style=flat-square"></a>
   <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/sakhadib/Awesome-Bangla-NLP-Papers?style=flat-square&color=3D33E0"></a>
 <!-- BADGES:END --></p>
 
 <p align="center">
-  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/"><b>Search the papers</b></a>
+  <a href="https://awesomebanglanlp.org/"><b>Search the papers</b></a>
   &nbsp;|&nbsp;
-  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/topics.html">Topic guides</a>
+  <a href="https://awesomebanglanlp.org/topics.html">Topic guides</a>
   &nbsp;|&nbsp;
-  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/people.html">People</a>
+  <a href="https://awesomebanglanlp.org/people.html">People</a>
   &nbsp;|&nbsp;
-  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/map.html">Map</a>
+  <a href="https://awesomebanglanlp.org/map.html">Map</a>
   &nbsp;|&nbsp;
-  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html">Datasets</a>
+  <a href="https://awesomebanglanlp.org/datasets.html">Datasets</a>
   &nbsp;|&nbsp;
-  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html">Models</a>
+  <a href="https://awesomebanglanlp.org/models.html">Models</a>
   &nbsp;|&nbsp;
   <a href="#reuse-the-data">Get the BibTeX</a>
   &nbsp;|&nbsp;
@@ -47,20 +47,20 @@ Looking for prior work in Bangla NLP means searching the ACL Anthology, then Ope
 
 ## What you can do on the website
 
-- **[Search](<https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/>)** every title, abstract and author, then sort by how often other Bangla NLP papers cite a paper.
+- **[Search](<https://awesomebanglanlp.org/>)** every title, abstract and author, then sort by how often other Bangla NLP papers cite a paper.
 - **Open any paper** to see what it cites, who cites it, related papers, its datasets and models, and its BibTeX.
-- **[Start with a topic](<https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/topics.html>):** what to read first, which data and models exist, and who works on it now.
-- **[Find a gap](<https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/topics.html#gaps>):** a table of topics and angles that shows what has barely been studied.
-- **[Visit the lab](<https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/lab.html>)** to pull a lever for a thesis topic, check whether your idea has already been done, or take on a forgotten paper.
-- **[Look up a person](<https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/people.html>)**, or see on the **[map](<https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/map.html>)** how any two researchers are connected through shared papers.
+- **[Start with a topic](<https://awesomebanglanlp.org/topics.html>):** what to read first, which data and models exist, and who works on it now.
+- **[Find a gap](<https://awesomebanglanlp.org/topics.html#gaps>):** a table of topics and angles that shows what has barely been studied.
+- **[Visit the lab](<https://awesomebanglanlp.org/lab.html>)** to pull a lever for a thesis topic, check whether your idea has already been done, or take on a forgotten paper.
+- **[Look up a person](<https://awesomebanglanlp.org/people.html>)**, or see on the **[map](<https://awesomebanglanlp.org/map.html>)** how any two researchers are connected through shared papers.
 - **Save papers** to a reading list and share it as a link.
-- **[Follow new papers](<https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/feed.xml>)** in any feed reader. Every topic has its own feed too.
+- **[Follow new papers](<https://awesomebanglanlp.org/feed.xml>)** in any feed reader. Every topic has its own feed too.
 
 <!-- PAPERS:START -->
 
 ## At a glance
 
-**1573 papers** from 1994 to 2027: 570 from the ACL Anthology and 1003 from other venues and arXiv, found through OpenReview. Last refreshed 2026-12. The [website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/) searches all of them, including abstracts.
+**1573 papers** from 1994 to 2027: 570 from the ACL Anthology and 1003 from other venues and arXiv, found through OpenReview. Last refreshed 2026-12. The [website](https://awesomebanglanlp.org/) searches all of them, including abstracts.
 
 <table>
 <tr>
@@ -1760,7 +1760,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 
 ## Datasets
 
-**946 datasets** on Hugging Face that cover Bangla, with copies and quantized versions folded together. The lists below show the 681 that focus on Bangla, most downloaded first. [Browse all of them on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html).
+**946 datasets** on Hugging Face that cover Bangla, with copies and quantized versions folded together. The lists below show the 681 that focus on Bangla, most downloaded first. [Browse all of them on the website](https://awesomebanglanlp.org/datasets.html).
 
 | Role of Bangla | Datasets |
 | :-- | --: |
@@ -1783,7 +1783,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [shihabmridha/subakko-tts-clean-v2](https://huggingface.co/datasets/shihabmridha/subakko-tts-clean-v2). 1k downloads. SUBAK.KO clean v2 for TTS A cleaned, filtered and word-aligned subset of SUBAK.KO (সুবাক্য) , prepared for tra…
 - [SKNahin/open-large-bengali-asr-data](https://huggingface.co/datasets/SKNahin/open-large-bengali-asr-data). 1k downloads. Open Large Bengali ASR Data This is a collection of publicly available ASR data for Bengali. It contains 5000 …
 - [sustcsenlp/bn\_emotion\_speech\_corpus](https://huggingface.co/datasets/sustcsenlp/bn_emotion_speech_corpus). 1k downloads. SUST BANGLA EMOTIONAL SPEECH CORPUS Dataset Description - Homepage: - Repository: - Paper: SUBESCO PAPER - Lea…
-- [See all 123 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html)
+- [See all 123 on the website](https://awesomebanglanlp.org/datasets.html)
 
 </details>
 
@@ -1802,7 +1802,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [ahmfuad01/CharterBase](https://huggingface.co/datasets/ahmfuad01/CharterBase). 417 downloads. CharterBase: Bangladesh citizen charters, service records and citizen-style questions CharterBase is an open, …
 - [momahadi/bangladesh-legal-qa-dataset](https://huggingface.co/datasets/momahadi/bangladesh-legal-qa-dataset). 362 downloads. Bangladesh Legal QA Dataset: Bangla-English Law and Fine-Tuning The Bangladesh Legal QA Dataset is a bilingual…
 - [omkar334/GlobeAudio-MTEB](https://huggingface.co/datasets/omkar334/GlobeAudio-MTEB). 348 downloads. GlobeAudio for MTEB This repository is a deterministic MTEB conversion of a sample of iNLP-Lab/GlobeAudio at r…
-- [See all 94 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html)
+- [See all 94 on the website](https://awesomebanglanlp.org/datasets.html)
 
 </details>
 
@@ -1821,7 +1821,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [mahbubhimel/TIDE](https://huggingface.co/datasets/mahbubhimel/TIDE). 279 downloads. TIDE: Temporal Document Understanding Benchmark 📄 Paper: Time Present and Time Past: Benchmarking Large Langua…
 - [sifat-febo/banglish\_bench](https://huggingface.co/datasets/sifat-febo/banglish_bench). 229 downloads. BanglishBench A smoke test for Banglish models. It answers one question: did this build break? 700 prompts, 7 …
 - [sijantanvir/BanglaSocialBench](https://huggingface.co/datasets/sijantanvir/BanglaSocialBench). 211 downloads. BanglaSocialBench Paper: BanglaSocialBench: A Benchmark for Evaluating Sociopragmatic and Cultural Alignment o…
-- [See all 67 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html)
+- [See all 67 on the website](https://awesomebanglanlp.org/datasets.html)
 
 </details>
 
@@ -1840,7 +1840,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [nahid-hub/B-CORE-bengali-corpus](https://huggingface.co/datasets/nahid-hub/B-CORE-bengali-corpus). 353 downloads. B-CORE: Bangla Pretraining Corpus B-CORE ( B engali C ontext-aware O ptimized and R efined E ntities) is a lar…
 - [LAYEK-143/BANGLA-BOOK](https://huggingface.co/datasets/LAYEK-143/BANGLA-BOOK). 229 downloads. BANGLA-BOOK Dataset Summary BANGLA-BOOK is a collection of Bengali-language educational PDF documents, compile…
 - [ihumaunkabir/alpaca-gpt4-bangla](https://huggingface.co/datasets/ihumaunkabir/alpaca-gpt4-bangla). 220 downloads. alpaca-gpt4-bangla A Bangla (Bengali) instruction-following dataset for supervised fine-tuning (SFT) of large …
-- [See all 60 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html)
+- [See all 60 on the website](https://awesomebanglanlp.org/datasets.html)
 
 </details>
 
@@ -1859,7 +1859,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [aplycaebous/BdSLIG](https://huggingface.co/datasets/aplycaebous/BdSLIG). 129 downloads. Prompting with Sign Parameters for Low-resource Sign Language Instruction Generation Md Tariquzzaman · Md Farh…
 - [Softsasi/Insight-1-ERP-Analytics-Dataset](https://huggingface.co/datasets/Softsasi/Insight-1-ERP-Analytics-Dataset). 127 downloads. Insight-1-ERP-Analytics-Dataset (Business Analytics ChatML) Part of the Softsasi Enterprise AI Suite ( Neural-…
 - [sayurio/cookpad-scrape-recipes](https://huggingface.co/datasets/sayurio/cookpad-scrape-recipes). 123 downloads. Cookpad India Recipe Archive Request More Scrapes Order Private Scrapes Overview This repository contains a da…
-- [See all 60 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html)
+- [See all 60 on the website](https://awesomebanglanlp.org/datasets.html)
 
 </details>
 
@@ -1878,7 +1878,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [nahid-hub/BLUGE-bengali-news-classification](https://huggingface.co/datasets/nahid-hub/BLUGE-bengali-news-classification). 173 downloads. BLUGE-NCC: Bangla News Classification BLUGE-NCC is a meticulously curated and balanced Bangla News Category Cl…
 - [tsrohit99/banglarhet](https://huggingface.co/datasets/tsrohit99/banglarhet). 122 downloads. BanglaRhet: Bangla Political Speech Rhetoric and Persuasion Dataset This is a mirror of the Zenodo record: htt…
 - [nahid-hub/BLUGE-bengali-nli](https://huggingface.co/datasets/nahid-hub/BLUGE-bengali-nli). 119 downloads. BLUGE-BLI: Bangla NLI BLUGE-BLI is a meticulously cleaned and corrected Bangla Language Inference dataset, one…
-- [See all 40 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html)
+- [See all 40 on the website](https://awesomebanglanlp.org/datasets.html)
 
 </details>
 
@@ -1897,7 +1897,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [ragibhasan/coke\_studio\_bangla\_sentiment](https://huggingface.co/datasets/ragibhasan/coke_studio_bangla_sentiment). 159 downloads. Coke Studio Bangla YouTube Comments Sentiment Dataset A rich collection of 57,592 YouTube comments across 33 s…
 - [Starscream-11813/BanglaBook](https://huggingface.co/datasets/Starscream-11813/BanglaBook). 117 downloads. BᴀɴɢʟᴀBᴏᴏᴋ: A Large-scale Bangla Dataset for Sentiment Analysis from Book Reviews This repository contains the…
 - [ciol-research/Dhoroni](https://huggingface.co/datasets/ciol-research/Dhoroni). 108 downloads. Dhoroni : Exploring Bengali Climate Change and Environmental Views with a Multi-Perspective News Dataset and N…
-- [See all 38 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html)
+- [See all 38 on the website](https://awesomebanglanlp.org/datasets.html)
 
 </details>
 
@@ -1916,7 +1916,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [RaiyanKhaan/Trace-BN](https://huggingface.co/datasets/RaiyanKhaan/Trace-BN). 113 downloads. TRACE-BN: Transferring Bangla-English Tutoring Behavior to a Sub-1B Offline Language Model TRACE-BN is a struc…
 - [haznitrama/conversation-mt-eval-checklist](https://huggingface.co/datasets/haznitrama/conversation-mt-eval-checklist). 106 downloads. Communicative-Goal Checklists for Machine-Translated Conversation Evaluation data of the paper Evaluating Comm…
 - [Hemanth-thunder/english-to-bengali-mt](https://huggingface.co/datasets/Hemanth-thunder/english-to-bengali-mt). 71 downloads. Name English to Bengali Machine Translation Dataset Description - Language(s) (NLP): Bengali,English - License…
-- [See all 35 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html)
+- [See all 35 on the website](https://awesomebanglanlp.org/datasets.html)
 
 </details>
 
@@ -1935,7 +1935,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [aridhasan/BanglaMultiHate](https://huggingface.co/datasets/aridhasan/BanglaMultiHate). 87 downloads. BanglaMultiHate: Multi-task Bangla Hate-speech Dataset The BanglaMultiHate dataset collected public comments f…
 - [Lots-of-LoRAs/task1494\_bengali\_hate\_speech\_classification](https://huggingface.co/datasets/Lots-of-LoRAs/task1494_bengali_hate_speech_classification). 81 downloads. Instructions (https://github.com/allenai/natural-instructions) Task: task1494 bengali hate speech classificati…
 - [musfiqurtuhin/bengali-fake-news](https://huggingface.co/datasets/musfiqurtuhin/bengali-fake-news). 70 downloads. 🇧🇩 Bengali Fake News Detection Dataset 📄 Context Official Novel dataset for the research paper: "Bengali Fake …
-- [See all 34 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html)
+- [See all 34 on the website](https://awesomebanglanlp.org/datasets.html)
 
 </details>
 
@@ -1954,7 +1954,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [irlab-daiict/SqCLIRIL](https://huggingface.co/datasets/irlab-daiict/SqCLIRIL). 128 downloads. language: - hi - gu - bn - kn - en tags: - speech - text - asr - multilingual - indian-languages - cross-lingu…
 - [takitahmid/banglarag-corpus](https://huggingface.co/datasets/takitahmid/banglarag-corpus). 121 downloads. BanglaRAG: corpus, chunks and judged set The retrieval data behind Enhancing Bangla Language Model Reasoning u…
 - [afzal-hosen-mandal/index-of-the-bangladesh-code](https://huggingface.co/datasets/afzal-hosen-mandal/index-of-the-bangladesh-code). 110 downloads. Index of the Bangladesh Code A structured, machine-readable research index of Bangladesh Code legal records. M…
-- [See all 33 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html)
+- [See all 33 on the website](https://awesomebanglanlp.org/datasets.html)
 
 </details>
 
@@ -1973,7 +1973,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [Gritworks/docling-degraded-scan-bench](https://huggingface.co/datasets/Gritworks/docling-degraded-scan-bench). 441 downloads. Degraded-Scan OCR Pairs Results and method: see the degraded-scan OCR benchmark write-up. More free synthetic …
 - [banglagov/Ban-Sign-Sent-9K-V1](https://huggingface.co/datasets/banglagov/Ban-Sign-Sent-9K-V1). 282 downloads. Continuous Bangla Sign Language Dataset 👐 A Rich Multimodal Dataset for Continuous Bangla Sign Language Unders…
 - [bhumika-tewari-282006/assistive-ocr-benchmark-results](https://huggingface.co/datasets/bhumika-tewari-282006/assistive-ocr-benchmark-results). 272 downloads. Assistive OCR — Benchmark Results Real, reproducible benchmark results for the assistive OCR wearable module (…
-- [See all 31 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html)
+- [See all 31 on the website](https://awesomebanglanlp.org/datasets.html)
 
 </details>
 
@@ -1992,7 +1992,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [inanxr/ProjectShobdo](https://huggingface.co/datasets/inanxr/ProjectShobdo). 85 downloads. 📚 ProjectShobdo The Comprehensive Bengali Dictionary Dataset 45,630 Bengali words · Meanings · Etymology · Eng…
 - [nahid-hub/BLUGE-bengali-linguistic-acceptability-paired](https://huggingface.co/datasets/nahid-hub/BLUGE-bengali-linguistic-acceptability-paired). 76 downloads. BLUGE-BCLAP: Bangla Linguistic Acceptability (Paired) BLUGE-BCLAP is a meticulously constructed Bangla Corpus …
 - [kishormorol/banglachhanda](https://huggingface.co/datasets/kishormorol/banglachhanda). 72 downloads. BanglaChhanda — pilot corpus Bangla verse prepared for chhanda (ছন্দ) annotation: syllable structure, foot bou…
-- [See all 30 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html)
+- [See all 30 on the website](https://awesomebanglanlp.org/datasets.html)
 
 </details>
 
@@ -2011,7 +2011,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [webov/saltswap-instruct](https://huggingface.co/datasets/webov/saltswap-instruct). 71 downloads. SaltSwap-Instruct and SaltBench Training data and frozen tests for reading Indian medicine text into an exact …
 - [ryuma007/hishab-synthetic-v4](https://huggingface.co/datasets/ryuma007/hishab-synthetic-v4). 64 downloads. hishab-synthetic-v4 Bangladeshi personal-finance messages (English, Bangla, Banglish, mixed) paired with the s…
 - [ryuma007/hishab-synthetic-v6](https://huggingface.co/datasets/ryuma007/hishab-synthetic-v6). 64 downloads. hishab-synthetic-v6 Bangladeshi personal-finance messages (English, Bangla, Banglish, mixed) paired with the s…
-- [See all 18 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html)
+- [See all 18 on the website](https://awesomebanglanlp.org/datasets.html)
 
 </details>
 
@@ -2041,14 +2041,14 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [appledora/conceptnet5\_bn](https://huggingface.co/datasets/appledora/conceptnet5_bn). 37 downloads. Dataset Description This is a subset of the conceptnet5 dataset. I merely parsed and extracted out my required…
 - [ahnafch01/Bangladesh\_Locations](https://huggingface.co/datasets/ahnafch01/Bangladesh_Locations). 31 downloads. Bangladesh Postcodes Dataset (Bilingual & Structured) A comprehensive, cleaned, and bilingual (English & Bangl…
 - [businesskoro/bangla-ecommerce-product-photo-prompts](https://huggingface.co/datasets/businesskoro/bangla-ecommerce-product-photo-prompts). 30 downloads. Bangla E-commerce Product Photo Prompts Five ready-to-use prompts that turn one plain phone photo of a product…
-- [See all 13 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.html)
+- [See all 13 on the website](https://awesomebanglanlp.org/datasets.html)
 
 </details>
 
 
 ## Models
 
-**1482 models** on Hugging Face that cover Bangla, with copies and quantized versions folded together. The lists below show the 1101 that focus on Bangla, most downloaded first. [Browse all of them on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html).
+**1482 models** on Hugging Face that cover Bangla, with copies and quantized versions folded together. The lists below show the 1101 that focus on Bangla, most downloaded first. [Browse all of them on the website](https://awesomebanglanlp.org/models.html).
 
 | Role of Bangla | Models |
 | :-- | --: |
@@ -2071,7 +2071,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [Tanmoyshome/bn-parler-tts](https://huggingface.co/Tanmoyshome/bn-parler-tts). 977 downloads. Bangla Parler-TTS (fine-tuned from Indic Parler-TTS) Bangla (Bengali) text-to-speech model, fine-tuned from ai…
 - [tanmoyio/wav2vec2-large-xlsr-bengali](https://huggingface.co/tanmoyio/wav2vec2-large-xlsr-bengali). 971 downloads. Wav2Vec2-Large-XLSR-Bengali Fine-tuned facebook/wav2vec2-large-xlsr-53 Bengali using the Bengali ASR training …
 - [EMTIAZZ/bangladeshi-bangla-tts-vits](https://huggingface.co/EMTIAZZ/bangladeshi-bangla-tts-vits). 967 downloads. Bangladeshi Bangla TTS: VITS A single-speaker (female) text-to-speech model for Bangladeshi Bangla, built with…
-- [See all 300 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html)
+- [See all 300 on the website](https://awesomebanglanlp.org/models.html)
 
 </details>
 
@@ -2090,7 +2090,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [Safinul/Bangla-SLM-150M](https://huggingface.co/Safinul/Bangla-SLM-150M). 1k downloads. Bangla-SLM-150M (v1.0 — Step 17,000) Bangla-SLM-150M is a 155.34M-parameter Llama-3-style causal language mode…
 - [csebuetnlp/banglishbert](https://huggingface.co/csebuetnlp/banglishbert). 1k downloads. BanglishBERT This repository contains the pretrained discriminator checkpoint of the model BanglishBERT . This…
 - [mradermacher/Kotha-S3-GGUF](https://huggingface.co/mradermacher/Kotha-S3-GGUF). 890 downloads. About static quants of https://huggingface.co/logicwahid/Kotha-S3 For a convenient overview and download list,…
-- [See all 246 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html)
+- [See all 246 on the website](https://awesomebanglanlp.org/models.html)
 
 </details>
 
@@ -2109,7 +2109,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [Null-Guard/vMAX-Bangla-Gemma3-270m-GGUF](https://huggingface.co/Null-Guard/vMAX-Bangla-Gemma3-270m-GGUF). 505 downloads. 🇧🇩 vMAX — Bangla AI Assistant gemma-3-270m-it · Fine-Tuned · GGUF vMAX is a Bangla-first conversational AI fin…
 - [saiful9379/Bangla\_GPT2](https://huggingface.co/saiful9379/Bangla_GPT2). 501 downloads. Bangla GPT2 model was trained using the Bangla Newspaper dataset. Here we used prothom alo 250mb data for GPT2…
 - [ritog/robi-kobi](https://huggingface.co/ritog/robi-kobi). 313 downloads. Robi Kobi Created by Ritobrata Ghosh A model that writes Bengali poems in the style of Nobel Laureate poet Rab…
-- [See all 134 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html)
+- [See all 134 on the website](https://awesomebanglanlp.org/models.html)
 
 </details>
 
@@ -2128,7 +2128,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [reyazul/BanglaSTEM-T5](https://huggingface.co/reyazul/BanglaSTEM-T5). 38 downloads. This model is the BanglaSTEM translation model, presented in the paper BanglaSTEM: A Parallel Corpus and Term-…
 - [Subhadeepsen1/nllb-200-ben-eng](https://huggingface.co/Subhadeepsen1/nllb-200-ben-eng). 38 downloads. NLLB-200-Distilled-600M Fine-Tuned for Bengali-to-English Translation Fine-tuned checkpoint of facebook/nllb-2…
 - [PlaneJane1996/abhi-ai-isl-gloss-gemma3-4b](https://huggingface.co/PlaneJane1996/abhi-ai-isl-gloss-gemma3-4b). 32 downloads. Abhi AI Rumpa is 24, deaf since birth, and signs Indian Sign Language (ISL). At a government hospital desk in …
-- [See all 55 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html)
+- [See all 55 on the website](https://awesomebanglanlp.org/models.html)
 
 </details>
 
@@ -2147,7 +2147,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [SrothJr/banglamentalBERT-sahajBERT-dapt](https://huggingface.co/SrothJr/banglamentalBERT-sahajBERT-dapt). 34 downloads. banglamentalBERRT on sahajBERT(DAPT) - Depression Severity Detection This is a Domain-Adaptive Pre-Trained (DA…
 - [Dhrubog/indian-smb-intent-classifier](https://huggingface.co/Dhrubog/indian-smb-intent-classifier). 32 downloads. ﻿--- license: apache-2.0 base model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 library name:…
 - [SrothJr/banglamentalBERT-banglaBERT-dapt-classifier](https://huggingface.co/SrothJr/banglamentalBERT-banglaBERT-dapt-classifier). 29 downloads. BanglaBERT DAPT — Bangla Depression Classifier (Sub-component of Multimodal System) Project: Detecting Mental …
-- [See all 54 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html)
+- [See all 54 on the website](https://awesomebanglanlp.org/models.html)
 
 </details>
 
@@ -2166,7 +2166,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [BidyutSaha/bn-math-teacher](https://huggingface.co/BidyutSaha/bn-math-teacher). 80 downloads. bn-math-teacher — Bengali Class-7 Math Teacher (GGUF) Small language models fine-tuned to act as a patient, st…
 - [Privoid-ai/Privoid-Bangla-SSC-Mobile](https://huggingface.co/Privoid-ai/Privoid-Bangla-SSC-Mobile). 68 downloads. Privoid Bangla SSC: Full Bangla AI Tutor Model Privoid-Bangla-SSC-Mobile is the complete, merged version of th…
 - [mdhamidhosen/baamr-math-qwen2.5-1.5b-lora-12k](https://huggingface.co/mdhamidhosen/baamr-math-qwen2.5-1.5b-lora-12k). 54 downloads. BaAMR-Math-12K LoRA adapter — Qwen2.5-1.5B-Instruct A LoRA adapter for Qwen/Qwen2.5-1.5B-Instruct fine-tuned o…
-- [See all 49 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html)
+- [See all 49 on the website](https://awesomebanglanlp.org/models.html)
 
 </details>
 
@@ -2185,7 +2185,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [iamaber/banglatok-bn-bpe-58k](https://huggingface.co/iamaber/banglatok-bn-bpe-58k). 30 downloads. banglatok bn-bpe-58k bn-bpe-58k is a banglatok Version 3 BPE tokenizer (native leading-space pieces, fast unic…
 - [iamaber/banglatok-bn-bpe-28k](https://huggingface.co/iamaber/banglatok-bn-bpe-28k). 27 downloads. banglatok bn-bpe-28k bn-bpe-28k is a banglatok Version 3 BPE tokenizer (native leading-space pieces, fast unic…
 - [kazalbrur/BanglishToBanglaTrsnsliteration](https://huggingface.co/kazalbrur/BanglishToBanglaTrsnsliteration). 25 downloads. BanglishToBanglaTransliteration Model Description: The BanglishToBanglaTransliteration model is designed to tr…
-- [See all 48 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html)
+- [See all 48 on the website](https://awesomebanglanlp.org/models.html)
 
 </details>
 
@@ -2204,7 +2204,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [Sristi101/banglabert-fake-news-distilled](https://huggingface.co/Sristi101/banglabert-fake-news-distilled). 35 downloads. BanglaBERT Fake News Detector (5-Model Ensemble Distilled) A lightweight, production-ready Bangla fake news cl…
 - [ArafatJamil254/banglabert-bengali-counter-speech](https://huggingface.co/ArafatJamil254/banglabert-bengali-counter-speech). 34 downloads. BanglaBERT Bengali counter-speech (BN42) Fine-tuned BanglaBERT for Bengali counter-speech classification (CSC4…
 - [Sristi101/gemma-4-e4b-bangla-fake-news](https://huggingface.co/Sristi101/gemma-4-e4b-bangla-fake-news). 34 downloads. Gemma 4 E4B — Bangla Fake News Detection (LoRA) This repository contains a LoRA adapter fine-tuned from unslot…
-- [See all 48 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html)
+- [See all 48 on the website](https://awesomebanglanlp.org/models.html)
 
 </details>
 
@@ -2223,7 +2223,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [ahs95/banglabert-sentiment-analysis](https://huggingface.co/ahs95/banglabert-sentiment-analysis). 37 downloads. BanglaBERT Fine-tuned for Bangla Sentiment Analysis Model Description This model is a fine-tuned version of cs…
 - [rkd0702/indic-climate-stance-muril](https://huggingface.co/rkd0702/indic-climate-stance-muril). 37 downloads. MuRIL v2 for Climate Change Stance Detection (Hindi & Bengali) Fine-tuned transformer model for automated 3-cl…
 - [Yaditi/indic-climate-stance-xlmr](https://huggingface.co/Yaditi/indic-climate-stance-xlmr). 37 downloads. XLM-RoBERTa Climate Stance Classifier ( xlmr ) Fine-tuned xlm-roberta-base ( XLMRobertaForSequenceClassificati…
-- [See all 43 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html)
+- [See all 43 on the website](https://awesomebanglanlp.org/models.html)
 
 </details>
 
@@ -2242,7 +2242,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [neuropark/sahajBERT-NER](https://huggingface.co/neuropark/sahajBERT-NER). 160 downloads. language: bn tags: - collaborative - bengali - NER license: apache-2.0 datasets: xtreme metrics: - Loss - Accu…
 - [ryuma007/hishab-lfm2.5-1.2b-two-phase-lora-GGUF](https://huggingface.co/ryuma007/hishab-lfm2.5-1.2b-two-phase-lora-GGUF). 112 downloads. hishab-lfm2.5-1.2b-two-phase-lora-GGUF Small on-device model for Hishab , a Bangladeshi personal-finance app. …
 - [sagorsarker/mbert-bengali-ner](https://huggingface.co/sagorsarker/mbert-bengali-ner). 111 downloads. Multi-lingual BERT Bengali Name Entity Recognition mBERT-Bengali-NER is a transformer-based Bengali NER model …
-- [See all 42 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html)
+- [See all 42 on the website](https://awesomebanglanlp.org/models.html)
 
 </details>
 
@@ -2261,7 +2261,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [bengaliAI/badlad-yolov8m-seg](https://huggingface.co/bengaliAI/badlad-yolov8m-seg). 24 downloads. BaDLAD YOLOv8m-seg YOLOv8 medium segmentation model trained on BaDLAD for Bengali document layout analysis. Us…
 - [Stup702/ByT5-Bengali-OCR-Correction](https://huggingface.co/Stup702/ByT5-Bengali-OCR-Correction). 22 downloads. ByT5 Bengali OCR Error Correction This is a fine-tuned google/byt5-small model specifically trained to correct…
 - [snxtyle/chitrapathak-scr-v12-multiscale](https://huggingface.co/snxtyle/chitrapathak-scr-v12-multiscale). 17 downloads. Chitrapathak-2 — SCR V12 (multi-scale) A LoRA adapter for krutrim-ai-labs/Chitrapathak-2 that converts full-pa…
-- [See all 31 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html)
+- [See all 31 on the website](https://awesomebanglanlp.org/models.html)
 
 </details>
 
@@ -2280,7 +2280,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [nahidstaq/bge-m3-bangla](https://huggingface.co/nahidstaq/bge-m3-bangla). 24 downloads. BGE-M3 Bangla Cross-Script Fine-tuned A fine-tuned version of BAAI/bge-m3 optimized for Bangla cross-script se…
 - [munzurul/SPEAKLAR-RAG-1.7B](https://huggingface.co/munzurul/SPEAKLAR-RAG-1.7B). 15 downloads. SPEAKLAR-RAG-1.7B This is a standalone full checkpoint for retrieval-augmented customer-support responses. It …
 - [red1-for-hek/drishti-smart-x1](https://huggingface.co/red1-for-hek/drishti-smart-x1). 15 downloads. Drishti Smart X1 (33B) Web search & synthesis — Part of the DRISHTI multi-expert AI system by red1-for-hek . P…
-- [See all 14 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html)
+- [See all 14 on the website](https://awesomebanglanlp.org/models.html)
 
 </details>
 
@@ -2327,7 +2327,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [ahmedfaiyaz/OkkhorDiffusion-Ekush](https://huggingface.co/ahmedfaiyaz/OkkhorDiffusion-Ekush). 58 downloads. Okkhor Diffusion Okkhor Diffusion is a category of Denoising Diffusion Probabilistic Models designed to genera…
 - [alphaedge-ai/siglip2-so400m-patch16-512-ben-16384](https://huggingface.co/alphaedge-ai/siglip2-so400m-patch16-512-ben-16384). 41 downloads. siglip2-so400m-patch16-512-ben-16384 This model is a 24.29% smaller version of google/siglip2-so400m-patch16-5…
 - [Shaq2/chashibhai-disease-classifiers](https://huggingface.co/Shaq2/chashibhai-disease-classifiers). 39 downloads. ChashiBhAI On-Device Disease Classifiers (suite index) Author: Shaq2 (Shakil Ahmed) Collection: ChashiBhAI on-…
-- [See all 21 on the website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.html)
+- [See all 21 on the website](https://awesomebanglanlp.org/models.html)
 
 </details>
 
@@ -2347,9 +2347,9 @@ Everything here is plain files you can use in your own work.
 | [`results/merged.json`](results/merged.json) | The same labels with the averaged probabilities and each model's vote. |
 | [`results/*.jsonl`](results/) | Raw answers from each decision model, including every probability. |
 
-The website's own files can be fetched from any program: [`papers.json`](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/papers.json), [`people.json`](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/people.json), [`datasets.json`](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/datasets.json), [`models.json`](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/models.json) and [`gaps.json`](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/gaps.json). They are described on [How it works](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/about.html). A fixed snapshot to cite is on [Zenodo](https://doi.org/10.5281/zenodo.25632289).
+The website's own files can be fetched from any program: [`papers.json`](https://awesomebanglanlp.org/papers.json), [`people.json`](https://awesomebanglanlp.org/people.json), [`datasets.json`](https://awesomebanglanlp.org/datasets.json), [`models.json`](https://awesomebanglanlp.org/models.json) and [`gaps.json`](https://awesomebanglanlp.org/gaps.json). They are described on [How it works](https://awesomebanglanlp.org/about.html). A fixed snapshot to cite is on [Zenodo](https://doi.org/10.5281/zenodo.25632289).
 
-On the [website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/), **Download BibTeX** saves just the papers that match your current search and filters.
+On the [website](https://awesomebanglanlp.org/), **Download BibTeX** saves just the papers that match your current search and filters.
 
 ## How the list is made
 

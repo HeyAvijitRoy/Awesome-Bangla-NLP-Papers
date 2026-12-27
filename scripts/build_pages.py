@@ -53,7 +53,7 @@ class Shell:
         up = "../" * path.count("/")
         og = og or title.split(" | ")[0]
         img = "cards/" + (path if up else "page/" + path)[:-5] + ".png"
-        self.cards.append({"title": og, "foot": "sakhadib.github.io/Awesome-Bangla-NLP-Papers", **(card or {"sub": desc.split(". ")[0].rstrip(".") + "."}),
+        self.cards.append({"title": og, "foot": "awesomebanglanlp.org", **(card or {"sub": desc.split(". ")[0].rstrip(".") + "."}),
                            "out": str(SITE / unquote(img))})
         head = seo.put(self.head, seo.block(SITE_URL, path, title, desc, og=og, card=img, kind=kind, tags=tags, ld=ld, index=index))
         head = head.replace(' aria-current="page"', "").replace("Skip to results", "Skip to content")
@@ -573,7 +573,7 @@ def main() -> int:
     for name, title, sub in (("datasets", "Bangla datasets", f"{len(D):,} on Hugging Face, by task, type and licence"),
                              ("models", "Bangla models", f"{len(Mo):,} on Hugging Face, by task, type and licence"),
                              ("stats", "Bangla NLP in numbers", f"Thirty years and {len(M):,} papers, in charts")):
-        sh.cards.append({"title": title, "sub": sub, "big": True, "foot": "sakhadib.github.io/Awesome-Bangla-NLP-Papers", "out": str(SITE / f"cards/page/{name}.png")})
+        sh.cards.append({"title": title, "sub": sub, "big": True, "foot": "awesomebanglanlp.org", "out": str(SITE / f"cards/page/{name}.png")})
     cards.render(sh.cards)
     first_seen = {}
     for b in sorted((BIB_DIR / "new").glob("*.bib")):

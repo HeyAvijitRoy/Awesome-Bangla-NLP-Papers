@@ -27,7 +27,7 @@ BIB_DIR = ROOT / "bibtex"
 RESULTS = ROOT / "results"
 SITE = ROOT / "site"
 README = ROOT / "README.md"
-SITE_URL = "https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/"
+SITE_URL = "https://awesomebanglanlp.org/"
 START, END = "<!-- PAPERS:START -->", "<!-- PAPERS:END -->"
 NEW_SHOWN = 30  # the README lists at most this many new papers; the website has the rest
 
