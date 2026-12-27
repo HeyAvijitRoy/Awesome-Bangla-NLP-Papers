@@ -29,6 +29,8 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
 MODELS_FILE = Path(__file__).resolve().parent / "models.txt"
 BIB = ROOT / "bibtex" / "papers.bib"
+OVERRIDES_FILE = RESULTS / "overrides.json"
+OVERRIDE_FIELDS = ("centrality", "task", "modality", "contributions")
 
 # ---- Gates. Each threshold applies to the probability averaged over models.
 # Yes/no questions: >= YES counts as yes. Between REVIEW_LOW and REVIEW_HIGH
@@ -151,6 +153,41 @@ def merge_paper(key: str, per_model: dict[str, dict]) -> dict:
     }
 
 
+def load_overrides(path: Path = OVERRIDES_FILE) -> dict[str, dict]:
+    """Curated human label overrides keyed by BibTeX key."""
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def apply_overrides(rec: dict, overrides: dict[str, dict]) -> dict:
+    """Apply curated human overrides while keeping raw votes and probabilities intact."""
+    ov = overrides.get(rec["key"])
+    if not ov:
+        return rec
+    applied: dict[str, object] = {}
+    for field in OVERRIDE_FIELDS:
+        if field in ov:
+            applied[field] = ov[field]
+            rec["labels"][field] = ov[field]
+    if not applied:
+        return rec
+    rec["include"] = rec["labels"]["centrality"] != "passing"
+    rec["overridden"] = applied
+    if ov.get("note"):
+        rec["override_note"] = ov["note"]
+    rec["review"] = [
+        reason for reason in rec["review"]
+        if not any(reason.startswith(prefix) for prefix in (
+            ("centrality ",) if "centrality" in applied else (),
+            ("task ", "every model picked a different task") if "task" in applied else (),
+            ("modality ",) if "modality" in applied else (),
+            ("contribution ",) if "contributions" in applied else (),
+        ))
+    ]
+    return rec
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--models", nargs="+", help="model ids to merge (default: scripts/models.txt)")
@@ -177,6 +214,7 @@ def main() -> int:
         all_keys = [k for k in all_keys if k in current]
     print(f"Merging {len(files)} models: " + ", ".join(data))
 
+    overrides = load_overrides()
     merged, missing = [], Counter()
     for key in all_keys:
         per_model = {m: d[key] for m, d in data.items() if key in d}
@@ -186,6 +224,7 @@ def main() -> int:
         rec = merge_paper(key, per_model)
         if len(per_model) < len(data):
             rec["review"].append(f"only {len(per_model)}/{len(data)} models answered")
+        rec = apply_overrides(rec, overrides)
         merged.append(rec)
 
     (folder / "merged.json").write_text(
@@ -216,6 +255,9 @@ def main() -> int:
     print("centrality:", dict(Counter(r["labels"]["centrality"] for r in merged).most_common()))
     print("task:", dict(Counter(r["labels"]["task"] for r in merged).most_common()))
     print(f"{len(flagged)} flagged for review")
+    overridden = sum(1 for r in merged if r.get("overridden"))
+    if overridden:
+        print(f"{overridden} papers have curated human overrides")
     for m, n in missing.items():
         print(f"  note: {m} has no answer for {n} papers")
     print("Wrote results/merged.json, merged.csv, review.csv")
