@@ -1,7 +1,7 @@
 """Conservative author identity resolution using identifiers from OpenAlex.
 
-An ORCID checksum validates syntax, not ownership. Never infer an ORCID
-from a name alone; unresolved names retain a separate provisional profile.
+Preserve canonical name-based profiles unless distinct ORCIDs establish a
+same-name ambiguity. An ORCID checksum validates syntax, not ownership.
 """
 from collections import Counter, defaultdict
 import re
@@ -123,89 +123,111 @@ def collect_claims(matched):
     return claims
 
 
-def identity_for(name, row, show, claims):
-    o, a = explicit_orcid(row), openalex_id(row.get("id"))
-    conflict = len(orcid_claims(row)) > 1 or bool(a and len(claims[a]) > 1)
-    if not o and a and len(claims[a]) == 1:
+def name_group(name, show):
+    """Preserve the existing curated aliases and non-Latin vowel signs."""
+    return match_key(name if has_non_latin_letters(name) else show[name])
+
+
+def name_orcids(papers, matched, show):
+    """Only explicit, aligned ORCIDs can establish a split in a name group."""
+    groups = defaultdict(set)
+    for paper, rows in zip(papers, matched):
+        for name, row in zip(paper["a"], rows):
+            if o := explicit_orcid(row):
+                groups[name_group(name, show)].add(o)
+    return groups
+
+
+def partition_for(row, group_orcids, claims):
+    """Use OpenAlex only to assign an already-established ORCID homonym."""
+    if len(group_orcids) < 2:
+        return None
+    if o := explicit_orcid(row):
+        return o
+    a = openalex_id(row.get("id"))
+    if a and len(claims[a]) == 1:
         o = next(iter(claims[a]))
-    if o:
-        ident = "id-orcid-" + o.lower()
-    elif a:
-        ident = "id-openalex-" + a.lower()
-    else:
-        # Preserve non-Latin distinctions and reserve identifier namespaces.
-        k = match_key(name) if has_non_latin_letters(name) else match_key(show[name])
-        ident = "id-name-" + sha256(k.encode()).hexdigest()[:24]
-    return ident, o, a, conflict
+        if o in group_orcids:
+            return o
+    # Do not guess which confirmed homonym owns an unresolved authorship.
+    return None
 
 
-def add_profile(name, row, show, claims, profiles, forms, legacy):
-    ident, o, a, conflict = identity_for(name, row, show, claims)
-    profile = profiles.setdefault(ident, {"orcid": o, "openalex": [], "conflict": False, "name": ""})
+def add_profile(name, row, show, groups, claims, records, legacy):
+    group = name_group(name, show)
+    group_orcids = groups[group]
+    part = partition_for(row, group_orcids, claims)
+    o = part if len(group_orcids) > 1 else next(iter(group_orcids), None)
+    ident = (group, part)
+    profile, forms = records.setdefault(ident, (
+        {"orcid": o, "openalex": [], "conflict": False, "name": "",
+         "name_only": False, "unresolved": len(group_orcids) > 1 and part is None}, Counter()))
+    a = openalex_id(row.get("id"))
     if a and a not in profile["openalex"]:
         profile["openalex"].append(a)
-    profile["conflict"] |= conflict
-    display = tidy(name)
-    if not (o or a) and name.isascii():
-        display = show[name]
-    forms[ident][display] += 1
-    for old in (slug(name), slug(show[name])):
+    profile["conflict"] |= len(orcid_claims(row)) > 1 or bool(a and len(claims[a]) > 1)
+    profile["name_only"] |= not bool(explicit_orcid(row))
+    display = tidy(name) if has_non_latin_letters(name) else show[name]
+    forms[display] += 1
+    for old in (slug(name), slug(show[name]), slug(display)):
         legacy[old].add(ident)
     return ident
 
 
-def collect_profiles(papers, matched, show, claims):
-    profiles, forms, legacy = {}, defaultdict(Counter), defaultdict(set)
+def collect_profiles(papers, matched, show, groups, claims):
+    records, legacy = {}, defaultdict(set)
     for paper, rows in zip(papers, matched):
-        ids, names = [], []
+        ids = []
         for name, row in zip(paper["a"], rows):
-            ident = add_profile(name, row, show, claims, profiles, forms, legacy)
+            ident = add_profile(name, row, show, groups, claims, records, legacy)
             if ident not in ids:
                 ids.append(ident)
-                names.append(name)
-        paper["ai"], paper["a"] = ids, names
-    for ident, profile in profiles.items():
-        counts = forms[ident]
+        paper["ai"] = ids
+    profiles = {}
+    for ident, (profile, counts) in records.items():
         profile["name"] = min(counts, key=lambda n, counts=counts: (-counts[n], n.casefold(), n))
         profile["openalex"].sort()
+        profiles[ident] = profile
     return profiles, legacy
+
+
+def identity_slug(ident, profile, legacy, repeated_orcids):
+    group, part = ident
+    old = slug(profile["name"])
+    # Name URLs remain primary whenever there is only one possible target.
+    if part is None and not profile["unresolved"] and legacy[old] == {ident} and not old.startswith("id-"):
+        return old
+    suffix = sha256(group.encode()).hexdigest()[:24]
+    if part:
+        base = "id-orcid-" + part.lower()
+        return base + "-" + suffix if repeated_orcids[part] > 1 else base
+    # Genuine homonyms without a reliable assignment, and distinct names
+    # whose transliterated slugs collide, need a separate safe path.
+    return "id-name-" + suffix
 
 
 def retain_legacy_names(papers, profiles, legacy):
-    # Keep existing name URLs when unambiguous; homonyms get a choice page.
-    rename = {}
-    for ident, profile in profiles.items():
-        old = slug(profile["name"])
-        if ident.startswith("id-name-") and not old.startswith("id-") and legacy[old] == {ident}:
-            rename[ident] = old
-    profiles = {rename.get(i, i): profile for i, profile in profiles.items()}
-    legacy = {old: {rename.get(i, i) for i in ids} for old, ids in legacy.items()}
+    repeated_orcids = Counter(part for _, part in profiles if part)
+    rename = {i: identity_slug(i, profile, legacy, repeated_orcids) for i, profile in profiles.items()}
+    profiles = {rename[i]: profile for i, profile in profiles.items()}
+    aliases = {old: {rename[i] for i in ids} for old, ids in legacy.items()}
     for paper in papers:
-        paper["ai"] = [rename.get(i, i) for i in paper["ai"]]
+        paper["ai"] = [rename[i] for i in paper["ai"]]
         paper["a"] = [profiles[i]["name"] for i in paper["ai"]]
-    return profiles, legacy
-
-
-def retain_openalex_aliases(profiles, legacy, claims):
-    # OpenAlex-only URLs survive a later unambiguous ORCID assignment.
-    for ident, profile in profiles.items():
-        if profile["orcid"]:
-            for a in profile["openalex"]:
-                if len(claims[a]) == 1:
-                    legacy.setdefault("id-openalex-" + a.lower(), set()).add(ident)
+    return profiles, {k: sorted(v) for k, v in sorted(aliases.items()) if k not in profiles}
 
 
 def resolve(papers, metadata):
-    """Set parallel display names and stable profile IDs; return profile data.
+    """Keep canonical names together, splitting only on distinct ORCIDs.
 
-    Repeated ORCID wins over differing OpenAlex IDs; contradictory ORCIDs
-    never merge, and a conflicted OpenAlex ID cannot imply an ORCID.
+    OpenAlex IDs provide supporting evidence, not a reason to split a name.
+    For confirmed homonyms, unresolved papers are kept in a separate profile
+    rather than attributed to either identified author by guesswork.
     """
     show = canonical([p["a"] for p in papers])
     matched = [align(p["a"], metadata.get(p.pop("_author_source", p["k"]), {}).get("authorships") or [])
                for p in papers]
     claims = collect_claims(matched)
-    profiles, legacy = collect_profiles(papers, matched, show, claims)
-    profiles, legacy = retain_legacy_names(papers, profiles, legacy)
-    retain_openalex_aliases(profiles, legacy, claims)
-    return profiles, {k: sorted(v) for k, v in sorted(legacy.items()) if k not in profiles}
+    groups = name_orcids(papers, matched, show)
+    profiles, legacy = collect_profiles(papers, matched, show, groups, claims)
+    return retain_legacy_names(papers, profiles, legacy)

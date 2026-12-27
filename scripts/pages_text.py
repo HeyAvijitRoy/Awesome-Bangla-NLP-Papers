@@ -36,7 +36,7 @@ def static_pages(sh, hero, sec, n) -> None:
             '<main class="map-main" id="results"><div class="map-box" id="map-box"><canvas id="map" tabindex="0" aria-label="Map of co-authors. Use the search above for a text answer."></canvas>'
             '<div class="map-tools"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button><button type="button" id="zfit">Fit</button></div>'
             '<div class="map-tip" id="map-tip" hidden></div></div><div class="map-legend" id="map-legend" role="group" aria-label="Main topic"></div>'
-            '<p class="map-note">Color shows the topic a person publishes on most. Papers with more than 40 authors are left out of the lines, because they say little about who works together. ORCID and OpenAlex identifiers help separate people with the same name. Unresolved names and incorrect identifiers can still produce wrong connections.</p></main>',
+            '<p class="map-note">Color shows the topic a person publishes on most. Papers with more than 40 authors are left out of the lines, because they say little about who works together. Names are kept together unless different ORCIDs identify a same-name ambiguity. Unresolved names and incorrect identifiers can still produce wrong connections.</p></main>',
             "map.html", script="map.js", card={"sub": "See who writes with whom, and how two people connect"})
 
     sh.page("list.html", "My reading list | Awesome Bangla NLP", "Papers you saved, ready to share or export as BibTeX.",
@@ -59,7 +59,7 @@ def static_pages(sh, hero, sec, n) -> None:
               "<li><b>Connect.</b> OpenAlex fills in missing authors and says which papers cite which. We add citations found in the reference lists of openly available papers.</li>"
               "<li><b>Publish.</b> The site, the README and every page here are rebuilt from those files.</li></ol>")
         + sec("What can be wrong", "<ul class='steps'><li>Topics and labels come from models, and some are wrong.</li>"
-              "<li>People are matched using ORCID and OpenAlex identifiers when the byline matches. Unresolved names remain provisional, and identifiers can be wrong.</li>"
+              "<li>Names are grouped as before unless two distinct ORCIDs establish a same-name ambiguity. OpenAlex IDs can help assign papers within those ambiguous groups; unresolved authorships are not guessed.</li>"
               "<li>“Cited here” counts only the citations we could find between papers in this list, so the real number can be higher.</li>"
               "<li>A paper that never says Bangla or Bengali in its title or abstract is missing.</li></ul>"
               f"<p>If you spot a mistake, please <a href='{NEW}fix-entry.yml'>tell us</a>. If you would rather not have a page here, use the same form.</p>")

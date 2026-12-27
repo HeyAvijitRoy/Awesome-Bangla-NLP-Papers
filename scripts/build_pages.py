@@ -266,6 +266,8 @@ def strip_abstract(bib: str) -> str:
 
 def profile_card_subtitle(profile: dict, summary: str) -> str:
     """Keep the identity visible even when two shared cards have the same name."""
+    if profile.get("unresolved"):
+        return f"Unresolved name · {summary}"
     if profile.get("orcid"):
         return f'ORCID {profile["orcid"]} · {summary}'
     if profile.get("openalex"):
@@ -312,6 +314,10 @@ def person_papers(ps):
 def profile_note(profile):
     if profile.get("conflict"):
         return "Conflicting identifiers in OpenAlex; this profile needs review."
+    if profile.get("unresolved"):
+        return "Multiple ORCIDs exist for this name; these papers could not be assigned reliably."
+    if profile.get("name_only") and (profile.get("orcid") or profile.get("openalex")):
+        return "Some authorships lack an explicit ORCID and were matched using available metadata; identifiers are supplied by OpenAlex."
     if profile.get("orcid") or profile.get("openalex"):
         return "Identifiers are supplied by OpenAlex and can be wrong."
     return "No matched identifier: this name-based profile may represent more than one person."
@@ -361,6 +367,12 @@ def person_pages(sh: Shell, authors: dict, co: dict, year: int, profiles: dict) 
     return done
 
 
+def legacy_profile_label(profile):
+    if profile.get("unresolved"):
+        return "unresolved name"
+    return profile["orcid"] or ", ".join(profile["openalex"]) or "unresolved name"
+
+
 def legacy_pages(aliases, profiles, authors):
     """Preserve old author URLs without choosing between same-name people."""
     for old, ids in aliases.items():
@@ -370,7 +382,7 @@ def legacy_pages(aliases, profiles, authors):
         # IDs and aliases are generated internally, not arbitrary paths.
         path = SITE / unquote(person_url(old))
         links = "".join(f'<li><a href="{quote(i)}.html">{esc(profiles[i]["name"])}</a> '
-                        f'({esc(profiles[i]["orcid"] or ", ".join(profiles[i]["openalex"]) or "unresolved name")})</li>'
+                        f'({esc(legacy_profile_label(profiles[i]))})</li>'
                         for i in targets)
         redirect = (f'<meta http-equiv="refresh" content="0;url={quote(targets[0])}.html">'
                     if len(targets) == 1 else "")
