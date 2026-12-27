@@ -9,7 +9,7 @@
 
 <p align="center"><!-- BADGES:START -->
   <a href="https://awesome.re"><img alt="Awesome" src="https://awesome.re/badge.svg"></a>
-  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/"><img alt="1571 papers" src="https://img.shields.io/badge/papers-1571-3D33E0?style=flat-square"></a>
+  <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/"><img alt="1573 papers" src="https://img.shields.io/badge/papers-1573-3D33E0?style=flat-square"></a>
   <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/actions/workflows/update.yml"><img alt="Updated 2026-12" src="https://img.shields.io/badge/updated-2026--12-E0306E?style=flat-square"></a>
   <a href="https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/"><img alt="Search the website" src="https://img.shields.io/badge/search-website-11142B?style=flat-square"></a>
   <a href="https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/sakhadib/Awesome-Bangla-NLP-Papers?style=flat-square&color=3D33E0"></a>
@@ -60,7 +60,7 @@ Looking for prior work in Bangla NLP means searching the ACL Anthology, then Ope
 
 ## At a glance
 
-**1571 papers** from 1994 to 2027: 570 from the ACL Anthology and 1001 from other venues and arXiv, found through OpenReview. Last refreshed 2026-12. The [website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/) searches all of them, including abstracts.
+**1573 papers** from 1994 to 2027: 570 from the ACL Anthology and 1003 from other venues and arXiv, found through OpenReview. Last refreshed 2026-12. The [website](https://sakhadib.github.io/Awesome-Bangla-NLP-Papers/) searches all of them, including abstracts.
 
 <table>
 <tr>
@@ -68,7 +68,7 @@ Looking for prior work in Bangla NLP means searching the ACL Anthology, then Ope
 
 | Role of Bangla | Papers |
 | :-- | --: |
-| Main language | 1010 |
+| Main language | 1009 |
 | One of a few languages | 441 |
 | One of many languages | 120 |
 
@@ -91,7 +91,7 @@ Looking for prior work in Bangla NLP means searching the ACL Anthology, then Ope
 | Dataset | 516 |
 | Shared task | 188 |
 | Tool | 118 |
-| Survey | 20 |
+| Survey | 19 |
 
 </td>
 </tr>
@@ -1592,7 +1592,7 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 </details>
 
 <details>
-<summary><b>Language models and representations</b> (46)</summary>
+<summary><b>Language models and representations</b> (45)</summary>
 
 - [ARJUN: A Parameter-Efficient Multi-Objective Pre-Training Framework for Language Models](https://aclanthology.org/2026.findings-emnlp.1877/). Subhadip Maji, Arnab Bhattacharya, *Findings of the Association for Computational Linguistics: EMNLP 2026*, 2026 `Method`
 - [BanglaLlama: LLaMA for Bangla Language](https://aclanthology.org/2026.loreslm-1.7/). Abdullah Khan Zehady et al., *Proceedings of the Second Workshop on Language Models for Low-Resource Languages (LoResLM 2026)*, 2026 `Dataset` `Method` `Evaluation`
@@ -1603,7 +1603,6 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 - [Paramanu: Compact and Competitive Monolingual Language Models for Low-Resource Morphologically Rich Indian Languages](https://aclanthology.org/2026.acl-long.1922/). Mitodru Niyogi, Eric Gaussier, Arnab Bhattacharya, *Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 2026 `Dataset` `Method`
 - [Real or Illusory? Stress-Testing Sparse-Feature Universality and the Matryoshka Hierarchy in Monolingual Indic Small Language Models](https://openreview.net/forum?id=M2z8OGjUcn). *UniReps 2026*, 2026 `Evaluation`
 - [State Tracking vs. Attention in a Morphologically Rich Low-Resource Language: A Controlled Bangla Case Study with Mamba-3](https://aclanthology.org/2026.mrl-1.22/). Sahil al Farib et al., *Proceedings of the 6th Workshop on Multilingual Representation Learning (MRL 2026)*, 2026 `Dataset` `Evaluation`
-- [Structural Silence: When AI Infrastructure Fails the World's Underrepresented Languages (ILA 2026 Poster)](https://openreview.net/forum?id=Zb22RjWkkd). Avijit Roy, Proma Roy, *International Linguistic Association (ILA)*, 2026 `Survey`
 - [TigerCoder: A Novel Suite of LLMs for Code Generation in Bangla](https://aclanthology.org/2026.lrec-1.238/). Nishat Raihan, Antonios Anastasopoulos, Marcos Zampieri, *Proceedings of the Fifteenth Language Resources and Evaluation Conference*, 2026 `Dataset` `Method` `Evaluation`
 - [BanglaByT5: Byte-Level Modelling for Bangla](https://aclanthology.org/2025.findings-emnlp.297/). Pramit Bhattacharyya, Arnab Bhattacharya, *Findings of the Association for Computational Linguistics: EMNLP 2025*, 2025 `Method`
 - [BhashaSetu: Cross-Lingual Knowledge Transfer from High-Resource to Extreme Low-Resource Languages](https://aclanthology.org/2025.ijcnlp-long.115/). Subhadip Maji, Arnab Bhattacharya, *Proceedings of the 14th International Joint Conference on Natural Language Processing and the 4th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics*, 2025 `Method`
@@ -1692,16 +1691,19 @@ Each task opens to its papers, newest first. Tags mark what a paper contributes.
 </details>
 
 <details>
-<summary><b>Other</b> (53)</summary>
+<summary><b>Other</b> (56)</summary>
 
 - [BdSL-SPOTER: A Transformer-Based Framework for Bengali Sign Language Recognition with Cultural Adaptation](https://doi.org/10.1007/978-3-032-14495-9_23). Sayad Ibna Azad, Md. Atiqur Rahman, 2026 `Method`
 - [Bengali Sign Language Recognition Through Hand Pose Estimation Using Multi-branch Spatial-Temporal Attention Model](https://doi.org/10.1007/s42979-026-04990-x). Abu Saleh Musa Miah et al., *SN Computer Science*, 2026 `Dataset` `Method` `Evaluation`
+- [Beyond Omission: Measuring Critical-Information Fulfillment of Large Language Models in Bengali and English](https://arxiv.org/abs/2611.29299). Avijit Roy, *arXiv*, 2026 · [Code](https://github.com/HeyAvijitRoy/multilingual-trustworthiness-study)
 - [BLAD: A Historically Contextualized, Multilingual Dataset of Bangladeshi Legal Acts (1799 to 2025)](https://doi.org/10.48550/arXiv.2607.17111). Adib Sakhawat, *arXiv*, 2026 `Dataset`
 - [Co-designing animated videos to explain large language models and their use in healthcare and research](https://kclpure.kcl.ac.uk/portal/en/publications/182f20eb-cda8-4ca2-9ebc-00d91b43097b). Elizabeth Remfry et al., *Frontiers in Digital Health*, 2026
 - [Edits in the Wild: A Multilingual Benchmark for Localizing On-Device Generative Image Edits on Consumer Platforms](https://aclanthology.org/2026.emnlp-main.1661/). Mohd. Farhan Israk Soumik et al., *Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing*, 2026 `Dataset` `Evaluation`
 - [Findings of the Second Workshop on Challenges in Processing South Asian Languages (CHiPSAL 2026)](https://aclanthology.org/2026.chipsal-1.1/). Kengatharaiyer Sarveswaran et al., *Proceedings of the Second workshop on Challenges in Processing South Asian Languages (CHiPSAL2026)*, 2026 `Survey`
 - [Fine-Grained Visual Aspects in Genre Prediction](https://doi.org/10.1109/TCSS.2025.3591607). Prabir Mondal et al., *IEEE Trans. Comput. Soc. Syst. 2026*, 2026 `Method`
 - [Leveraging Code-Mixed Product Metadata and User Feedback for Personalized Recommendation on Daraz Bangladesh](https://doi.org/10.48550/arXiv.2606.16387). KM Fahim A Bari, Muhammad Abdullah Adnan, Nafis Sadeq, *arXiv*, 2026 `Evaluation`
+- [Measuring the Tokenization Premium: A Cost Audit for Underserved Language Communities](https://arxiv.org/abs/2608.09046). Avijit Roy, Proma Roy, Hrishitva Patel, *IJCAI 2026 Workshop on Language Models for Underserved Communities (LM4UC)*, 2026 · [Code](https://github.com/HeyAvijitRoy/tea-benchmark)
+- [Structural Silence: When AI Infrastructure Fails Speakers of Underrepresented Languages](https://arxiv.org/abs/2608.12278). Avijit Roy, Proma Roy, *arXiv*, 2026
 - [Towards Personalized Bangla Book Recommendation: A Large-Scale Multi-Entity Book Graph Dataset](https://doi.org/10.48550/arXiv.2602.12129). Rahin Arefin Ahmed et al., *arXiv*, 2026 `Dataset` `Evaluation`
 - [When Tutorials Become Infrastructure: Bangla Developer Vlogs, Learning Access, and Precarious Digital Labor in Bangladesh](https://doi.org/10.1145/3811242.3827558). Jannatun Noor et al., *COMPASS 2026*, 2026
 - [A Conceptual Design Framework of GorbhoShongi App for Mental Well-Being Among Bangladeshi Pregnant and Postpartum Women](https://doi.org/10.1007/978-3-031-78561-0_1). Istiaq Ahmed et al., 2025 `Method` `Tool`
