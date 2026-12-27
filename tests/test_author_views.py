@@ -61,6 +61,16 @@ class AuthorViewTests(unittest.TestCase):
         self.assertIn("author/id-openalex-a1.html", html)
         self.assertIn("author/id-openalex-a2.html", html)
 
+    def test_shared_card_subtitle_disambiguates_identified_names(self):
+        summary = "2 Bangla NLP papers in 2025"
+        a = build_pages.profile_card_subtitle({"orcid": "0000-0000-0000-0001", "openalex": ["A1"]}, summary)
+        b = build_pages.profile_card_subtitle({"orcid": "0000-0000-0000-001X", "openalex": ["A2"]}, summary)
+        self.assertNotEqual(a, b)
+        self.assertTrue(a.startswith("ORCID 0000-0000-0000-0001"))
+        self.assertTrue(b.startswith("ORCID 0000-0000-0000-001X"))
+        self.assertEqual(build_pages.profile_card_subtitle({"openalex": ["A1"]}, summary), "OpenAlex A1 · " + summary)
+        self.assertEqual(build_pages.profile_card_subtitle({}, summary), summary)
+
     def test_legacy_urls_redirect_only_when_unambiguous(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

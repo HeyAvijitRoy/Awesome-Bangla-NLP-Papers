@@ -1,7 +1,10 @@
 """Offline regression tests for author identities (fictional IDs, not real people)."""
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from author_identity import align, extract, match_key, openalex_id, orcid, resolve
@@ -52,6 +55,65 @@ class IdentifierTests(unittest.TestCase):
     def test_missing_metadata(self):
         self.assertEqual(extract({}), [])
         self.assertEqual(record({"id": "W1"})["authorships"], [])
+
+
+class RefreshPipelineTests(unittest.TestCase):
+    """Exercise the cache refresh and site builder without a live API quota."""
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+        self.cache = self.root / "openalex.json"
+        (self.root / "papers.bib").write_text(
+            '@article{one,\n title={First work},\n author={Same Name},\n year={2025}\n}\n'
+            '@article{two,\n title={Second work},\n author={Same Name},\n year={2025}\n}\n'
+            '@article{three,\n title={Third work},\n year={2025}\n}\n',
+            encoding="utf-8",
+        )
+        self.old = {"papers": {k: {"id": "W" + str(i), "a": ["Same Name"], "refs": [], "n": 0, "pdf": ""}
+                               for i, k in enumerate(("one", "two", "three"), 1)}, "tried": {}}
+        self.cache.write_text(json.dumps(self.old), encoding="utf-8")
+
+    @staticmethod
+    def work(i, pairs, refs=()):
+        return {"id": f"https://openalex.org/W{i}", "authorships": [
+            {"raw_author_name": "Same Name", "author": {"id": f"https://openalex.org/{a}",
+                                                         "orcid": f"https://orcid.org/{o}"}}
+            for a, o in pairs], "referenced_works": [f"https://openalex.org/W{r}" for r in refs],
+            "cited_by_count": 4, "locations": []}
+
+    def test_refresh_cache_to_site_with_same_name_authors(self):
+        import enrich
+        import build_site
+        works = [self.work(1, [("A1", O1)], [2]), self.work(2, [("A2", O2)]),
+                 self.work(3, [("A1", O1), ("A2", O2)])]
+        with patch.object(enrich, "BIB_DIR", self.root), patch.object(enrich, "OUT", self.cache), \
+             patch.object(enrich, "call", return_value=works) as call, \
+             patch.object(sys, "argv", ["enrich.py", "--no-search"]):
+            self.assertEqual(enrich.main(), 0)
+            self.assertEqual(call.call_count, 1)
+        saved = json.loads(self.cache.read_text())["papers"]
+        self.assertEqual(saved["one"]["refs"], ["two"])
+        self.assertEqual(len(saved["three"]["authorships"]), 2)
+        with patch.object(build_site, "BIB_DIR", self.root), patch.object(build_site, "RESULTS", self.root):
+            meta, papers = build_site.build()
+        by_key = {p["k"]: p for p in papers}
+        self.assertNotEqual(by_key["one"]["ai"], by_key["two"]["ai"])
+        self.assertEqual(by_key["three"]["ai"], by_key["one"]["ai"] + by_key["two"]["ai"])
+        self.assertEqual(by_key["three"]["a"], ["Same Name", "Same Name"])
+        self.assertEqual(len(meta["author_profiles"]), 2)
+        self.assertEqual(by_key["one"]["refs"], ["two"])
+
+    def test_failed_refresh_does_not_overwrite_old_cache(self):
+        import enrich
+        previous_bytes = self.cache.read_bytes()
+        with patch.object(enrich, "BIB_DIR", self.root), patch.object(enrich, "OUT", self.cache), \
+             patch.object(enrich, "call", side_effect=RuntimeError("HTTP 429")), \
+             patch.object(sys, "argv", ["enrich.py", "--no-search"]):
+            with self.assertRaisesRegex(RuntimeError, "429"):
+                enrich.main()
+        self.assertEqual(self.cache.read_bytes(), previous_bytes)
 
 
 class AlignmentTests(unittest.TestCase):

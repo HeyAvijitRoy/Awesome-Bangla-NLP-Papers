@@ -263,6 +263,15 @@ def strip_abstract(bib: str) -> str:
     return re.sub(r"\n\s*abstract\s*=\s*(?:\{.*?\}|\".*?\")\s*,?\s*\n(?=\s*(?:\w+\s*=|\}))", "\n", bib, flags=re.S)
 
 
+def profile_card_subtitle(profile: dict, summary: str) -> str:
+    """Keep the identity visible even when two shared cards have the same name."""
+    if profile.get("orcid"):
+        return f'ORCID {profile["orcid"]} · {summary}'
+    if profile.get("openalex"):
+        return f'OpenAlex {profile["openalex"][0]} · {summary}'
+    return summary
+
+
 def person_pages(sh: Shell, A: dict, co: dict, B: int, profiles: dict) -> list[str]:
     done = []
     names = labels(p for ps in A.values() for p in ps)
@@ -311,7 +320,7 @@ def person_pages(sh: Shell, A: dict, co: dict, B: int, profiles: dict) -> list[s
         sh.page(path, f"{name}: Bangla NLP papers and co-authors | Awesome Bangla NLP", f"{name} has {', '.join(bits)}. See every paper, topic and co-author.", h,
                 f'<main class="pg-main pg-cols" id="results"><div>{left}</div><aside class="pg-side" aria-label="About {esc(name)}">{side}</aside></main>',
                 "people.html", index=len(ps) > 1, og=name, kind="profile",
-                card={"big": True, "sub": bits[0], **({"bars": [ys[y] for y in range(lo, max(B, hi) + 1)], "from": lo, "to": max(B, hi)} if hi - lo > 2 else {"foot": ps[0]["t"]})},
+                card={"big": True, "sub": profile_card_subtitle(profile, bits[0]), **({"bars": [ys[y] for y in range(lo, max(B, hi) + 1)], "from": lo, "to": max(B, hi)} if hi - lo > 2 else {"foot": ps[0]["t"]})},
                 ld=[{"@type": "Person", "@id": SITE_URL + path, "name": name, "url": SITE_URL + path, "knowsAbout": ["Bangla NLP"] + [TOPICS[k][0] for k, _ in t.most_common(4)]},
                     trail(SITE_URL, [("People", "people.html"), (name, path)])])
         if len(ps) > 1:
