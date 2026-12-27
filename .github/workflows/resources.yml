@@ -89,7 +89,7 @@ jobs:
             git commit -m "Update Bangla datasets and models for $(date -u +%Y-%m)"
             git pull --rebase origin main
             # Another run may have saved first: put this one on top of it.
-            git pull --rebase -X theirs origin main
+            git pull --rebase --autostash -X theirs origin main
             git push
           fi
 

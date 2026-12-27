@@ -98,7 +98,7 @@ jobs:
           else
             git commit -m "Update Bangla NLP papers for ${{ steps.extract.outputs.month || 'site' }}"
             # Another run may have saved first: put this one on top of it.
-            git pull --rebase -X theirs origin main
+            git pull --rebase --autostash -X theirs origin main
             git push
           fi
 
