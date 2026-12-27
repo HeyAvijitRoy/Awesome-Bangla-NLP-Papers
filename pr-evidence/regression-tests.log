@@ -1,0 +1,49 @@
+test_ambiguous_reordered_byline (test_author_identity.AlignmentTests.test_ambiguous_reordered_byline) ... ok
+test_bengali_distinctions_and_normalization (test_author_identity.AlignmentTests.test_bengali_distinctions_and_normalization) ... ok
+test_latin_accents_initials (test_author_identity.AlignmentTests.test_latin_accents_initials) ... ok
+test_partial_match_without_positional_guess (test_author_identity.AlignmentTests.test_partial_match_without_positional_guess) ... ok
+test_raw_name_takes_precedence (test_author_identity.AlignmentTests.test_raw_name_takes_precedence) ... ok
+test_reordered_byline (test_author_identity.AlignmentTests.test_reordered_byline) ... ok
+test_enrichment_preserves_order_and_same_name_authorships (test_author_identity.IdentifierTests.test_enrichment_preserves_order_and_same_name_authorships) ... ok
+test_missing_metadata (test_author_identity.IdentifierTests.test_missing_metadata) ... ok
+test_openalex_formats_and_validation (test_author_identity.IdentifierTests.test_openalex_formats_and_validation) ... ok
+test_orcid_formats_and_checksum (test_author_identity.IdentifierTests.test_orcid_formats_and_checksum) ... ok
+test_failed_refresh_does_not_overwrite_old_cache (test_author_identity.RefreshPipelineTests.test_failed_refresh_does_not_overwrite_old_cache) ... ok
+test_refresh_cache_to_site_with_same_name_authors (test_author_identity.RefreshPipelineTests.test_refresh_cache_to_site_with_same_name_authors) ... ok
+test_conflicting_orcids_never_merge_or_propagate (test_author_identity.ResolutionTests.test_conflicting_orcids_never_merge_or_propagate) ... ok
+test_invalid_orcid_falls_back_to_openalex (test_author_identity.ResolutionTests.test_invalid_orcid_falls_back_to_openalex) ... ok
+test_legacy_name_urls_and_old_cache (test_author_identity.ResolutionTests.test_legacy_name_urls_and_old_cache) ... ok
+test_multiple_observed_orcids_abstain_without_work_level_id (test_author_identity.ResolutionTests.test_multiple_observed_orcids_abstain_without_work_level_id) ... ok
+test_name_only_not_attached_to_known_identifier (test_author_identity.ResolutionTests.test_name_only_not_attached_to_known_identifier) ... ok
+test_non_latin_slug_collisions_do_not_merge (test_author_identity.ResolutionTests.test_non_latin_slug_collisions_do_not_merge) ... ok
+test_openalex_fallback (test_author_identity.ResolutionTests.test_openalex_fallback) ... ok
+test_resolution_order_independent_for_identifiers (test_author_identity.ResolutionTests.test_resolution_order_independent_for_identifiers) ... ok
+test_same_identity_on_one_paper_deduplicated (test_author_identity.ResolutionTests.test_same_identity_on_one_paper_deduplicated) ... ok
+test_same_name_different_orcids (test_author_identity.ResolutionTests.test_same_name_different_orcids) ... ok
+test_same_orcid_different_names_and_openalex_ids (test_author_identity.ResolutionTests.test_same_orcid_different_names_and_openalex_ids) ... ok
+test_special_openalex_ids_do_not_group_unrelated_authors (test_author_identity.ResolutionTests.test_special_openalex_ids_do_not_group_unrelated_authors) ... ok
+test_two_homonyms_on_one_paper (test_author_identity.ResolutionTests.test_two_homonyms_on_one_paper) ... ok
+test_unambiguous_orcid_propagation_via_same_openalex (test_author_identity.ResolutionTests.test_unambiguous_orcid_propagation_via_same_openalex) ... ok
+test_work_level_orcid_precedence_and_conflict (test_author_identity.ResolutionTests.test_work_level_orcid_precedence_and_conflict) ... ok
+test_empty_and_single_node_layout (test_author_views.AuthorViewTests.test_empty_and_single_node_layout) ... ok
+test_graph_no_false_homonym_connection (test_author_views.AuthorViewTests.test_graph_no_false_homonym_connection) ... ok
+test_legacy_urls_redirect_only_when_unambiguous (test_author_views.AuthorViewTests.test_legacy_urls_redirect_only_when_unambiguous) ... ok
+test_shared_card_subtitle_disambiguates_identified_names (test_author_views.AuthorViewTests.test_shared_card_subtitle_disambiguates_identified_names) ... ok
+test_top_authors_preserve_display_names_and_separate_counts (test_author_views.AuthorViewTests.test_top_authors_preserve_display_names_and_separate_counts) ... ok
+test_bangla_only_title (test_enrich.TitleMatchingTests.test_bangla_only_title) ... ok
+test_bangla_vowel_signs_are_not_discarded (test_enrich.TitleMatchingTests.test_bangla_vowel_signs_are_not_discarded) ... ok
+test_canonical_unicode_equivalence (test_enrich.TitleMatchingTests.test_canonical_unicode_equivalence) ... ok
+test_empty_title_is_not_a_match (test_enrich.TitleMatchingTests.test_empty_title_is_not_a_match) ... ok
+test_latin_accents_and_punctuation (test_enrich.TitleMatchingTests.test_latin_accents_and_punctuation) ... ok
+test_mixed_language_title_does_not_match_unrelated_bangla (test_enrich.TitleMatchingTests.test_mixed_language_title_does_not_match_unrelated_bangla) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.219s
+
+OK
+by known id: 3
+after DOI: 3
+3 with authors, 1 citations inside the list
+map: 0 people placed, main group 0, 0 smaller groups
+map: 1 people placed, main group 1, 0 smaller groups
+map: 4 people placed, main group 2, 1 smaller groups
