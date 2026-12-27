@@ -110,7 +110,7 @@ def latex(s: str) -> str:
     s = ACCENT_RE.sub(accent, s)
     s = re.sub(r"\\(?:textit|emph|textbf|textsc|texttt|textrm|textsf|mathrm|mathbf|"
                r"mathit|ensuremath|mbox|text|url|href\{[^}]*\})\s*", "", s)
-    s = re.sub(r"\\([A-Za-z]+|[%&_#$])(?![A-Za-z])\s?",
+    s = re.sub(r"\\([A-Za-z]+)(?![A-Za-z])\s?",
                lambda m: SPECIAL.get(m.group(1), ""), s)
     s = re.sub(r"\\(.)", r"\1", s)  # leftover escapes such as \{ or \:
     s = s.replace("$", "").replace("{", "").replace("}", "")
