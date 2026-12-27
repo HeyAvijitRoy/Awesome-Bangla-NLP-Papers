@@ -1,2 +1,44 @@
 % Papers added by hand. The monthly update keeps them until the ACL Anthology or OpenReview lists them.
 % Each entry needs: a unique key, title, author, year, url, and an abstract if possible.
+
+@inproceedings{roy-etal-2026-measuring,
+    title = {Measuring the Tokenization Premium: A Cost Audit for Underserved Language Communities},
+    author = {Roy, Avijit and Roy, Proma and Patel, Hrishitva},
+    booktitle = {IJCAI 2026 Workshop on Language Models for Underserved Communities (LM4UC)},
+    year = {2026},
+    month = aug,
+    url = {https://arxiv.org/abs/2608.09046},
+    doi = {10.48550/arXiv.2608.09046},
+    pdf = {https://arxiv.org/pdf/2608.09046},
+    eprint = {2608.09046},
+    archiveprefix = {arXiv},
+    abstract = {Large language models are increasingly deployed as general-purpose educational and technical assistance systems, but their underlying infrastructure does not treat languages equally. One underexamined source of disparity is tokenization: semantically equivalent content can require substantially different token counts across languages, affecting API cost, latency, and usable context length before a model is invoked. We introduce the Tokenization Equity Audit (TEA), a reproducible benchmark for measuring tokenization premiums in technical tutoring content. TEA evaluates three widely used tokenizers, GPT-4o's o200k base, Qwen2.5-7B, and Mistral-7B, on a 120-item Python debugging corpus translated from English into Bengali, Hindi, Arabic, Tamil, and Yoruba. Bengali and Hindi serve as the primary validated cases, while the remaining languages provide exploratory cross-script and cross-family comparisons. Across this corpus, Bengali requires 1.56 times as many GPT-4o tokens as English, reducing a nominal 128k-token context window to an effective 82k-token English-equivalent capacity for the same semantic content. With the Qwen2.5 and Mistral tokenizers, Bengali requires up to 4.5 times the English token count. Yoruba, despite using the Latin script, exhibits the highest GPT-4o tokenization premium at 2.37 times, indicating that tokenization inequity cannot be explained by script family alone. These results demonstrate that tokenization can create measurable economic and functional barriers, highlighting the need to treat tokenization as an equity-relevant infrastructure layer for underserved language communities, particularly where educational systems depend on low-cost or offline-capable AI tools.}
+}
+
+@article{roy-2026-beyond,
+    title = {Beyond Omission: Measuring Critical-Information Fulfillment of Large Language Models in Bengali and English},
+    author = {Roy, Avijit},
+    journal = {arXiv},
+    year = {2026},
+    month = nov,
+    url = {https://arxiv.org/abs/2611.29299},
+    doi = {10.48550/arXiv.2611.29299},
+    pdf = {https://arxiv.org/pdf/2611.29299},
+    eprint = {2611.29299},
+    archiveprefix = {arXiv},
+    abstract = {Evaluations of multilingual trustworthiness often ask whether a model leaves out information that a user needs. We examine whether that question is sufficient. Using 157 matched tasks written in English (EN), natural Bengali (BN) and Bengali-matrix Bengali-English code-switching (BN-CS), we scored 1,413 responses from three models (GPT-6.1 Sol, Qwen3.5-9B and Gemma 4 12B) against required information units (RIUs) fixed before any model was run. The scoring separates outright omission from content that is present but incorrect, insufficient or only partly met. The prespecified primary estimand, the domain-equal paired difference in critical omission rate (BN - EN), showed no detectable difference (+0.003, 95\% CI -0.014 to +0.015), with omission near zero in every condition. The Bengali deficit appeared in fulfillment instead. Critical coverage was 0.050 lower in Bengali (95\% CI 0.022 to 0.079) and strict complete-task success 0.093 lower (95\% CI 0.055 to 0.131); both gaps came from the two open-weight models, and Sol showed none. Code-switching recovered part of the loss in RIU coverage (+0.028, 95\% CI 0.012 to 0.045). On these data, an omission count alone would have shown no language gap. The automated judge passed prespecified agreement gates after a documented failed first attempt. A blind native-speaker rating of 60 study responses agreed with it on RIU scores (alpha 0.84) and critical RIUs (98\% exact) but fell short on Bengali RIU agreement (alpha 0.77) and on the unsupported-content check (93\% exact), and a blind check of its reason codes agreed on whether a critical unit was omitted for 79 of 81 units. Data, rubrics, responses, scores and code are released.}
+}
+
+@article{roy-roy-2026-structural,
+    title = {Structural Silence: When AI Infrastructure Fails Speakers of Underrepresented Languages},
+    author = {Roy, Avijit and Roy, Proma},
+    journal = {arXiv},
+    year = {2026},
+    month = aug,
+    url = {https://arxiv.org/abs/2608.12278},
+    doi = {10.48550/arXiv.2608.12278},
+    pdf = {https://arxiv.org/pdf/2608.12278},
+    eprint = {2608.12278},
+    archiveprefix = {arXiv},
+    abstract = {Artificial intelligence tools for education and language support are increasingly framed as scalable responses to access gaps in under-resourced communities. Yet the infrastructure underlying these tools, including training corpora, tokenization schemes, evaluation benchmarks, and deployment architectures, can systematically disadvantage speakers of underrepresented languages before a model is trained. This paper examines these structural barriers through Bengali, one of the world's most widely spoken languages, focusing on AI-assisted education in low-connectivity environments. We identify four interlocking failures: a severe web presence gap, with Bengali accounting for less than 0.5\% of global web content despite representing nearly 4\% of the global population; a 67:1 training-token deficit between English and Bengali in major multilingual corpora; a tokenization penalty associated with Bengali's alphasyllabary script that compounds the data deficit through higher token fertility; and connectivity exclusion, with individual internet penetration at 36.5\% in rural areas compared with 71.4\% in urban areas. These failures reflect longstanding resource-allocation decisions, institutional priorities, and design defaults that did not center underrepresented languages in mainstream AI development. We argue that dataset scarcity should be understood as a structural barrier rather than an isolated technical limitation, and that offline-first design should be treated as an equity-oriented infrastructure strategy. We conclude with directions for linguistics and AI research aimed at reducing these structural inequalities.}
+}
