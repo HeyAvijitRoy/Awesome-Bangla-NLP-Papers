@@ -53,8 +53,30 @@ def call(**params):
 
 
 def words(s: str) -> list[str]:
-    s = unicodedata.normalize("NFKD", latex(s)).encode("ascii", "ignore").decode().lower()
-    return re.findall(r"[a-z0-9]+", s)
+    """Normalize Latin accents without losing letters or vowel signs in Bangla."""
+    text = unicodedata.normalize("NFKD", latex(s).casefold())
+    # Keep combining marks attached to non-Latin letters (e.g. Bangla vowel
+    # signs and virama). Ignore accents attached to ASCII Latin letters, as
+    # in the original matcher. Punctuation and whitespace separate words.
+    tokens = []
+    token = []
+    latin_base = False
+    for char in text:
+        category = unicodedata.category(char)
+        if category[0] in ("L", "N"):
+            token.append(char)
+            latin_base = char.isascii() and char.isalpha()
+        elif category[0] == "M" and token:
+            if not latin_base:
+                token.append(char)
+        else:
+            if token:
+                tokens.append(unicodedata.normalize("NFC", "".join(token)))
+                token = []
+            latin_base = False
+    if token:
+        tokens.append(unicodedata.normalize("NFC", "".join(token)))
+    return tokens
 
 
 def same(title: str, year: int, work: dict) -> bool:
