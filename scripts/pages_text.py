@@ -1,5 +1,8 @@
 """The pages that are mostly words or an app: people, map, my list, about, not found."""
 
+import seo
+from build_site import SITE_URL
+
 REPO = "https://github.com/sakhadib/Awesome-Bangla-NLP-Papers"
 NEW = REPO + "/issues/new?template="
 
@@ -20,7 +23,7 @@ def static_pages(sh, hero, sec, n) -> None:
             '<label class="sort">Sort by <select id="psort"><option value="n">Most papers</option><option value="f">Most as first author</option>'
             '<option value="r">Most recent</option><option value="a">Name</option></select></label></div></div>'
             '<ol class="plist" id="plist"></ol><button type="button" class="btn more" id="pmore" hidden></button>'
-            '<p class="pg-note">Counts cover the papers in this list, not whole careers.</p></main>', "people.html", script="people.js")
+            '<p class="pg-note">Counts cover the papers in this list, not whole careers.</p></main>', "people.html", script="people.js", card={"sub": "Find any author, their papers and co-authors"})
 
     sh.page("map.html", "Map of Bangla NLP researchers | Awesome Bangla NLP",
             f"An interactive map of who writes Bangla NLP papers with whom, and how any two of {f(n['people'])} people are connected.",
@@ -34,7 +37,7 @@ def static_pages(sh, hero, sec, n) -> None:
             '<div class="map-tools"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button><button type="button" id="zfit">Fit</button></div>'
             '<div class="map-tip" id="map-tip" hidden></div></div><div class="map-legend" id="map-legend" role="group" aria-label="Main topic"></div>'
             '<p class="map-note">Color shows the topic a person publishes on most. Papers with more than 40 authors are left out of the lines, because they say little about who works together. People are matched by printed name, so a common name can stand for more than one person, and a connection through it may be wrong.</p></main>',
-            "map.html", script="map.js")
+            "map.html", script="map.js", card={"sub": "See who writes with whom, and how two people connect"})
 
     sh.page("list.html", "My reading list | Awesome Bangla NLP", "Papers you saved, ready to share or export as BibTeX.",
             hero([], "My reading list", '<p class="hero-lede" id="list-lede">Papers you save are kept in this browser only. Copy the link to share your list with a student, a co-author or yourself on another device.</p>',
@@ -73,7 +76,7 @@ def static_pages(sh, hero, sec, n) -> None:
     sh.page("about.html", "How it works, data and citation | Awesome Bangla NLP",
             "How Awesome Bangla NLP is made, what can be wrong, and how to use its data, add a paper or cite it.",
             hero([], "How it works", f'<p class="hero-lede">{f(n["papers"])} papers, {f(n["people"])} people, {f(n["links"])} citations between papers, {f(n["datasets"])} datasets and {f(n["models"])} models, rebuilt every month.</p>'),
-            main.replace("CITATION", cite))
+            main.replace("CITATION", cite), ld=[seo.dataset(SITE_URL)], card={"sub": "How the list is made, its data files, and how to cite it"})
 
     sh.page("404.html", "Page not found | Awesome Bangla NLP", "This page does not exist.",
             hero([], "This page does not exist", '<p class="hero-lede">The paper may have been renamed when a newer version was published. Try the search.</p>',

@@ -21,6 +21,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import seo  # noqa: E402
+from build_site import SITE_URL  # noqa: E402
 from people import slug  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -867,9 +869,7 @@ def main() -> int:
     a = src.index('<section class="hero"')
     b = src.index('<footer class="site-footer">')
     out = src[:a] + page.replace("HERO_MARK", mark) + "\n" + src[b:]
-    out = re.sub(r"<title>.*?</title>", "<title>Stats - Awesome Bangla NLP</title>", out, count=1, flags=re.S)
-    out = re.sub(r'<meta name="description" content="[^"]*">',
-                 '<meta name="description" content="Bangla (Bengali) NLP in numbers: growth by task, the gap between papers, datasets and models, venues, authors, method trends and Hugging Face licences.">', out, count=1)
+    out = seo.put(out, seo.hand_page(SITE_URL, "stats.html"))
     out = out.replace('<a href="index.html" aria-current="page">Papers</a>', '<a href="index.html">Papers</a>')
     out = out.replace('<a href="stats.html">Stats</a>', '<a href="stats.html" aria-current="page">Stats</a>', 1)
     out = out.replace('<a class="skip" href="#results">Skip to results</a>', '<a class="skip" href="#results">Skip to the numbers</a>')

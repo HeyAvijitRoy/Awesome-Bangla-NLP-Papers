@@ -1248,3 +1248,6 @@ h1.lede { font-weight: 400; }
 @media (prefers-reduced-motion: reduce) { .lv-arm { transition: none !important; } }
 @media (max-width: 89.99rem) { .topband:has(.mylist:not([hidden])) .support { display: none; } }
 .idea-a a.btn { text-decoration: none; }
+.pg-where a { margin-left: var(--s2); color: var(--band-lilac); white-space: nowrap; }
+.pg-sec h2 a { color: inherit; text-decoration-color: var(--rule); }
+.pg-sec h2 a:hover { color: var(--nil); }

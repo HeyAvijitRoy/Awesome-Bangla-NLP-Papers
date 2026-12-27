@@ -22,7 +22,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_site import BIB_DIR, CONTRIB_NAMES, ROLE_NAMES, SITE, SITE_URL, TASK_NAMES  # noqa: E402
+import cards  # noqa: E402
+import seo  # noqa: E402
 from people import slug  # noqa: E402
+from seo import clip, place, trail  # noqa: E402
 from topics import ANGLES, TOPICS  # noqa: E402
 
 REPO = "https://github.com/sakhadib/Awesome-Bangla-NLP-Papers"
@@ -41,15 +44,18 @@ class Shell:
         self.head = src[: src.index('<section class="hero"')]
         self.foot = src[src.index('<footer class="site-footer">'):]
         self.mark = re.search(r'<svg class="hero-mark".*?</svg>', src, re.S).group(0)
+        self.cards: list[dict] = []
         self.v = (re.search(r"style\.css\?v=([\w.-]+)", src) or [None, "dev"])[1]
 
     def page(self, path: str, title: str, desc: str, hero: str, main: str, current: str = "",
-             script: str = "", meta: str = "", index: bool = True) -> str:
+             script: str = "", index: bool = True, og: str = "", card: dict | None = None, kind: str = "website",
+             tags: list | None = None, ld: list | None = None) -> str:
         up = "../" * path.count("/")
-        head = re.sub(r"<title>.*?</title>", lambda _: f"<title>{esc(title)}</title>", self.head, count=1, flags=re.S)
-        head = re.sub(r'<meta name="description" content="[^"]*">',
-                      lambda _: f'<meta name="description" content="{esc(desc)}">\n' + social(title, desc, path) + meta
-                      + ("" if index else '\n<meta name="robots" content="noindex">'), head, count=1)
+        og = og or title.split(" | ")[0]
+        img = "cards/" + (path if up else "page/" + path)[:-5] + ".png"
+        self.cards.append({"title": og, "foot": "sakhadib.github.io/Awesome-Bangla-NLP-Papers", **(card or {"sub": desc.split(". ")[0].rstrip(".") + "."}),
+                           "out": str(SITE / unquote(img))})
+        head = seo.put(self.head, seo.block(SITE_URL, path, title, desc, og=og, card=img, kind=kind, tags=tags, ld=ld, index=index))
         head = head.replace(' aria-current="page"', "").replace("Skip to results", "Skip to content")
         if current:
             head = head.replace(f'<a href="{current}">', f'<a href="{current}" aria-current="page">', 1)
@@ -62,14 +68,6 @@ class Shell:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(body, encoding="utf-8")
         return path
-
-
-def social(title: str, desc: str, path: str) -> str:
-    url = SITE_URL + ("" if path == "index.html" else path)
-    return (f'<link rel="canonical" href="{esc(url)}">\n<meta property="og:site_name" content="Awesome Bangla NLP">'
-            f'<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}">'
-            f'<meta property="og:description" content="{esc(desc[:200])}"><meta property="og:url" content="{esc(url)}">'
-            f'<meta property="og:image" content="{SITE_URL}assets/share.png"><meta name="twitter:card" content="summary_large_image">')
 
 
 def hero(crumbs: list[tuple[str, str]], title: str, under: str = "", extra: str = "", cls: str = "", mark: str = "") -> str:
@@ -87,7 +85,7 @@ def who(p: dict, n: int = 3) -> str:
 
 
 def mini(p: dict, show_year: bool = True) -> str:
-    where = ", ".join(x for x in [p["v"], str(p["y"] or "") if show_year else ""] if x)
+    where = place(p) if show_year else p["v"]
     c = f'<span class="mini-c">cited by {p["cited"]} here</span>' if p["cited"] else ""
     return (f'<li class="mini"><a class="mini-t" href="{paper_url(p["k"])}">{esc(p["t"])}</a>'
             f'<span class="mini-m">{esc(who(p))}</span><span class="mini-m">{esc(where)} {c}</span></li>')
@@ -183,7 +181,7 @@ def paper_pages(sh: Shell, P, by, cited_by, rel, res_of) -> list[str]:
         task = p["task"] if p["task"] in TOPICS else None
         crumbs = [("Papers", "index.html")] + ([(TOPICS[task][0], f"topic/{task}.html")] if task else [])
         au = ", ".join(f'<a href="{person_url(a)}">{esc(a)}</a>' for a in p["a"])
-        where = ", ".join(x for x in [p["v"], str(p["y"] or "")] if x)
+        where = place(p)
         x = p.get("extra", {})
         btn = []
         if p["pdf"]:
@@ -195,7 +193,7 @@ def paper_pages(sh: Shell, P, by, cited_by, rel, res_of) -> list[str]:
             if u:
                 btn.append(f'<a class="hb" href="{esc(u)}">{lab}</a>')
         btn.append(f'<button type="button" class="hb" data-save="{esc(p["k"])}">Save to my list</button>')
-        h = hero(crumbs, esc(p["t"]), (f'<p class="pg-authors">{au}</p>' if au else "") + f'<p class="pg-where">{esc(where)}</p>',
+        h = hero(crumbs, esc(p["t"]), (f'<p class="pg-authors">{au}</p>' if au else "") + f'<p class="pg-where">{esc(where)}</p>' if not p["y"] else (f'<p class="pg-authors">{au}</p>' if au else "") + f'<p class="pg-where">{esc(where)} <a href="year/{p["y"]}.html">All papers of {p["y"]}</a></p>',
                  f'<div class="hbs">{"".join(btn)}</div>', "is-paper")
 
         left = sec("Abstract", f'<p class="pg-abs">{esc(p["ab"])}</p>' if p["ab"] else '<p class="pg-note">No abstract is available for this paper.</p>')
@@ -232,14 +230,26 @@ def paper_pages(sh: Shell, P, by, cited_by, rel, res_of) -> list[str]:
         side += (f'<h2>Cite this paper</h2><pre class="bib" id="bib" tabindex="0">{esc(strip_abstract(p["bib"]))}</pre>'
                  f'<button type="button" class="btn" data-copy="#bib">Copy BibTeX</button>'
                  f'<p class="pg-fix">Something wrong or missing? <a href="{esc(fix_url("paper", p["t"], path))}">Fix this page</a></p>')
-        ld = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": p["t"][:110], "name": p["t"],
-              "author": [{"@type": "Person", "name": a} for a in p["a"]], "datePublished": str(p["y"] or ""), "url": SITE_URL + path,
-              "sameAs": [u for u in (p["u"], p["or"]) if u], "inLanguage": "en", "isPartOf": {"@type": "PublicationIssue", "name": p["v"]}}
-        meta = '\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
-        desc = f'{who(p)}. {where}. ' + (p["ab"] or "")[:220]
+        url = SITE_URL + path
+        work = {"@type": "ScholarlyArticle", "@id": url, "url": url, "headline": clip(p["t"], 110), "name": p["t"],
+                "author": [{"@type": "Person", "name": a, "url": SITE_URL + person_url(a)} for a in p["a"]],
+                "sameAs": [u for u in dict.fromkeys((p["u"], p["or"], p["doi"] and "https://doi.org/" + p["doi"])) if u], "inLanguage": "en",
+                "about": ["Bangla", "Bengali", "Natural language processing"] + ([TOPICS[task][0]] if task else [])}
+        if p["y"]:
+            work["datePublished"] = f'{p["y"]}-{p["mo"]:02d}' if p["mo"] else str(p["y"])
+        if p["v"]:
+            work["isPartOf"] = {"@type": "CreativeWork", "name": p["v"]}
+        if p["ab"]:
+            work["abstract"] = p["ab"]
+        journal = p["bib"].lstrip().lower().startswith("@article")
+        tags = [("citation_title", p["t"]), *(("citation_author", a) for a in p["a"]), ("citation_publication_date", f'{p["y"]}/{p["mo"]}' if p["y"] and p["mo"] else str(p["y"] or "")),
+                ("citation_journal_title" if journal else "citation_conference_title", p["v"]), ("citation_doi", p["doi"]),
+                ("citation_pdf_url", p["pdf"]), ("citation_language", "en")]
+        lead = f'{p["a"][0]} et al.' if len(p["a"]) > 2 else " and ".join(p["a"])
+        desc = ". ".join(x for x in (", ".join(x for x in (lead, where) if x), p["ab"] or "See its citations, related Bangla NLP papers and BibTeX") if x)
         sh.page(path, f'{p["t"]} | Awesome Bangla NLP', desc, h,
                 f'<main class="pg-main pg-cols" id="results"><div>{left}</div><aside class="pg-side" aria-label="About this paper">{side}</aside></main>',
-                "index.html", meta=meta)
+                "index.html", og=p["t"], card={"sub": who(p), "foot": where}, kind="article", tags=tags, ld=[work, trail(SITE_URL, crumbs + [(p["t"], path)])])
         done.append(path)
         for q in p.get("also", []):      # old addresses keep working
             (SITE / paper_url(q["k"])).write_text(
@@ -286,9 +296,12 @@ def person_pages(sh: Shell, A: dict, co: dict, B: int) -> list[str]:
                          + ", ".join(f'<a href="{person_url(b)}">{esc(b)}</a>' for b, _ in cs[12:]) + "</p></details>")
         side += (f'<p class="pg-fix">This page collects papers by printed name, so two people who share a name can end up together. '
                  f'<a href="{esc(fix_url("person", a, path))}">Fix this page</a></p>')
-        sh.page(path, f"{a} | Bangla NLP papers", f"{a}: {', '.join(bits)}. Topics, co-authors and every paper.", h,
+        sh.page(path, f"{a}: Bangla NLP papers and co-authors | Awesome Bangla NLP", f"{a} has {', '.join(bits)}. See every paper, topic and co-author.", h,
                 f'<main class="pg-main pg-cols" id="results"><div>{left}</div><aside class="pg-side" aria-label="About {esc(a)}">{side}</aside></main>',
-                "people.html", index=len(ps) > 1)
+                "people.html", index=len(ps) > 1, og=a, kind="profile",
+                card={"big": True, "sub": bits[0], **({"bars": [ys[y] for y in range(lo, max(B, hi) + 1)], "from": lo, "to": max(B, hi)} if hi - lo > 2 else {"foot": ps[0]["t"]})},
+                ld=[{"@type": "Person", "@id": SITE_URL + path, "name": a, "url": SITE_URL + path, "knowsAbout": ["Bangla NLP"] + [TOPICS[k][0] for k, _ in t.most_common(4)]},
+                    trail(SITE_URL, [("People", "people.html"), (a, path)])])
         if len(ps) > 1:
             done.append(path)
     return done
@@ -313,6 +326,7 @@ def topic_pages(sh: Shell, M, D, Mo, cells, B) -> list[str]:
         ps = [p for p in M if p["task"] == k]
         if not ps:
             continue
+        ty = Counter(p["y"] for p in ps if p["y"])
         ds = [r for r in D if r["task"] == k]
         ms = [r for r in Mo if r["task"] == k]
         ys = Counter(p["y"] for p in ps if p["y"])
@@ -355,8 +369,44 @@ def topic_pages(sh: Shell, M, D, Mo, cells, B) -> list[str]:
                  + '</ul><p class="side-p"><a href="topics.html#gaps">Open the gap map</a></p>')
         sh.page(f"topic/{k}.html", f"{name} in Bangla: papers, datasets and people | Awesome Bangla NLP",
                 f"{lede} {len(ps)} papers, {len(ds)} datasets and {len(ms)} models, with where to start.", h,
-                f'<main class="pg-main pg-cols" id="results"><div>{left}</div><aside class="pg-side" aria-label="About this topic">{side}</aside></main>', "topics.html")
+                f'<main class="pg-main pg-cols" id="results"><div>{left}</div><aside class="pg-side" aria-label="About this topic">{side}</aside></main>', "topics.html", og=f"{name} in Bangla",
+                card={"sub": f"{len(ps):,} papers, {len(ds):,} datasets, {len(ms):,} models", "bars": [ty[y] for y in range(min(ty), max(B, *ty) + 1)], "from": min(ty), "to": max(B, *ty)},
+                ld=[{"@type": "CollectionPage", "name": f"{name} in Bangla", "description": lede, "url": f"{SITE_URL}topic/{k}.html"},
+                    trail(SITE_URL, [("Topics", "topics.html"), (name, f"topic/{k}.html")])])
         done.append(f"topic/{k}.html")
+    return done
+
+
+def year_pages(sh: Shell, M, B) -> list[str]:
+    """One plain page a year, so that a reader or a search engine can reach every paper by following links."""
+    Y = defaultdict(list)
+    for p in M:
+        if p["y"]:
+            Y[p["y"]].append(p)
+    years, done = sorted(Y), []
+    c = Counter({y: len(Y[y]) for y in years})
+    span = {"bars": [c[y] for y in range(years[0], years[-1] + 1)], "from": years[0], "to": years[-1]}
+    for i, y in enumerate(years):
+        ps, path = Y[y], f"year/{y}.html"
+        by_t = Counter(p["task"] for p in ps if p["task"] in TOPICS).most_common()
+        top = [n if n[:3].isupper() else n.lower() for n in (TOPICS[k][0] for k, _ in by_t[:3])]
+        most = f" Most are about {', '.join(top[:-1])} and {top[-1]}." if len(ps) > 9 and len(top) == 3 else ""
+        body = "".join(sec(f'<a href="topic/{k}.html">{esc(TOPICS[k][0])}</a>', minis(sorted((p for p in ps if p["task"] == k), key=lambda p: (-p["cited"], p["t"])), 40), plural(n, "paper")) for k, n in by_t)
+        rest = [p for p in ps if p["task"] not in TOPICS]
+        if rest:
+            body += sec("Other", minis(rest, 40), plural(len(rest), "paper"))
+        near = "".join(f'<a class="hb" href="year/{years[j]}.html">{years[j]}</a>' for j in (i - 1, i + 1) if 0 <= j < len(years))
+        sh.page(path, f"Bangla NLP papers of {y} | Awesome Bangla NLP",
+                f"{plural(len(ps), 'research paper')} on Bangla (Bengali) NLP published in {y}, grouped by topic.{most} With abstracts, citations and BibTeX.",
+                hero([("Years", "years.html")], f"Bangla NLP papers of {y}", f'<p class="hero-lede">{plural(len(ps), "paper")}, grouped by topic, most cited first.{most}</p>', f'<div class="hbs">{near}</div>'),
+                f'<main class="pg-main" id="results">{body}</main>', card={"sub": f"{plural(len(ps), 'paper')}, grouped by topic", "mark": y, **span},
+                ld=[{"@type": "CollectionPage", "name": f"Bangla NLP papers of {y}", "url": SITE_URL + path}, trail(SITE_URL, [("Years", "years.html"), (str(y), path)])])
+        done.append(path)
+    sh.page("years.html", "Bangla NLP papers by year | Awesome Bangla NLP",
+            f"Every Bangla (Bengali) NLP paper from {years[0]} to {years[-1]}, one page for each year.",
+            hero([], "Papers by year", f'<p class="hero-lede">{len(M):,} papers on Bangla, from {years[0]} to today.</p>', year_bars(c, years[0], years[-1], "Bangla NLP papers per year")),
+            '<main class="pg-main" id="results">' + hbars([(str(y), c[y], f"year/{y}.html") for y in reversed(years)]) + "</main>",
+            card={"sub": f"{len(M):,} papers, {years[0]} to today", **span}, ld=[trail(SITE_URL, [("Papers", "index.html"), ("Papers by year", "years.html")])])
     return done
 
 
@@ -388,7 +438,7 @@ def topics_page(sh: Shell, M, D, Mo, cells, keys, B) -> None:
                   "Counted from words in titles and abstracts: a zero means no abstract we have says so, not that nobody ever tried.", "gaps")
             + "</main>")
     sh.page("topics.html", "Topics and research gaps in Bangla NLP | Awesome Bangla NLP",
-            "Twelve areas of Bangla NLP, where to start in each, and a map of what has barely been studied.", h, main, "topics.html", script="topics.js")
+            "Twelve areas of Bangla NLP, where to start in each, and a map of what has barely been studied.", h, main, "topics.html", script="topics.js", card={"sub": "Twelve topics, and what nobody has studied yet"})
     (SITE / "gaps.json").write_text(json.dumps({"topics": [TOPICS[k][0] for k in keys], "keys": keys, "angles": [n for n, _ in ANGLES],
         "cells": [[[M[i]["k"] for i in c] for c in row] for row in cells],
         "papers": {M[i]["k"]: [M[i]["t"], who(M[i]), M[i]["y"]] for row in cells for c in row for i in c}}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -477,7 +527,7 @@ def main() -> int:
     P = data["papers"]
     D = json.loads((SITE / "datasets.json").read_text(encoding="utf-8"))["items"]
     Mo = json.loads((SITE / "models.json").read_text(encoding="utf-8"))["items"]
-    for d in ("paper", "author", "topic"):
+    for d in ("paper", "author", "topic", "year", "cards"):
         shutil.rmtree(SITE / d, ignore_errors=True)
         (SITE / d).mkdir()
     M = [p for p in P if p["role"] != "passing"]
@@ -509,6 +559,7 @@ def main() -> int:
     ok = paper_pages(sh, P, by, cited_by, related(P), res_of)
     ok += person_pages(sh, A, co, B)
     ok += topic_pages(sh, M, D, Mo, cells, B)
+    ok += year_pages(sh, M, B)
     topics_page(sh, M, D, Mo, cells, keys, B)
     ppl = people_data(A, co, B)
     (SITE / "people.json").write_text(json.dumps(ppl, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -519,12 +570,17 @@ def main() -> int:
     lab = lab_data(M, D, Mo, cells, keys, TOPICS, ANGLES, B, slug)
     (SITE / "lab.json").write_text(json.dumps(lab, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     lab_page(sh, hero, lab)
+    for name, title, sub in (("datasets", "Bangla datasets", f"{len(D):,} on Hugging Face, by task, type and licence"),
+                             ("models", "Bangla models", f"{len(Mo):,} on Hugging Face, by task, type and licence"),
+                             ("stats", "Bangla NLP in numbers", f"Thirty years and {len(M):,} papers, in charts")):
+        sh.cards.append({"title": title, "sub": sub, "big": True, "foot": "sakhadib.github.io/Awesome-Bangla-NLP-Papers", "out": str(SITE / f"cards/page/{name}.png")})
+    cards.render(sh.cards)
     first_seen = {}
     for b in sorted((BIB_DIR / "new").glob("*.bib")):
         for m in re.finditer(r"^@\w+\s*\{\s*([^,\s]+)\s*,", b.read_text(encoding="utf-8"), re.M):
             first_seen.setdefault(m.group(1), b.stem)
     feeds(M, first_seen)
-    top = ["", "lab.html", "topics.html", "people.html", "map.html", "datasets.html", "models.html", "stats.html", "about.html"]
+    top = ["", "lab.html", "topics.html", "years.html", "people.html", "map.html", "datasets.html", "models.html", "stats.html", "about.html"]
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                       + "".join(f"<url><loc>{SITE_URL}{esc(u)}</loc></url>" for u in top + ok) + "</urlset>\n", encoding="utf-8")
     print(f"Wrote {len(P)} paper pages, {len(A)} people, {len(TOPICS)} topics")

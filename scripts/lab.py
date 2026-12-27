@@ -310,4 +310,4 @@ def lab_page(sh, hero, data: dict) -> None:
             '<div class="verdict" id="verdict" aria-live="polite"></div></section>'
             '<section class="pg-sec lab-sec" id="necromance-inator"><h2>The Necromance-inator</h2>'
             '<p class="pg-note">Some good papers were never cited by another paper in this list. Each month one of them comes back with a question: can a model from today beat its score?</p>'
-            '<div class="raised" id="raised" aria-live="polite"></div></section></main>', "lab.html", script="lab.js")
+            '<div class="raised" id="raised" aria-live="polite"></div></section></main>', "lab.html", script="lab.js", card={"sub": "Pull a lever for a thesis topic, or check your own idea"})
