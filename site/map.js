@@ -217,7 +217,7 @@
   }
   let papers = null;
   const loadPapers = () => (papers ? Promise.resolve(papers) : fetch(`papers.json?v=${V}`).then((r) => r.json()).then((d) => (papers = d.papers)));
-  const person = (i) => `<a href="author/${encodeURIComponent(N[i][1])}.html">${esc(N[i][0])}</a>`;
+  const person = (i) => `<a href="author/${encodeURIComponent(N[i][1])}.html">${esc(N[i][0])}${N[i]._ambiguous ? ` (${esc(N[i]._detail)})` : ""}</a>`;
 
   function connect() {
     const { fa: a, fb: b } = pick, el = $("route");

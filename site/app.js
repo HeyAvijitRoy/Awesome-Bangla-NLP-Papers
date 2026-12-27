@@ -330,9 +330,9 @@
     els.results.setAttribute("aria-busy", "false");
     els.results.innerHTML = r.list.slice(0, state.shown).map((p) => paperHTML(p, r.terms, p._i)).join("");
     ABN.badge();
-    const left = n - state.shown;
+    const left = Math.max(0, n - state.shown);
     els.more.hidden = left <= 0;
-    els.more.textContent = `Show ${Math.min(PAGE, left)} more of ${left.toLocaleString()}`;
+    els.more.textContent = left ? `Show ${Math.min(PAGE, left)} more of ${left.toLocaleString()}` : "";
     writeHash();
   }
 
