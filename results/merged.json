@@ -101846,6 +101846,79 @@
   }
  },
  {
+  "key": "roy-2026-beyond",
+  "title": "Beyond Omission: Measuring Critical-Information Fulfillment of Large Language Models in Bengali and English",
+  "year": "2026",
+  "url": "https://arxiv.org/abs/2611.29299",
+  "has_abstract": true,
+  "labels": {
+   "centrality": "primary",
+   "task": "llm_evaluation",
+   "modality": "text",
+   "contributions": [
+    "dataset",
+    "evaluation"
+   ]
+  },
+  "include": true,
+  "review": [],
+  "notes": [],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0014,
+    "multilingual_many": 0.0025,
+    "multilingual_few": 0.4855,
+    "primary": 0.5106
+   },
+   "task_fits": 0.9909,
+   "task": {
+    "core_linguistics": 0.0053,
+    "generation_summarization": 0.0037,
+    "hate_abuse_misinformation": 0.0053,
+    "information_extraction": 0.0015,
+    "language_models_representations": 0.0038,
+    "llm_evaluation": 0.9624,
+    "machine_translation": 0.0026,
+    "ocr_handwriting": 0.0015,
+    "question_answering": 0.0109,
+    "sentiment_emotion": 0.0009,
+    "speech": 0.0012,
+    "text_classification": 0.001
+   },
+   "modality": {
+    "image_document": 0.0012,
+    "multimodal": 0.0014,
+    "speech_audio": 0.0012,
+    "text": 0.9962
+   },
+   "contributions": {
+    "dataset": 0.895,
+    "method": 0.2645,
+    "evaluation": 0.9831,
+    "survey": 0.0039,
+    "shared_task": 0.0082,
+    "tool": 0.06
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "multilingual_few",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "llm_evaluation",
+    "perplexity_pplx-decider-v1.2": "llm_evaluation",
+    "typesafe_jev-1.16": "llm_evaluation"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
   "key": "roy-2026-layout",
   "title": "Layout Transfer Across Scripts: Evaluating and Adapting Document Layout Models for Low-Resource Scripts",
   "year": "2026",
@@ -102135,6 +102208,155 @@
     "google_gemini-decision-2": "information_extraction",
     "perplexity_pplx-decider-v1.2": "information_extraction",
     "typesafe_jev-1.16": "information_extraction"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
+  "key": "roy-etal-2026-measuring",
+  "title": "Measuring the Tokenization Premium: A Cost Audit for Underserved Language Communities",
+  "year": "2026",
+  "url": "https://arxiv.org/abs/2608.09046",
+  "has_abstract": true,
+  "labels": {
+   "centrality": "multilingual_few",
+   "task": "core_linguistics",
+   "modality": "text",
+   "contributions": [
+    "dataset",
+    "evaluation"
+   ]
+  },
+  "include": true,
+  "review": [
+   "contribution tool unsure (0.35)"
+  ],
+  "notes": [
+   "contribution method unsure (0.38)"
+  ],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0024,
+    "multilingual_many": 0.0225,
+    "multilingual_few": 0.8946,
+    "primary": 0.0805
+   },
+   "task_fits": 0.96,
+   "task": {
+    "core_linguistics": 0.8332,
+    "generation_summarization": 0.0027,
+    "hate_abuse_misinformation": 0.0014,
+    "information_extraction": 0.0018,
+    "language_models_representations": 0.0193,
+    "llm_evaluation": 0.1191,
+    "machine_translation": 0.0072,
+    "ocr_handwriting": 0.0028,
+    "question_answering": 0.0021,
+    "sentiment_emotion": 0.0012,
+    "speech": 0.008,
+    "text_classification": 0.0014
+   },
+   "modality": {
+    "image_document": 0.0015,
+    "multimodal": 0.0017,
+    "speech_audio": 0.0014,
+    "text": 0.9954
+   },
+   "contributions": {
+    "dataset": 0.7671,
+    "method": 0.3846,
+    "evaluation": 0.987,
+    "survey": 0.0204,
+    "shared_task": 0.0138,
+    "tool": 0.3538
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "multilingual_few",
+    "perplexity_pplx-decider-v1.2": "multilingual_few",
+    "typesafe_jev-1.16": "multilingual_few"
+   },
+   "task": {
+    "google_gemini-decision-2": "core_linguistics",
+    "perplexity_pplx-decider-v1.2": "core_linguistics",
+    "typesafe_jev-1.16": "core_linguistics"
+   }
+  },
+  "models": {
+   "google_gemini-decision-2": "google/gemini-decision-2-20261215",
+   "perplexity_pplx-decider-v1.2": "perplexity/pplx-decider-v1.2-20261016",
+   "typesafe_jev-1.16": "typesafe/jev-1.16-20261216"
+  }
+ },
+ {
+  "key": "roy-roy-2026-structural",
+  "title": "Structural Silence: When AI Infrastructure Fails Speakers of Underrepresented Languages",
+  "year": "2026",
+  "url": "https://arxiv.org/abs/2608.12278",
+  "has_abstract": true,
+  "labels": {
+   "centrality": "primary",
+   "task": "other",
+   "modality": "text",
+   "contributions": [
+    "survey"
+   ]
+  },
+  "include": true,
+  "review": [],
+  "notes": [],
+  "probabilities": {
+   "centrality": {
+    "passing": 0.0071,
+    "multilingual_many": 0.0043,
+    "multilingual_few": 0.0372,
+    "primary": 0.9514
+   },
+   "task_fits": 0.2533,
+   "task": {
+    "core_linguistics": 0.2016,
+    "generation_summarization": 0.006,
+    "hate_abuse_misinformation": 0.0039,
+    "information_extraction": 0.0035,
+    "language_models_representations": 0.4291,
+    "llm_evaluation": 0.1348,
+    "machine_translation": 0.1794,
+    "ocr_handwriting": 0.0033,
+    "question_answering": 0.0046,
+    "sentiment_emotion": 0.0029,
+    "speech": 0.0215,
+    "text_classification": 0.0095
+   },
+   "modality": {
+    "image_document": 0.0035,
+    "multimodal": 0.0095,
+    "speech_audio": 0.008,
+    "text": 0.979
+   },
+   "contributions": {
+    "dataset": 0.0116,
+    "method": 0.0175,
+    "evaluation": 0.0695,
+    "survey": 0.928,
+    "shared_task": 0.0101,
+    "tool": 0.0173
+   }
+  },
+  "votes": {
+   "centrality": {
+    "google_gemini-decision-2": "primary",
+    "perplexity_pplx-decider-v1.2": "primary",
+    "typesafe_jev-1.16": "primary"
+   },
+   "task": {
+    "google_gemini-decision-2": "language_models_representations",
+    "perplexity_pplx-decider-v1.2": "machine_translation",
+    "typesafe_jev-1.16": "language_models_representations"
    }
   },
   "models": {
