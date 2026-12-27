@@ -24,7 +24,8 @@
     $("plist").innerHTML = list.slice(0, shown).map((x) => {
       const n = by === "f" ? x[6] : x[2];
       const yrs = x[4] ? (x[4] === x[5] ? x[4] : `${x[4]} to ${x[5]}`) : "";
-      return `<li><a href="author/${encodeURIComponent(x[1])}.html"><span class="pl-n">${esc(x[0])}${x._ambiguous ? ` <small>(${esc(x._detail)})</small>` : ""}</span>
+      const detail = x._ambiguous ? ` <small>(${esc(x._detail)})</small>` : "";
+      return `<li><a href="author/${encodeURIComponent(x[1])}.html"><span class="pl-n">${esc(x[0])}${detail}</span>
         <span class="pl-t">${x[3] >= 0 ? esc(T[x[3]]) : ""}</span><span class="pl-y">${yrs}</span>
         <span class="pl-b"><i style="width:${(100 * n) / top}%"></i></span><span class="pl-c">${n}</span></a></li>`;
     }).join("");

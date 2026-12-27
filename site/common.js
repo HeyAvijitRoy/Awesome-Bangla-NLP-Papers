@@ -206,7 +206,9 @@ window.ABN = (() => {
     for (const n of data.nodes) counts.set(fold(n[0]), (counts.get(fold(n[0])) || 0) + 1);
     for (const n of data.nodes) {
       const p = data.profiles?.[n[1]] || {};
-      n._detail = p.orcid ? `ORCID ${p.orcid}` : p.openalex?.length ? `OpenAlex ${p.openalex.join(", ")}` : "Unresolved name";
+      if (p.orcid) n._detail = `ORCID ${p.orcid}`;
+      else if (p.openalex?.length) n._detail = `OpenAlex ${p.openalex.join(", ")}`;
+      else n._detail = "Unresolved name";
       n._ambiguous = counts.get(fold(n[0])) > 1;
       n._f = fold(`${n[0]} ${n._detail}`);
     }

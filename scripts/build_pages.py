@@ -29,6 +29,7 @@ from seo import clip, place, trail  # noqa: E402
 from topics import ANGLES, TOPICS  # noqa: E402
 
 REPO = "https://github.com/sakhadib/Awesome-Bangla-NLP-Papers"
+PEOPLE_PAGE = "people.html"
 esc = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 fmt = lambda n: f"{n:,}"
 plural = lambda n, one, many=None: f"{fmt(n)} {one if n == 1 else many or one + 's'}"
@@ -272,67 +273,99 @@ def profile_card_subtitle(profile: dict, summary: str) -> str:
     return summary
 
 
-def person_pages(sh: Shell, A: dict, co: dict, B: int, profiles: dict) -> list[str]:
+def person_summary(a, ps, year):
+    ys = Counter(p["y"] for p in ps if p["y"])
+    lo, hi = (min(ys), max(ys)) if ys else (year, year)
+    first = sum(author_ids(p)[0] == a for p in ps)
+    span = f"in {lo}" if lo == hi else f"from {lo} to {hi}"
+    bits = [f"{plural(len(ps), 'Bangla NLP paper')} {span}"]
+    if first and len(ps) > 1:
+        bits.append(f"first author on {first}")
+    cited = sum(p["cited"] for p in ps)
+    if cited:
+        bits.append(f"cited {plural(cited, 'time')} by other papers in this list")
+    return ys, lo, hi, bits
+
+
+def person_hero(a, name, ps, ys, bounds, year, bits):
+    lo, hi = bounds
+    if lo < 2005:
+        start = 1994
+    elif lo < 2015:
+        start = 2005
+    else:
+        start = 2015
+    bars = year_bars(ys, min(lo, start), max(year, hi), f"Papers by {name} per year") if len(ps) > 1 else ""
+    return hero([("People", PEOPLE_PAGE)], esc(name), f'<p class="hero-lede">{", ".join(bits)}.</p>',
+                bars
+                + f'<div class="hbs"><a class="hb" href="map.html#a={quote(a)}">See connections</a></div>')
+
+
+def person_papers(ps):
+    ps = sorted(ps, key=lambda p: (-(p["y"] or 0), -(p["mo"] or 0), p["t"]))
+    top = sorted((p for p in ps if p["cited"] >= 3), key=lambda p: -p["cited"])[:3]
+    left = (sec("Most cited here", minis(top)) if len(ps) >= 6 and top else "") + \
+        sec("Papers" if len(ps) < 6 or not top else "All papers", minis(ps, 25), "Newest first." if len(ps) > 1 else "")
+    return ps, left
+
+
+def profile_note(profile):
+    if profile.get("conflict"):
+        return "Conflicting identifiers in OpenAlex; this profile needs review."
+    if profile.get("orcid") or profile.get("openalex"):
+        return "Identifiers are supplied by OpenAlex and can be wrong."
+    return "No matched identifier: this name-based profile may represent more than one person."
+
+
+def person_sidebar(ps, coauthors, names, profile, name, path):
+    t = Counter(p["task"] for p in ps if p["task"] in TOPICS)
+    side = ""
+    if t:
+        side += "<h2>Topics</h2>" + hbars([(TOPICS[k][0], n, f"topic/{k}.html") for k, n in t.most_common(6)])
+    cs = coauthors.most_common()
+    if cs:
+        side += "<h2>Co-authors</h2>" + hbars([(names[b], n, person_url(b)) for b, n in cs[:12]])
+        if len(cs) > 12:
+            side += (f'<details class="rest"><summary>Show {len(cs) - 12} more</summary><p class="side-p">'
+                     + ", ".join(f'<a href="{person_url(b)}">{esc(names[b])}</a>' for b, _ in cs[12:]) + "</p></details>")
+    if profile.get("orcid"):
+        o = profile["orcid"]
+        side += f'<p class="side-p">ORCID (via OpenAlex): <a href="https://orcid.org/{esc(o)}">{esc(o)}</a></p>'
+    if profile.get("openalex"):
+        side += '<p class="side-p">OpenAlex: ' + ", ".join(
+            f'<a href="https://openalex.org/{esc(i)}">{esc(i)}</a>' for i in profile["openalex"]) + '</p>'
+    side += (f'<p class="pg-fix">{profile_note(profile)} '
+             f'<a href="{esc(fix_url("person", name, path))}">Fix this page</a></p>')
+    return t, side
+
+
+def person_pages(sh: Shell, authors: dict, co: dict, year: int, profiles: dict) -> list[str]:
     done = []
-    names = labels(p for ps in A.values() for p in ps)
-    for a, ps in A.items():
+    names = labels(p for ps in authors.values() for p in ps)
+    for a, ps in authors.items():
         name = names[a]
         profile = profiles.get(a, {})
         path = person_url(a)
-        ys = Counter(p["y"] for p in ps if p["y"])
-        lo, hi = (min(ys), max(ys)) if ys else (B, B)
-        first = sum(author_ids(p)[0] == a for p in ps)
-        span = f"in {lo}" if lo == hi else f"from {lo} to {hi}"
-        bits = [f"{plural(len(ps), 'Bangla NLP paper')} {span}"]
-        if first and len(ps) > 1:
-            bits.append(f"first author on {first}")
-        cited = sum(p["cited"] for p in ps)
-        if cited:
-            bits.append(f"cited {plural(cited, 'time')} by other papers in this list")
-        h = hero([("People", "people.html")], esc(name), f'<p class="hero-lede">{", ".join(bits)}.</p>',
-                 (year_bars(ys, min(lo, 1994 if lo < 2005 else 2005 if lo < 2015 else 2015), max(B, hi), f"Papers by {name} per year") if len(ps) > 1 else "")
-                 + f'<div class="hbs"><a class="hb" href="map.html#a={quote(a)}">See connections</a></div>')
-        ps = sorted(ps, key=lambda p: (-(p["y"] or 0), -(p["mo"] or 0), p["t"]))
-        top = sorted((p for p in ps if p["cited"] >= 3), key=lambda p: -p["cited"])[:3]
-        left = (sec("Most cited here", minis(top)) if len(ps) >= 6 and top else "") + \
-            sec("Papers" if len(ps) < 6 or not top else "All papers", minis(ps, 25), "Newest first." if len(ps) > 1 else "")
-        t = Counter(p["task"] for p in ps if p["task"] in TOPICS)
-        side = ""
-        if t:
-            side += "<h2>Topics</h2>" + hbars([(TOPICS[k][0], n, f"topic/{k}.html") for k, n in t.most_common(6)])
-        cs = co[a].most_common()
-        if cs:
-            side += "<h2>Co-authors</h2>" + hbars([(names[b], n, person_url(b)) for b, n in cs[:12]])
-            if len(cs) > 12:
-                side += (f'<details class="rest"><summary>Show {len(cs) - 12} more</summary><p class="side-p">'
-                         + ", ".join(f'<a href="{person_url(b)}">{esc(names[b])}</a>' for b, _ in cs[12:]) + "</p></details>")
-        if profile.get("orcid"):
-            o = profile["orcid"]
-            side += f'<p class="side-p">ORCID (via OpenAlex): <a href="https://orcid.org/{esc(o)}">{esc(o)}</a></p>'
-        if profile.get("openalex"):
-            side += '<p class="side-p">OpenAlex: ' + ", ".join(
-                f'<a href="https://openalex.org/{esc(i)}">{esc(i)}</a>' for i in profile["openalex"]) + '</p>'
-        note = ("Conflicting identifiers in OpenAlex; this profile needs review." if profile.get("conflict") else
-                "Identifiers are supplied by OpenAlex and can be wrong." if profile.get("orcid") or profile.get("openalex") else
-                "No matched identifier: this name-based profile may represent more than one person.")
-        side += (f'<p class="pg-fix">{note} '
-                 f'<a href="{esc(fix_url("person", name, path))}">Fix this page</a></p>')
+        ys, lo, hi, bits = person_summary(a, ps, year)
+        h = person_hero(a, name, ps, ys, (lo, hi), year, bits)
+        ps, left = person_papers(ps)
+        t, side = person_sidebar(ps, co[a], names, profile, name, path)
         sh.page(path, f"{name}: Bangla NLP papers and co-authors | Awesome Bangla NLP", f"{name} has {', '.join(bits)}. See every paper, topic and co-author.", h,
                 f'<main class="pg-main pg-cols" id="results"><div>{left}</div><aside class="pg-side" aria-label="About {esc(name)}">{side}</aside></main>',
-                "people.html", index=len(ps) > 1, og=name, kind="profile",
-                card={"big": True, "sub": profile_card_subtitle(profile, bits[0]), **({"bars": [ys[y] for y in range(lo, max(B, hi) + 1)], "from": lo, "to": max(B, hi)} if hi - lo > 2 else {"foot": ps[0]["t"]})},
+                PEOPLE_PAGE, index=len(ps) > 1, og=name, kind="profile",
+                card={"big": True, "sub": profile_card_subtitle(profile, bits[0]), **({"bars": [ys[y] for y in range(lo, max(year, hi) + 1)], "from": lo, "to": max(year, hi)} if hi - lo > 2 else {"foot": ps[0]["t"]})},
                 ld=[{"@type": "Person", "@id": SITE_URL + path, "name": name, "url": SITE_URL + path, "knowsAbout": ["Bangla NLP"] + [TOPICS[k][0] for k, _ in t.most_common(4)]},
-                    trail(SITE_URL, [("People", "people.html"), (name, path)])])
+                    trail(SITE_URL, [("People", PEOPLE_PAGE), (name, path)])])
         if len(ps) > 1:
             done.append(path)
     return done
 
 
-def legacy_pages(aliases, profiles, A):
+def legacy_pages(aliases, profiles, authors):
     """Preserve old author URLs without choosing between same-name people."""
     for old, ids in aliases.items():
-        targets = [i for i in ids if i in A]
-        if not targets or old in A:
+        targets = [i for i in ids if i in authors]
+        if not targets or old in authors:
             continue
         # IDs and aliases are generated internally, not arbitrary paths.
         path = SITE / unquote(person_url(old))
@@ -485,23 +518,20 @@ def topics_page(sh: Shell, M, D, Mo, cells, keys, B) -> None:
         "papers": {M[i]["k"]: [M[i]["t"], who(M[i]), M[i]["y"]] for row in cells for c in row for i in c}}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-def people_data(A, co, B, profiles=None, aliases=None) -> dict:
-    """Everyone and who wrote with whom, with a fixed place on the map for people with two papers or more."""
+def coauthor_graph(authors, co, names, idx):
     import networkx as nx
-    profiles = profiles or {}
-    display = labels(p for ps in A.values() for p in ps)
-    names = sorted(A, key=lambda a: (-len(A[a]), a))
-    idx = {a: i for i, a in enumerate(names)}
-    keys = list(TOPICS)
     G = nx.Graph()
-    G.add_nodes_from(a for a in names if len(A[a]) > 1)
+    G.add_nodes_from(a for a in names if len(authors[a]) > 1)
     for a in G.nodes:
         for b, n in co[a].items():
             if b in G and idx[a] < idx[b]:
                 G.add_edge(a, b, weight=n)
+    return G
+
+
+def main_component_positions(main, authors):
+    import networkx as nx
     pos = {}
-    comps = sorted(nx.connected_components(G), key=len, reverse=True)
-    main = G.subgraph(comps[0] if comps else [])
     if len(main) == 1:
         pos[next(iter(main))] = np.array([0.0, 0.0])
     elif len(main) > 1:
@@ -510,7 +540,7 @@ def people_data(A, co, B, profiles=None, aliases=None) -> dict:
         order = list(main)
         xy = np.array([lay[a] for a in order])
         xy = (xy - np.median(xy, axis=0)) / np.percentile(np.hypot(*(xy - np.median(xy, axis=0)).T), 97)
-        size = np.array([0.0035 + 0.0042 * len(A[a]) ** .5 for a in order])
+        size = np.array([0.0035 + 0.0042 * len(authors[a]) ** .5 for a in order])
         for _ in range(60):
             d = xy[:, None] - xy[None]
             dist = np.hypot(d[..., 0], d[..., 1]) + 1e-9
@@ -525,8 +555,11 @@ def people_data(A, co, B, profiles=None, aliases=None) -> dict:
             v = (lay[a] - c) / rad
             r = np.hypot(*v)
             pos[a] = v if r <= 1 else v / r * (1 + 0.08 * np.log1p(r - 1))
+    return pos
+
+
+def place_small_components(small, pos):
     # Small groups sit in a ring around the main one.
-    small = [c for c in comps[1:] if len(c) > 1]
     ring, ang = 1.32, 0.0
     width = {i: 2 * (0.018 * len(c) ** .6 + 0.012) for i, c in enumerate(small)}
     gap = max(0.0, (2 * np.pi * ring - sum(width.values())) / max(1, len(small)))
@@ -539,9 +572,25 @@ def people_data(A, co, B, profiles=None, aliases=None) -> dict:
         for i, a in enumerate(sub):
             t = 2 * np.pi * i / len(sub)
             pos[a] = np.array([cx + size * np.cos(t), cy + size * np.sin(t)])
+
+
+def people_data(authors, co, profiles=None, aliases=None) -> dict:
+    """Everyone and who wrote with whom, with a fixed place on the map for people with two papers or more."""
+    import networkx as nx
+    profiles = profiles or {}
+    display = labels(p for ps in authors.values() for p in ps)
+    names = sorted(authors, key=lambda a: (-len(authors[a]), a))
+    idx = {a: i for i, a in enumerate(names)}
+    keys = list(TOPICS)
+    graph = coauthor_graph(authors, co, names, idx)
+    comps = sorted(nx.connected_components(graph), key=len, reverse=True)
+    main = graph.subgraph(comps[0] if comps else [])
+    pos = main_component_positions(main, authors)
+    small = [c for c in comps[1:] if len(c) > 1]
+    place_small_components(small, pos)
     nodes = []
     for a in names:
-        ps = A[a]
+        ps = authors[a]
         t = Counter(p["task"] for p in ps if p["task"] in TOPICS).most_common(1)
         ys = [p["y"] for p in ps if p["y"]]
         xy = [round(float(pos[a][0]), 4), round(float(pos[a][1]), 4)] if a in pos else []
@@ -610,7 +659,7 @@ def main() -> int:
     ok += topic_pages(sh, M, D, Mo, cells, B)
     ok += year_pages(sh, M, B)
     topics_page(sh, M, D, Mo, cells, keys, B)
-    ppl = people_data(A, co, B, profiles, aliases)
+    ppl = people_data(A, co, profiles, aliases)
     (SITE / "people.json").write_text(json.dumps(ppl, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     from pages_text import static_pages
     static_pages(sh, hero, sec, dict(papers=len(M), people=len(A), datasets=len(D), models=len(Mo), links=sum(len(p["refs"]) for p in P),
@@ -629,7 +678,7 @@ def main() -> int:
         for m in re.finditer(r"^@\w+\s*\{\s*([^,\s]+)\s*,", b.read_text(encoding="utf-8"), re.M):
             first_seen.setdefault(m.group(1), b.stem)
     feeds(M, first_seen)
-    top = ["", "lab.html", "topics.html", "years.html", "people.html", "map.html", "datasets.html", "models.html", "stats.html", "about.html"]
+    top = ["", "lab.html", "topics.html", "years.html", PEOPLE_PAGE, "map.html", "datasets.html", "models.html", "stats.html", "about.html"]
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                       + "".join(f"<url><loc>{SITE_URL}{esc(u)}</loc></url>" for u in top + ok) + "</urlset>\n", encoding="utf-8")
     print(f"Wrote {len(P)} paper pages, {len(A)} people, {len(TOPICS)} topics")

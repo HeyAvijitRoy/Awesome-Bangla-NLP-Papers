@@ -14,7 +14,8 @@ from people import canonical, key, slug, tidy
 def orcid(value):
     if not isinstance(value, str):
         return None
-    m = re.fullmatch(r"(?:https?://orcid\.org/)?([0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X])", value.strip().upper(), re.I)
+    # ASCII-only digit groups preserve strict identifier validation.
+    m = re.fullmatch(r"(?:https?://orcid\.org/)?((?a:\d{4}-\d{4}-\d{4}-\d{3}[\dX]))", value.strip().upper(), re.I)
     if not m:
         return None
     ident = m.group(1)
@@ -22,13 +23,14 @@ def orcid(value):
     for digit in ident.replace("-", "")[:-1]:
         total = (total + int(digit)) * 2
     check = (12 - total % 11) % 11
-    return ident if ident[-1] == ("X" if check == 10 else str(check)) else None
+    expected = "X" if check == 10 else str(check)
+    return ident if ident[-1] == expected else None
 
 
 def openalex_id(value):
     if not isinstance(value, str):
         return None
-    m = re.fullmatch(r"(?:https?://openalex\.org/)?(A[1-9][0-9]*)", value.strip(), re.I)
+    m = re.fullmatch(r"(?:https?://openalex\.org/)?(A[1-9](?a:\d*))", value.strip(), re.I)
     ident = m.group(1).upper() if m else None
     # Historical shared NULL/deleted-author IDs, not personal identities.
     return ident if ident not in {"A9999999999", "A5317838346"} else None
@@ -44,9 +46,13 @@ def printed_name(value):
     return tidy(n)
 
 
+def has_non_latin_letters(name):
+    return any(c.isalpha() and "LATIN" not in unicodedata.name(c, "") for c in name)
+
+
 def match_key(name):
     # Do not strip Indic vowel signs or merge distinct non-Latin names.
-    if any(c.isalpha() and "LATIN" not in unicodedata.name(c, "") for c in name):
+    if has_non_latin_letters(name):
         return " ".join("".join(c if unicodedata.category(c)[0] in "LMN" else " " for c in
                                 unicodedata.normalize("NFC", name).casefold()).split())
     return key(name)
@@ -107,6 +113,88 @@ def explicit_orcid(row):
     return raw or (next(iter(candidates)) if len(candidates) == 1 else None)
 
 
+def collect_claims(matched):
+    claims = defaultdict(set)
+    for rows in matched:
+        for row in rows:
+            a = openalex_id(row.get("id"))
+            if a:
+                claims[a].update(orcid_claims(row))
+    return claims
+
+
+def identity_for(name, row, show, claims):
+    o, a = explicit_orcid(row), openalex_id(row.get("id"))
+    conflict = len(orcid_claims(row)) > 1 or bool(a and len(claims[a]) > 1)
+    if not o and a and len(claims[a]) == 1:
+        o = next(iter(claims[a]))
+    if o:
+        ident = "id-orcid-" + o.lower()
+    elif a:
+        ident = "id-openalex-" + a.lower()
+    else:
+        # Preserve non-Latin distinctions and reserve identifier namespaces.
+        k = match_key(name) if has_non_latin_letters(name) else match_key(show[name])
+        ident = "id-name-" + sha256(k.encode()).hexdigest()[:24]
+    return ident, o, a, conflict
+
+
+def add_profile(name, row, show, claims, profiles, forms, legacy):
+    ident, o, a, conflict = identity_for(name, row, show, claims)
+    profile = profiles.setdefault(ident, {"orcid": o, "openalex": [], "conflict": False, "name": ""})
+    if a and a not in profile["openalex"]:
+        profile["openalex"].append(a)
+    profile["conflict"] |= conflict
+    display = tidy(name)
+    if not (o or a) and name.isascii():
+        display = show[name]
+    forms[ident][display] += 1
+    for old in (slug(name), slug(show[name])):
+        legacy[old].add(ident)
+    return ident
+
+
+def collect_profiles(papers, matched, show, claims):
+    profiles, forms, legacy = {}, defaultdict(Counter), defaultdict(set)
+    for paper, rows in zip(papers, matched):
+        ids, names = [], []
+        for name, row in zip(paper["a"], rows):
+            ident = add_profile(name, row, show, claims, profiles, forms, legacy)
+            if ident not in ids:
+                ids.append(ident)
+                names.append(name)
+        paper["ai"], paper["a"] = ids, names
+    for ident, profile in profiles.items():
+        counts = forms[ident]
+        profile["name"] = min(counts, key=lambda n, counts=counts: (-counts[n], n.casefold(), n))
+        profile["openalex"].sort()
+    return profiles, legacy
+
+
+def retain_legacy_names(papers, profiles, legacy):
+    # Keep existing name URLs when unambiguous; homonyms get a choice page.
+    rename = {}
+    for ident, profile in profiles.items():
+        old = slug(profile["name"])
+        if ident.startswith("id-name-") and not old.startswith("id-") and legacy[old] == {ident}:
+            rename[ident] = old
+    profiles = {rename.get(i, i): profile for i, profile in profiles.items()}
+    legacy = {old: {rename.get(i, i) for i in ids} for old, ids in legacy.items()}
+    for paper in papers:
+        paper["ai"] = [rename.get(i, i) for i in paper["ai"]]
+        paper["a"] = [profiles[i]["name"] for i in paper["ai"]]
+    return profiles, legacy
+
+
+def retain_openalex_aliases(profiles, legacy, claims):
+    # OpenAlex-only URLs survive a later unambiguous ORCID assignment.
+    for ident, profile in profiles.items():
+        if profile["orcid"]:
+            for a in profile["openalex"]:
+                if len(claims[a]) == 1:
+                    legacy.setdefault("id-openalex-" + a.lower(), set()).add(ident)
+
+
 def resolve(papers, metadata):
     """Set parallel display names and stable profile IDs; return profile data.
 
@@ -116,60 +204,8 @@ def resolve(papers, metadata):
     show = canonical([p["a"] for p in papers])
     matched = [align(p["a"], metadata.get(p.pop("_author_source", p["k"]), {}).get("authorships") or [])
                for p in papers]
-    claims = defaultdict(set)
-    for rows in matched:
-        for r in rows:
-            a = openalex_id(r.get("id"))
-            if a:
-                claims[a].update(orcid_claims(r))
-    profiles, forms, legacy = {}, defaultdict(Counter), defaultdict(set)
-    for p, rows in zip(papers, matched):
-        ids, names = [], []
-        for n, r in zip(p["a"], rows):
-            o, a = explicit_orcid(r), openalex_id(r.get("id"))
-            conflict = len(orcid_claims(r)) > 1 or bool(a and len(claims[a]) > 1)
-            if not o and a and len(claims[a]) == 1:
-                o = next(iter(claims[a]))
-            if o:
-                ident = "id-orcid-" + o.lower()
-            elif a:
-                ident = "id-openalex-" + a.lower()
-            else:
-                # Keep legacy normalization for Latin aliases, but preserve
-                # non-Latin distinctions and reserve identifier namespaces.
-                k = match_key(n) if any(c.isalpha() and "LATIN" not in unicodedata.name(c, "") for c in n) else match_key(show[n])
-                ident = "id-name-" + sha256(k.encode()).hexdigest()[:24]
-            profile = profiles.setdefault(ident, {"orcid": o, "openalex": [], "conflict": False, "name": ""})
-            if a and a not in profile["openalex"]:
-                profile["openalex"].append(a)
-            profile["conflict"] |= conflict
-            forms[ident][tidy(n) if o or a else show[n] if n.isascii() else tidy(n)] += 1
-            for old in (slug(n), slug(show[n])):
-                legacy[old].add(ident)
-            if ident not in ids:
-                ids.append(ident)
-                names.append(n)
-        p["ai"], p["a"] = ids, names
-    for ident, profile in profiles.items():
-        profile["name"] = min(forms[ident], key=lambda n: (-forms[ident][n], n.casefold(), n))
-        profile["openalex"].sort()
-    # Keep existing name-based URLs where they are unambiguous. If an
-    # identified homonym appears, the old URL instead becomes a choice page.
-    rename = {}
-    for i, profile in profiles.items():
-        old = slug(profile["name"])
-        if i.startswith("id-name-") and not old.startswith("id-") and legacy[old] == {i}:
-            rename[i] = old
-    profiles = {rename.get(i, i): profile for i, profile in profiles.items()}
-    legacy = {old: {rename.get(i, i) for i in ids} for old, ids in legacy.items()}
-    for p in papers:
-        p["ai"] = [rename.get(i, i) for i in p["ai"]]
-        p["a"] = [profiles[i]["name"] for i in p["ai"]]
-    # Old name URLs remain valid as explicit choice pages. OpenAlex-only
-    # URLs can also survive a later unambiguous ORCID assignment.
-    for ident, profile in profiles.items():
-        if profile["orcid"]:
-            for a in profile["openalex"]:
-                if len(claims[a]) == 1:
-                    legacy.setdefault("id-openalex-" + a.lower(), set()).add(ident)
+    claims = collect_claims(matched)
+    profiles, legacy = collect_profiles(papers, matched, show, claims)
+    profiles, legacy = retain_legacy_names(papers, profiles, legacy)
+    retain_openalex_aliases(profiles, legacy, claims)
     return profiles, {k: sorted(v) for k, v in sorted(legacy.items()) if k not in profiles}

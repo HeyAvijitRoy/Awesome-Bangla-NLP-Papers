@@ -35,7 +35,7 @@ class AuthorViewTests(unittest.TestCase):
                         self.co[a][b] += 1
 
     def test_graph_no_false_homonym_connection(self):
-        data = build_pages.people_data(self.A, self.co, 2026, self.profiles, self.aliases)
+        data = build_pages.people_data(self.A, self.co, self.profiles, self.aliases)
         nodes = data["nodes"]
         self.assertEqual(len(nodes), 4)
         self.assertEqual(sum(node[0] == "Same Name" for node in nodes), 2)
@@ -47,9 +47,9 @@ class AuthorViewTests(unittest.TestCase):
         json.dumps(data, allow_nan=False)
 
     def test_empty_and_single_node_layout(self):
-        self.assertEqual(build_pages.people_data({}, defaultdict(Counter), 2026)["nodes"], [])
+        self.assertEqual(build_pages.people_data({}, defaultdict(Counter))["nodes"], [])
         p = {"k": "solo", "a": ["Solo"], "ai": ["solo"], "y": 2024, "task": "speech"}
-        data = build_pages.people_data({"solo": [p, p]}, defaultdict(Counter), 2026)
+        data = build_pages.people_data({"solo": [p, p]}, defaultdict(Counter))
         self.assertEqual(data["nodes"][0][-2:], [0.0, 0.0])
         json.dumps(data, allow_nan=False)
 

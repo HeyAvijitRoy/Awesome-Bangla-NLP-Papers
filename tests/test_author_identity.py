@@ -31,13 +31,13 @@ class IdentifierTests(unittest.TestCase):
         self.assertEqual(orcid(" https://orcid.org/" + O1 + " "), O1)
         self.assertEqual(orcid(O2.lower()), O2)
         for invalid in (None, 123, "", "0000-0000-0000-0002", "https://example.org/" + O1,
-                        O1 + "/other", "0000-0000-0000-000１"):
+                        O1 + "/other", "0000-0000-0000-000１", "০০০০-0000-0000-0001"):
             self.assertIsNone(orcid(invalid), invalid)
 
     def test_openalex_formats_and_validation(self):
         self.assertEqual(openalex_id("https://openalex.org/A123"), "A123")
         self.assertEqual(openalex_id("a123"), "A123")
-        for invalid in (None, "", "W123", "A0", "https://evil.test/A123", "A123?x", "A9999999999", "A5317838346"):
+        for invalid in (None, "", "W123", "A0", "https://evil.test/A123", "A123?x", "A9999999999", "A5317838346", "A1২3", "A1３"):
             self.assertIsNone(openalex_id(invalid))
 
     def test_enrichment_preserves_order_and_same_name_authorships(self):

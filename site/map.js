@@ -114,9 +114,15 @@
     if (i < 0) { tip.hidden = true; return; }
     const n = N[i];
     const best = [...adj[i]].sort((a, b) => b[1] - a[1]).slice(0, 3).map((e) => esc(N[e[0]][0]));
-    tip.innerHTML = `<b>${esc(n[0])}</b>${n._ambiguous ? `<span>${esc(n._detail)}</span>` : ""}<span>${n[2]} paper${n[2] === 1 ? "" : "s"}${n[4] ? `, ${n[4] === n[5] ? n[4] : `${n[4]} to ${n[5]}`}` : ""}</span>
-      <span>${n[3] >= 0 ? `Mostly ${esc(T[n[3]].toLowerCase())}` : ""}</span>${best.length ? `<span>Writes most with ${best.join(", ")}</span>` : ""}
-      ${i === picked ? `<span class="tip-a"><a href="author/${encodeURIComponent(n[1])}.html">Open page</a><button type="button" data-from="${i}">Start a connection here</button></span>` : ""}`;
+    const detail = n._ambiguous ? `<span>${esc(n._detail)}</span>` : "";
+    const years = n[4] === n[5] ? n[4] : `${n[4]} to ${n[5]}`;
+    const yearLabel = n[4] ? `, ${years}` : "";
+    const topic = n[3] >= 0 ? `Mostly ${esc(T[n[3]].toLowerCase())}` : "";
+    const collaborators = best.length ? `<span>Writes most with ${best.join(", ")}</span>` : "";
+    const actions = i === picked ? `<span class="tip-a"><a href="author/${encodeURIComponent(n[1])}.html">Open page</a><button type="button" data-from="${i}">Start a connection here</button></span>` : "";
+    tip.innerHTML = `<b>${esc(n[0])}</b>${detail}<span>${n[2]} paper${n[2] === 1 ? "" : "s"}${yearLabel}</span>
+      <span>${topic}</span>${collaborators}
+      ${actions}`;
     tip.hidden = false;
     const w = tip.offsetWidth, h = tip.offsetHeight, x = X(n), y = Y(n);
     tip.style.left = `${Math.min(Math.max(8, x + 14), W - w - 8)}px`;
@@ -190,7 +196,10 @@
       const w = fold(inp.value).split(/\s+/).filter(Boolean);
       opts = w.length ? N.map((_, i) => i).filter((i) => w.every((x) => N[i]._f.includes(x))).slice(0, 7) : [];
       cur = 0;
-      ul.innerHTML = opts.map((i, j) => `<li role="option" data-i="${i}" aria-selected="${j === cur}">${esc(N[i][0])}${N[i]._ambiguous ? ` <small>${esc(N[i]._detail)}</small>` : ""}<small>${N[i][2]}</small></li>`).join("");
+      ul.innerHTML = opts.map((i, j) => {
+        const detail = N[i]._ambiguous ? ` <small>${esc(N[i]._detail)}</small>` : "";
+        return `<li role="option" data-i="${i}" aria-selected="${j === cur}">${esc(N[i][0])}${detail}<small>${N[i][2]}</small></li>`;
+      }).join("");
       ul.hidden = !opts.length; inp.setAttribute("aria-expanded", String(!!opts.length));
     };
     inp.addEventListener("input", () => { pick[id] = -1; list(); });
@@ -217,7 +226,10 @@
   }
   let papers = null;
   const loadPapers = () => (papers ? Promise.resolve(papers) : fetch(`papers.json?v=${V}`).then((r) => r.json()).then((d) => (papers = d.papers)));
-  const person = (i) => `<a href="author/${encodeURIComponent(N[i][1])}.html">${esc(N[i][0])}${N[i]._ambiguous ? ` (${esc(N[i]._detail)})` : ""}</a>`;
+  const person = (i) => {
+    const detail = N[i]._ambiguous ? ` (${esc(N[i]._detail)})` : "";
+    return `<a href="author/${encodeURIComponent(N[i][1])}.html">${esc(N[i][0])}${detail}</a>`;
+  };
 
   function connect() {
     const { fa: a, fb: b } = pick, el = $("route");
