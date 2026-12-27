@@ -84,6 +84,10 @@ jobs:
           OPENALEX_KEY: ${{ secrets.OPENALEX_KEY }}
         run: python scripts/enrich.py || echo "::warning::OpenAlex could not be reached. The site uses last month's data."
 
+      # Also runs on push, so a new entry in results/overrides.json reaches the site.
+      - name: Apply label overrides
+        run: python scripts/merge.py
+
       # site/papers.json is built here for the website only and never committed.
       - name: Build README and website data
         run: python scripts/build_site.py && python scripts/build_stats.py && python scripts/build_pages.py
