@@ -207,6 +207,35 @@ window.ABN = (() => {
     gc.src = "https://gc.zgo.at/count.js";
     gc.dataset.goatcounter = "https://awesomebanglanlp.goatcounter.com/count";
     document.head.append(gc);
+    views();
+  }
+
+  // Shows how often this page was opened, under its heading, and the whole site's total in the footer.
+  // GoatCounter answers 404 for a page nobody has opened before, so the reader is the first.
+  function views() {
+    const get = async (path) => {
+      const r = await fetch(`https://awesomebanglanlp.goatcounter.com/counter/${encodeURIComponent(path)}.json`);
+      if (r.status === 404) return 1;
+      if (!r.ok) throw new Error(r.status);
+      return Math.max(1, Number((await r.json()).count.replace(/\D/g, "")));
+    };
+    const canon = document.querySelector('link[rel="canonical"]');
+    const under = document.querySelector(".hero .pg-where") || document.querySelector(".hero .hero-lede");
+    if (canon && under) {
+      const p = document.createElement("p");
+      p.className = "views";
+      under.after(p);
+      get(new URL(canon.href).pathname).then((n) => {
+        p.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>';
+        p.append(`${n.toLocaleString("en")} ${n === 1 ? "view" : "views"}`);
+      }).catch(() => {});
+    }
+    const list = document.getElementById("ft-status");
+    if (list) get("TOTAL").then((n) => {
+      const li = document.createElement("li");
+      li.textContent = `${n.toLocaleString("en")} site ${n === 1 ? "view" : "views"}`;
+      list.append(li);
+    }).catch(() => {});
   }
 
   return { group, bindGroups, chips, popular, esc, fold, slug, toast, copy, download, saved, save, badge };

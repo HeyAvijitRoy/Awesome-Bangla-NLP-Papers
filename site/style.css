@@ -1251,3 +1251,7 @@ h1.lede { font-weight: 400; }
 .pg-where a { margin-left: var(--s2); color: var(--band-lilac); white-space: nowrap; }
 .pg-sec h2 a { color: inherit; text-decoration-color: var(--rule); }
 .pg-sec h2 a:hover { color: var(--nil); }
+
+/* View count under a page heading. The line keeps its height while the number loads. */
+.views { display: flex; align-items: center; gap: 0.5em; min-height: 1.5rem; margin: var(--s4) 0 0; color: var(--band-text); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.views svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
