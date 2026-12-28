@@ -200,5 +200,14 @@ window.ABN = (() => {
   const here = document.querySelector('.sections [aria-current="page"]');
   if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.offsetLeft - 60;
 
+  // Counts page views with GoatCounter: no cookies. Skipped on local copies and forks.
+  if (location.hostname === "awesomebanglanlp.org") {
+    const gc = document.createElement("script");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    gc.dataset.goatcounter = "https://awesomebanglanlp.goatcounter.com/count";
+    document.head.append(gc);
+  }
+
   return { group, bindGroups, chips, popular, esc, fold, slug, toast, copy, download, saved, save, badge };
 })();

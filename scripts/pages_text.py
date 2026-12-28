@@ -68,6 +68,7 @@ def static_pages(sh, hero, sec, n) -> None:
               + "".join(f"<div><dt><a href='{u}'>{u}</a></dt><dd>{d}</dd></div>" for u, d in files) + "</dl>"
               + code(f"import requests\ndata = requests.get(\"{base}papers.json\").json()\nspeech = [p for p in data[\"papers\"] if p[\"task\"] == \"speech\"]")
               + "<p>New papers also come as a <a href='feed.xml'>feed</a>, and each topic has its own, such as <a href='topic/speech.xml'>speech</a>. Citation and author data come from <a href='https://openalex.org'>OpenAlex</a>.</p>", id_="data")
+        + sec("Privacy", "<p>We count page views with <a href='https://www.goatcounter.com'>GoatCounter</a>, which uses no cookies and does not follow you to other sites. Your saved list stays in your own browser.</p>", id_="privacy")
         + sec("Cite this list", "<p>If the list helped your research, please cite the dataset.</p>"
               + code("CITATION") + '<button type="button" class="btn" data-copy="#cite .bib">Copy BibTeX</button>', id_="cite")
         + "</main>")
