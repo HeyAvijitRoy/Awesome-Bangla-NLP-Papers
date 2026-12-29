@@ -1,0 +1,1374 @@
+{
+ "orcid-identifier": {
+  "uri": "https://sandbox.orcid.org/0000-0002-7319-2192",
+  "host": "sandbox.orcid.org"
+ },
+ "preferences": {
+  "locale": "en"
+ },
+ "person": {
+  "name": {
+   "given-names": {
+    "value": "Three"
+   },
+   "family-name": {
+    "value": "releasecandidate1"
+   },
+   "credit-name": null
+  },
+  "other-names": {
+   "other-name": [
+    {
+     "content": "Other Name"
+    },
+    {
+     "content": "{}"
+    }
+   ]
+  },
+  "biography": null,
+  "researcher-urls": {
+   "researcher-url": [
+    {
+     "url-name": "Site # 1",
+     "url": {
+      "value": "https://site1.com/"
+     }
+    },
+    {
+     "url-name": "{{}}{}",
+     "url": {
+      "value": "http://www.fjksbl.com"
+     }
+    }
+   ]
+  },
+  "emails": {
+   "email": []
+  },
+  "addresses": {
+   "address": [
+    {
+     "country": {
+      "value": "US"
+     }
+    },
+    {
+     "country": {
+      "value": "US"
+     }
+    }
+   ]
+  },
+  "keywords": {
+   "keyword": [
+    {
+     "content": "{{{}}}}{}{{}}}{{{{}}{}{}{}{}{}{}{"
+    },
+    {
+     "content": "keyword1"
+    }
+   ]
+  },
+  "external-identifiers": {
+   "external-identifier": [
+    {
+     "external-id-type": "My ID System",
+     "external-id-value": "A-0003",
+     "external-id-url": {
+      "value": "https://myid.com/A-0003"
+     },
+     "external-id-relationship": "self"
+    }
+   ]
+  }
+ },
+ "activities-summary": {
+  "distinctions": {
+   "affiliation-group": [
+    {
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "external-identifier-value2",
+        "external-id-normalized": {
+         "value": "external-identifier-value2",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org/2"
+        },
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "external-identifier-value",
+        "external-id-normalized": {
+         "value": "external-identifier-value",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "summaries": [
+      {
+       "distinction-summary": {
+        "department-name": "department-name",
+        "role-title": "role-title",
+        "start-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "organization": {
+         "name": "common:name",
+         "address": {
+          "city": "common:city",
+          "region": "common:region",
+          "country": "AF"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "http://dx.doi.org/10.13039/100000001",
+          "disambiguation-source": "FUNDREF"
+         }
+        },
+        "url": {
+         "value": "http://tempuri.org"
+        },
+        "external-ids": {
+         "external-id": [
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value",
+           "external-id-normalized": {
+            "value": "external-identifier-value",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org"
+           },
+           "external-id-relationship": "self"
+          },
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value2",
+           "external-id-normalized": {
+            "value": "external-identifier-value2",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org/2"
+           },
+           "external-id-relationship": "self"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "educations": {
+   "affiliation-group": [
+    {
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "external-identifier-value2",
+        "external-id-normalized": {
+         "value": "external-identifier-value2",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org/2"
+        },
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "external-identifier-value",
+        "external-id-normalized": {
+         "value": "external-identifier-value",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "summaries": [
+      {
+       "education-summary": {
+        "department-name": "department-name",
+        "role-title": "role-title",
+        "start-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "organization": {
+         "name": "common:name",
+         "address": {
+          "city": "common:city",
+          "region": "common:region",
+          "country": "AF"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "http://dx.doi.org/10.13039/100000001",
+          "disambiguation-source": "FUNDREF"
+         }
+        },
+        "url": {
+         "value": "http://tempuri.org"
+        },
+        "external-ids": {
+         "external-id": [
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value",
+           "external-id-normalized": {
+            "value": "external-identifier-value",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org"
+           },
+           "external-id-relationship": "self"
+          },
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value2",
+           "external-id-normalized": {
+            "value": "external-identifier-value2",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org/2"
+           },
+           "external-id-relationship": "self"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "education-summary": {
+        "department-name": "!GAllows!",
+        "role-title": "role-title",
+        "start-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "organization": {
+         "name": "common:name",
+         "address": {
+          "city": "common:city",
+          "region": "common:region",
+          "country": "AF"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "http://dx.doi.org/10.13039/100000003",
+          "disambiguation-source": "FUNDREF"
+         }
+        },
+        "url": {
+         "value": "http://tempuri.org"
+        },
+        "external-ids": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "employments": {
+   "affiliation-group": [
+    {
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "external-identifier-value2",
+        "external-id-normalized": {
+         "value": "external-identifier-value2",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org/2"
+        },
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "external-identifier-value",
+        "external-id-normalized": {
+         "value": "external-identifier-value",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "summaries": [
+      {
+       "employment-summary": {
+        "department-name": "department-name",
+        "role-title": "role-title",
+        "start-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "organization": {
+         "name": "common:name",
+         "address": {
+          "city": "common:city",
+          "region": "common:region",
+          "country": "AF"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "http://dx.doi.org/10.13039/100000001",
+          "disambiguation-source": "FUNDREF"
+         }
+        },
+        "url": {
+         "value": "http://tempuri.org"
+        },
+        "external-ids": {
+         "external-id": [
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value",
+           "external-id-normalized": {
+            "value": "external-identifier-value",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org"
+           },
+           "external-id-relationship": "self"
+          },
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value2",
+           "external-id-normalized": {
+            "value": "external-identifier-value2",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org/2"
+           },
+           "external-id-relationship": "self"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "fundings": {
+   "group": [
+    {
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "1234",
+        "external-id-normalized": null,
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org/12345"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "funding-summary": [
+      {
+       "title": {
+        "title": {
+         "value": "Grant title"
+        },
+        "translated-title": {
+         "value": "Translated title",
+         "language-code": "en"
+        }
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "grant_number",
+          "external-id-value": "1234",
+          "external-id-normalized": null,
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "http://tempuri.org/12345"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://alt-url.org"
+       },
+       "type": "grant",
+       "start-date": {
+        "year": {
+         "value": "2000"
+        },
+        "month": {
+         "value": "02"
+        },
+        "day": {
+         "value": "02"
+        }
+       },
+       "end-date": {
+        "year": {
+         "value": "2020"
+        },
+        "month": {
+         "value": "02"
+        },
+        "day": {
+         "value": "02"
+        }
+       },
+       "organization": {
+        "name": "Wellcome Trust",
+        "address": {
+         "city": "London",
+         "region": null,
+         "country": "GB"
+        },
+        "disambiguated-organization": {
+         "disambiguated-organization-identifier": "http://dx.doi.org/10.13039/100000001",
+         "disambiguation-source": "FUNDREF"
+        }
+       }
+      },
+      {
+       "title": {
+        "title": {
+         "value": "Grant title"
+        },
+        "translated-title": {
+         "value": "Translated title",
+         "language-code": "en"
+        }
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "grant_number",
+          "external-id-value": "1234",
+          "external-id-normalized": null,
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "http://tempuri.org/12345"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://alt-url.org"
+       },
+       "type": "grant",
+       "start-date": {
+        "year": {
+         "value": "2000"
+        },
+        "month": {
+         "value": "02"
+        },
+        "day": {
+         "value": "02"
+        }
+       },
+       "end-date": {
+        "year": {
+         "value": "2020"
+        },
+        "month": {
+         "value": "02"
+        },
+        "day": {
+         "value": "02"
+        }
+       },
+       "organization": {
+        "name": "Wellcome Trust",
+        "address": {
+         "city": "London",
+         "region": null,
+         "country": "GB"
+        },
+        "disambiguated-organization": {
+         "disambiguated-organization-identifier": "http://dx.doi.org/10.13039/100000001",
+         "disambiguation-source": "FUNDREF"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "invited-positions": {
+   "affiliation-group": [
+    {
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "external-identifier-value2",
+        "external-id-normalized": {
+         "value": "external-identifier-value2",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org/2"
+        },
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "external-identifier-value",
+        "external-id-normalized": {
+         "value": "external-identifier-value",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "summaries": [
+      {
+       "invited-position-summary": {
+        "department-name": "department-name",
+        "role-title": "role-title",
+        "start-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "organization": {
+         "name": "common:name",
+         "address": {
+          "city": "common:city",
+          "region": "common:region",
+          "country": "AF"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "http://dx.doi.org/10.13039/100000001",
+          "disambiguation-source": "FUNDREF"
+         }
+        },
+        "url": {
+         "value": "http://tempuri.org"
+        },
+        "external-ids": {
+         "external-id": [
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value",
+           "external-id-normalized": {
+            "value": "external-identifier-value",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org"
+           },
+           "external-id-relationship": "self"
+          },
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value2",
+           "external-id-normalized": {
+            "value": "external-identifier-value2",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org/2"
+           },
+           "external-id-relationship": "self"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "memberships": {
+   "affiliation-group": [
+    {
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "external-identifier-value2",
+        "external-id-normalized": {
+         "value": "external-identifier-value2",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org/2"
+        },
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "external-identifier-value",
+        "external-id-normalized": {
+         "value": "external-identifier-value",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "summaries": [
+      {
+       "membership-summary": {
+        "department-name": "department-name",
+        "role-title": "role-title",
+        "start-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "organization": {
+         "name": "common:name",
+         "address": {
+          "city": "common:city",
+          "region": "common:region",
+          "country": "AF"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "http://dx.doi.org/10.13039/100000001",
+          "disambiguation-source": "FUNDREF"
+         }
+        },
+        "url": {
+         "value": "http://tempuri.org"
+        },
+        "external-ids": {
+         "external-id": [
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value",
+           "external-id-normalized": {
+            "value": "external-identifier-value",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org"
+           },
+           "external-id-relationship": "self"
+          },
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value2",
+           "external-id-normalized": {
+            "value": "external-identifier-value2",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org/2"
+           },
+           "external-id-relationship": "self"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "peer-reviews": {
+   "group": [
+    {
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "peer-review",
+        "external-id-value": "issn:1741-4857",
+        "external-id-normalized": null,
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": null
+       }
+      ]
+     },
+     "peer-review-group": [
+      {
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "source-work-id",
+          "external-id-value": "1234",
+          "external-id-normalized": {
+           "value": "1234",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://localsystem.org/1234"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "peer-review-summary": [
+        {
+         "reviewer-role": "reviewer",
+         "external-ids": {
+          "external-id": [
+           {
+            "external-id-type": "source-work-id",
+            "external-id-value": "1234",
+            "external-id-normalized": {
+             "value": "1234",
+             "transient": true
+            },
+            "external-id-normalized-error": null,
+            "external-id-url": {
+             "value": "https://localsystem.org/1234"
+            },
+            "external-id-relationship": "self"
+           }
+          ]
+         },
+         "review-url": {
+          "value": "https://alt-url.com"
+         },
+         "review-type": "review",
+         "completion-date": {
+          "year": {
+           "value": "2012"
+          },
+          "month": {
+           "value": "08"
+          },
+          "day": {
+           "value": "01"
+          }
+         },
+         "review-group-id": "issn:1741-4857",
+         "convening-organization": {
+          "name": "ORCID",
+          "address": {
+           "city": "Bethesda",
+           "region": "MD",
+           "country": "US"
+          },
+          "disambiguated-organization": {
+           "disambiguated-organization-identifier": "385488",
+           "disambiguation-source": "RINGGOLD"
+          }
+         }
+        },
+        {
+         "reviewer-role": "reviewer",
+         "external-ids": {
+          "external-id": [
+           {
+            "external-id-type": "source-work-id",
+            "external-id-value": "1234",
+            "external-id-normalized": {
+             "value": "1234",
+             "transient": true
+            },
+            "external-id-normalized-error": null,
+            "external-id-url": {
+             "value": "https://localsystem.org/1234"
+            },
+            "external-id-relationship": "self"
+           }
+          ]
+         },
+         "review-url": {
+          "value": "https://alt-url.com"
+         },
+         "review-type": "review",
+         "completion-date": {
+          "year": {
+           "value": "2012"
+          },
+          "month": {
+           "value": "08"
+          },
+          "day": {
+           "value": "01"
+          }
+         },
+         "review-group-id": "issn:1741-4857",
+         "convening-organization": {
+          "name": "ORCID",
+          "address": {
+           "city": "Bethesda",
+           "region": "MD",
+           "country": "US"
+          },
+          "disambiguated-organization": {
+           "disambiguated-organization-identifier": "385488",
+           "disambiguation-source": "RINGGOLD"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "qualifications": {
+   "affiliation-group": [
+    {
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "external-identifier-value2",
+        "external-id-normalized": {
+         "value": "external-identifier-value2",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org/2"
+        },
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "external-identifier-value",
+        "external-id-normalized": {
+         "value": "external-identifier-value",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "summaries": [
+      {
+       "qualification-summary": {
+        "department-name": "department-name",
+        "role-title": "role-title",
+        "start-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "organization": {
+         "name": "common:name",
+         "address": {
+          "city": "common:city",
+          "region": "common:region",
+          "country": "AF"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "http://dx.doi.org/10.13039/100000001",
+          "disambiguation-source": "FUNDREF"
+         }
+        },
+        "url": {
+         "value": "http://tempuri.org"
+        },
+        "external-ids": {
+         "external-id": [
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value",
+           "external-id-normalized": {
+            "value": "external-identifier-value",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org"
+           },
+           "external-id-relationship": "self"
+          },
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value2",
+           "external-id-normalized": {
+            "value": "external-identifier-value2",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org/2"
+           },
+           "external-id-relationship": "self"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "services": {
+   "affiliation-group": [
+    {
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "external-identifier-value2",
+        "external-id-normalized": {
+         "value": "external-identifier-value2",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org/2"
+        },
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "grant_number",
+        "external-id-value": "external-identifier-value",
+        "external-id-normalized": {
+         "value": "external-identifier-value",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "http://tempuri.org"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "summaries": [
+      {
+       "service-summary": {
+        "department-name": "department-name",
+        "role-title": "role-title",
+        "start-date": {
+         "year": {
+          "value": "1949"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "1951"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "organization": {
+         "name": "common:name",
+         "address": {
+          "city": "common:city",
+          "region": "common:region",
+          "country": "AF"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "http://dx.doi.org/10.13039/100011942",
+          "disambiguation-source": "FUNDREF"
+         }
+        },
+        "url": {
+         "value": "http://tempuri.org"
+        },
+        "external-ids": {
+         "external-id": [
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value",
+           "external-id-normalized": {
+            "value": "external-identifier-value",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org"
+           },
+           "external-id-relationship": "self"
+          },
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value2",
+           "external-id-normalized": {
+            "value": "external-identifier-value2",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org/2"
+           },
+           "external-id-relationship": "self"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "service-summary": {
+        "department-name": "department-name",
+        "role-title": "role-title",
+        "start-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "1948"
+         },
+         "month": {
+          "value": "02"
+         },
+         "day": {
+          "value": "02"
+         }
+        },
+        "organization": {
+         "name": "common:name",
+         "address": {
+          "city": "common:city",
+          "region": "common:region",
+          "country": "AF"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "http://dx.doi.org/10.13039/100000001",
+          "disambiguation-source": "FUNDREF"
+         }
+        },
+        "url": {
+         "value": "http://tempuri.org"
+        },
+        "external-ids": {
+         "external-id": [
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value",
+           "external-id-normalized": {
+            "value": "external-identifier-value",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org"
+           },
+           "external-id-relationship": "self"
+          },
+          {
+           "external-id-type": "grant_number",
+           "external-id-value": "external-identifier-value2",
+           "external-id-normalized": {
+            "value": "external-identifier-value2",
+            "transient": true
+           },
+           "external-id-normalized-error": null,
+           "external-id-url": {
+            "value": "http://tempuri.org/2"
+           },
+           "external-id-relationship": "self"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "works": {
+   "group": [
+    {
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1087/20120404",
+        "external-id-normalized": {
+         "value": "10.1087/20120404",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.1087/20120404"
+        },
+        "external-id-relationship": "version-of"
+       },
+       {
+        "external-id-type": "doi",
+        "external-id-value": "work:doi",
+        "external-id-normalized": null,
+        "external-id-normalized-error": {
+         "error-code": "8001",
+         "error-message": "Cannot normalize identifier value doi:work:doi",
+         "transient": true
+        },
+        "external-id-url": {
+         "value": "http://orcid.org"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "work-summary": [
+      {
+       "title": {
+        "title": {
+         "value": "Work Title"
+        },
+        "subtitle": null,
+        "translated-title": {
+         "value": "Translated-title",
+         "language-code": "en"
+        }
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.1087/20120404",
+          "external-id-normalized": {
+           "value": "10.1087/20120404",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://doi.org/10.1087/20120404"
+          },
+          "external-id-relationship": "version-of"
+         },
+         {
+          "external-id-type": "doi",
+          "external-id-value": "work:doi",
+          "external-id-normalized": null,
+          "external-id-normalized-error": {
+           "error-code": "8001",
+           "error-message": "Cannot normalize identifier value doi:work:doi",
+           "transient": true
+          },
+          "external-id-url": {
+           "value": "http://orcid.org"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "http://alt-uri.org"
+       },
+       "type": "journal-article",
+       "publication-date": {
+        "year": {
+         "value": "2012"
+        },
+        "month": {
+         "value": "10"
+        },
+        "day": {
+         "value": "01"
+        }
+       },
+       "journal-title": {
+        "value": "Jounral Title"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

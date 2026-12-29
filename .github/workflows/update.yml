@@ -90,7 +90,15 @@ jobs:
 
       # site/papers.json is built here for the website only and never committed.
       - name: Build README and website data
-        run: python scripts/build_site.py && python scripts/build_stats.py && python scripts/build_pages.py
+        run: |
+          python scripts/build_site.py && python scripts/build_stats.py
+          # Public ORCID profiles: asked for again every month, taken from the website on a push.
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python scripts/orcid.py --reuse
+          else
+            python scripts/orcid.py
+          fi
+          python scripts/build_pages.py
 
       - name: Commit updated files
         run: |

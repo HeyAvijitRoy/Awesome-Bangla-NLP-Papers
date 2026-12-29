@@ -1256,3 +1256,20 @@ h1.lede { font-weight: 400; }
 /* View count under a page heading. The line keeps its height while the number loads. */
 .views { display: flex; align-items: center; gap: 0.5em; min-height: 1.5rem; margin: var(--s4) 0 0; color: var(--band-text); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
 .views svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+/* What an author page shows from ORCID. */
+.pg-sec + .pg-sec:has(> .cv) { margin-top: 3rem; }
+.pg-now { margin: var(--s2) 0 0; color: var(--band-lilac); font-size: var(--fs-lg); }
+.bio { margin-top: var(--s4); max-width: 44rem; }
+.bio p { margin: 0; line-height: 1.75; }
+.kw { display: flex; flex-wrap: wrap; gap: var(--s2); max-width: 46rem; margin: var(--s5) 0 0; padding: 0; list-style: none; }
+.kw li { padding: 3px var(--s3); border: 1px solid var(--rule); border-radius: var(--radius); font-size: var(--fs-sm); color: var(--muted); }
+.cv { max-width: 50rem; margin: var(--s4) 0 0; padding: 0; list-style: none; }
+.cv li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s5); padding: var(--s4) 0; border-top: 1px solid var(--rule); }
+.cv li:first-child { border-top: 0; padding-top: var(--s2); }
+.cv-t { font-weight: 500; overflow-wrap: anywhere; }
+.cv-t a { color: inherit; text-decoration-color: var(--rule); }
+.cv-t a:hover { color: var(--nil); }
+.cv-m { grid-column: 1; color: var(--muted); font-size: var(--fs-sm); }
+.cv-y { grid-column: 2; grid-row: 1; color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; }
+@media (max-width: 34rem) { .cv li { grid-template-columns: minmax(0, 1fr); } .cv-y { grid-column: 1; grid-row: auto; } }

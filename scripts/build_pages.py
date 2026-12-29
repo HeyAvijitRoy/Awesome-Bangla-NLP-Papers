@@ -23,6 +23,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_site import BIB_DIR, CONTRIB_NAMES, ROLE_NAMES, SITE, SITE_URL, TASK_NAMES  # noqa: E402
 import cards  # noqa: E402
+import orcid_view as ov  # noqa: E402
 import seo  # noqa: E402
 from author_identity import author_ids, labels  # noqa: E402
 from seo import clip, place, trail  # noqa: E402
@@ -289,7 +290,7 @@ def person_summary(a, ps, year):
     return ys, lo, hi, bits
 
 
-def person_hero(a, name, ps, ys, bounds, year, bits):
+def person_hero(a, name, ps, ys, bounds, year, bits, now=""):
     lo, hi = bounds
     if lo < 2005:
         start = 1994
@@ -298,7 +299,7 @@ def person_hero(a, name, ps, ys, bounds, year, bits):
     else:
         start = 2015
     bars = year_bars(ys, min(lo, start), max(year, hi), f"Papers by {name} per year") if len(ps) > 1 else ""
-    return hero([("People", PEOPLE_PAGE)], esc(name), f'<p class="hero-lede">{", ".join(bits)}.</p>',
+    return hero([("People", PEOPLE_PAGE)], esc(name), (f'<p class="pg-now">{esc(now)}</p>' if now else "") + f'<p class="hero-lede">{", ".join(bits)}.</p>',
                 bars
                 + f'<div class="hbs"><a class="hb" href="map.html#a={quote(a)}">See connections</a></div>')
 
@@ -323,9 +324,9 @@ def profile_note(profile):
     return "No matched identifier: this name-based profile may represent more than one person."
 
 
-def person_sidebar(ps, coauthors, names, profile, name, path):
+def person_sidebar(ps, coauthors, names, profile, name, path, o=None):
     t = Counter(p["task"] for p in ps if p["task"] in TOPICS)
-    side = ""
+    side = ov.side(o) if o else ""
     if t:
         side += "<h2>Topics</h2>" + hbars([(TOPICS[k][0], n, f"topic/{k}.html") for k, n in t.most_common(6)])
     cs = coauthors.most_common()
@@ -334,35 +335,51 @@ def person_sidebar(ps, coauthors, names, profile, name, path):
         if len(cs) > 12:
             side += (f'<details class="rest"><summary>Show {len(cs) - 12} more</summary><p class="side-p">'
                      + ", ".join(f'<a href="{person_url(b)}">{esc(names[b])}</a>' for b, _ in cs[12:]) + "</p></details>")
-    if profile.get("orcid"):
-        o = profile["orcid"]
-        side += f'<p class="side-p">ORCID (via OpenAlex): <a href="https://orcid.org/{esc(o)}">{esc(o)}</a></p>'
+    if profile.get("orcid") and not o:
+        i = profile["orcid"]
+        side += f'<p class="side-p">ORCID (via OpenAlex): <a href="https://orcid.org/{esc(i)}">{esc(i)}</a></p>'
     if profile.get("openalex"):
         side += '<p class="side-p">OpenAlex: ' + ", ".join(
             f'<a href="https://openalex.org/{esc(i)}">{esc(i)}</a>' for i in profile["openalex"]) + '</p>'
+    if o:
+        side += ('<p class="pg-fix">The biography, positions and links come from this person’s public '
+                 f'<a href="https://orcid.org/{o["orcid"]}">ORCID record</a>. Is this you? Change it there and this page follows next month.</p>')
+    else:
+        side += (f'<p class="pg-fix">Is this you? Your ORCID biography, positions and links can be shown here. '
+                 f'<a href="{esc(fix_url("person", name, path))}">Send us your ORCID</a></p>')
     side += (f'<p class="pg-fix">{profile_note(profile)} '
              f'<a href="{esc(fix_url("person", name, path))}">Fix this page</a></p>')
     return t, side
 
 
-def person_pages(sh: Shell, authors: dict, co: dict, year: int, profiles: dict) -> list[str]:
+def person_pages(sh: Shell, authors: dict, co: dict, year: int, profiles: dict, orcids: dict | None = None) -> list[str]:
     done = []
     names = labels(p for ps in authors.values() for p in ps)
     for a, ps in authors.items():
         name = names[a]
         profile = profiles.get(a, {})
+        o = (orcids or {}).get(a, {})
+        now = ov.headline(o)
         path = person_url(a)
         ys, lo, hi, bits = person_summary(a, ps, year)
-        h = person_hero(a, name, ps, ys, (lo, hi), year, bits)
+        h = person_hero(a, name, ps, ys, (lo, hi), year, bits, now)
         ps, left = person_papers(ps)
-        t, side = person_sidebar(ps, co[a], names, profile, name, path)
-        sh.page(path, f"{name}: Bangla NLP papers and co-authors | Awesome Bangla NLP", f"{name} has {', '.join(bits)}. See every paper, topic and co-author.", h,
+        if o:
+            intro = ov.about(o)
+            left = (sec("About", intro) if intro else "") + left + ov.after_papers(o, sec)
+        t, side = person_sidebar(ps, co[a], names, profile, name, path, o)
+        desc = f"{name}{', ' + now if now else ''}. {bits[0]}{', ' + ', '.join(bits[1:]) if bits[1:] else ''}. {o.get('bio') or 'See every paper, topic and co-author.'}"
+        extra = ov.person_ld(o) if o else {}
+        person = {"@type": "Person", "@id": SITE_URL + path, "name": name, "url": SITE_URL + path,
+                  "knowsAbout": list(dict.fromkeys(["Bangla NLP"] + [TOPICS[k][0] for k, _ in t.most_common(4)] + o.get("keywords", []))), **extra}
+        listed = len(ps) > 1 or ov.rich(o)
+        sh.page(path, f"{name}: Bangla NLP papers and co-authors | Awesome Bangla NLP", desc, h,
                 f'<main class="pg-main pg-cols" id="results"><div>{left}</div><aside class="pg-side" aria-label="About {esc(name)}">{side}</aside></main>',
-                PEOPLE_PAGE, index=len(ps) > 1, og=name, kind="profile",
-                card={"big": True, "sub": profile_card_subtitle(profile, bits[0]), **({"bars": [ys[y] for y in range(lo, max(year, hi) + 1)], "from": lo, "to": max(year, hi)} if hi - lo > 2 else {"foot": ps[0]["t"]})},
-                ld=[{"@type": "Person", "@id": SITE_URL + path, "name": name, "url": SITE_URL + path, "knowsAbout": ["Bangla NLP"] + [TOPICS[k][0] for k, _ in t.most_common(4)]},
+                PEOPLE_PAGE, index=listed, og=name, kind="profile",
+                card={"big": True, "sub": f"{clip(now, 60)} · {bits[0]}" if now else profile_card_subtitle(profile, bits[0]), **({"bars": [ys[y] for y in range(lo, max(year, hi) + 1)], "from": lo, "to": max(year, hi)} if hi - lo > 2 else {"foot": ps[0]["t"]})},
+                ld=[{"@type": "ProfilePage", "url": SITE_URL + path, "mainEntity": person},
                     trail(SITE_URL, [("People", PEOPLE_PAGE), (name, path)])])
-        if len(ps) > 1:
+        if listed:
             done.append(path)
     return done
 
@@ -666,7 +683,8 @@ def main() -> int:
                 A[a].append(p)
     cells, keys = gap_map(M)
     ok = paper_pages(sh, P, by, cited_by, related(P), res_of)
-    ok += person_pages(sh, A, co, B, profiles)
+    orcids = json.loads((SITE / "orcid.json").read_text(encoding="utf-8"))["people"] if (SITE / "orcid.json").exists() else {}
+    ok += person_pages(sh, A, co, B, profiles, orcids)
     legacy_pages(aliases, profiles, A)
     ok += topic_pages(sh, M, D, Mo, cells, B)
     ok += year_pages(sh, M, B)

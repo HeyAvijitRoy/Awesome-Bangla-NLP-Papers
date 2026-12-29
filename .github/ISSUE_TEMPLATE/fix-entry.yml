@@ -18,6 +18,7 @@ body:
       options:
         - Authors, title or venue
         - Two people share one page, or one person has two
+        - Add my ORCID to my author page
         - Wrong topic
         - The same paper appears twice
         - Missing citation, dataset or model
