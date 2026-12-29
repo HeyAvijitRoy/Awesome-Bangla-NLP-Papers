@@ -127,6 +127,7 @@ mark {
   padding: var(--s1) var(--s3); cursor: pointer;
   min-height: 2.25rem;
 }
+.btn[hidden] { display: none; }
 .btn:hover { background: var(--nil-soft); }
 .btn:disabled { opacity: 0.5; cursor: default; }
 .btn-quiet { border-color: var(--rule); color: var(--ink); }

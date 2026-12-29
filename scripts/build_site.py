@@ -32,7 +32,7 @@ START, END = "<!-- PAPERS:START -->", "<!-- PAPERS:END -->"
 NEW_SHOWN = 30  # the README lists at most this many new papers; the website has the rest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from people import canonical  # noqa: E402
+from author_identity import resolve  # noqa: E402
 from process import get_field  # noqa: E402
 
 TASK_NAMES = {
@@ -183,6 +183,7 @@ def fold_versions(papers: list[dict], versions: dict[str, str]) -> list[dict]:
         main.setdefault("also", []).append({"k": p["k"], "t": p["t"], "v": p["v"], "y": p["y"], "u": p["u"]})
         if not main["a"]:
             main["a"] = p["a"]
+            main["_author_source"] = p["k"]
         if ARXIV.search(p["pdf"] or p["u"] or "") and not main["pdf"]:
             main["pdf"] = p["pdf"]
     return out
@@ -234,7 +235,7 @@ def build() -> tuple[dict, list[dict]]:
     has_history = len(new_files) > 1
     papers = []
     for key, bib in entries(latest):
-        names = extra_authors.get(key) or openalex.get(key, {}).get("a")
+        names = extra_authors.get(key) or [r["name"] for r in openalex.get(key, {}).get("authorships", []) if r.get("name")] or openalex.get(key, {}).get("a")
         if names and not get_field(bib, "author") and not get_field(bib, "editor"):
             head, rest = bib.split("\n", 1)
             bib = f"{head}\n    author = {{{' and '.join(names)}}},\n{rest}"
@@ -271,12 +272,12 @@ def build() -> tuple[dict, list[dict]]:
         papers.append(paper)
     papers = fold_versions(papers, versions)
     add_citations(papers, versions, openalex, load_json("extra_citations.json", {}))
-    show = canonical([p["a"] for p in papers])
-    for p in papers:
-        p["a"] = list(dict.fromkeys(show[n] for n in p["a"]))
+    profiles, aliases = resolve(papers, openalex)
     papers.sort(key=lambda p: (-(p["y"] or 0), -(p["mo"] or 0), p["t"].lower()))
 
     meta = {
+        "author_profiles": profiles,
+        "author_aliases": aliases,
         "month": updated,
         "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
         "count": len(papers),

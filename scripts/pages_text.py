@@ -36,7 +36,7 @@ def static_pages(sh, hero, sec, n) -> None:
             '<main class="map-main" id="results"><div class="map-box" id="map-box"><canvas id="map" tabindex="0" aria-label="Map of co-authors. Use the search above for a text answer."></canvas>'
             '<div class="map-tools"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button><button type="button" id="zfit">Fit</button></div>'
             '<div class="map-tip" id="map-tip" hidden></div></div><div class="map-legend" id="map-legend" role="group" aria-label="Main topic"></div>'
-            '<p class="map-note">Color shows the topic a person publishes on most. Papers with more than 40 authors are left out of the lines, because they say little about who works together. People are matched by printed name, so a common name can stand for more than one person, and a connection through it may be wrong.</p></main>',
+            '<p class="map-note">Color shows the topic a person publishes on most. Papers with more than 40 authors are left out of the lines, because they say little about who works together. Names are kept together unless different ORCIDs identify a same-name ambiguity. Unresolved names and incorrect identifiers can still produce wrong connections.</p></main>',
             "map.html", script="map.js", card={"sub": "See who writes with whom, and how two people connect"})
 
     sh.page("list.html", "My reading list | Awesome Bangla NLP", "Papers you saved, ready to share or export as BibTeX.",
@@ -47,8 +47,8 @@ def static_pages(sh, hero, sec, n) -> None:
             script="list.js", index=False)
 
     code = lambda s: f'<pre class="bib">{s}</pre>'
-    files = [("papers.json", "Every paper: title, authors, venue, abstract, links, labels, BibTeX, and the papers it cites (<code>refs</code>)."),
-             ("people.json", "Every person with their paper counts, and every co-author pair."),
+    files = [("papers.json", "Every paper: title, authors (<code>a</code>), parallel profile IDs (<code>ai</code>), venue, abstract, links, labels, BibTeX, and the papers it cites (<code>refs</code>)."),
+             ("people.json", "Every author profile with paper counts, identifiers, legacy aliases and co-author pairs."),
              ("datasets.json", "Bangla datasets on Hugging Face, with task, licence and downloads."),
              ("models.json", "Bangla models on Hugging Face."), ("gaps.json", "The gap map: papers for each topic and angle."), ("stats.json", "Every number on the Stats page.")]
     base = "https://awesomebanglanlp.org/"
@@ -59,7 +59,7 @@ def static_pages(sh, hero, sec, n) -> None:
               "<li><b>Connect.</b> OpenAlex fills in missing authors and says which papers cite which. We add citations found in the reference lists of openly available papers.</li>"
               "<li><b>Publish.</b> The site, the README and every page here are rebuilt from those files.</li></ol>")
         + sec("What can be wrong", "<ul class='steps'><li>Topics and labels come from models, and some are wrong.</li>"
-              "<li>People are matched by printed name. Two people who share a name can end up on one page, and one person with two spellings can have two.</li>"
+              "<li>Names are grouped as before unless two distinct ORCIDs establish a same-name ambiguity. OpenAlex IDs can help assign papers within those ambiguous groups; unresolved authorships are not guessed.</li>"
               "<li>“Cited here” counts only the citations we could find between papers in this list, so the real number can be higher.</li>"
               "<li>A paper that never says Bangla or Bengali in its title or abstract is missing.</li></ul>"
               f"<p>If you spot a mistake, please <a href='{NEW}fix-entry.yml'>tell us</a>. If you would rather not have a page here, use the same form.</p>")

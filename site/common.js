@@ -238,5 +238,20 @@ window.ABN = (() => {
     }).catch(() => {});
   }
 
-  return { group, bindGroups, chips, popular, esc, fold, slug, toast, copy, download, saved, save, badge };
+  // The same display name can belong to multiple author profiles.
+  function identifyPeople(data) {
+    const counts = new Map();
+    for (const n of data.nodes) counts.set(fold(n[0]), (counts.get(fold(n[0])) || 0) + 1);
+    for (const n of data.nodes) {
+      const p = data.profiles?.[n[1]] || {};
+      if (p.unresolved) n._detail = "Unresolved name";
+      else if (p.orcid) n._detail = `ORCID ${p.orcid}`;
+      else if (p.openalex?.length) n._detail = `OpenAlex ${p.openalex.join(", ")}`;
+      else n._detail = "Unresolved name";
+      n._ambiguous = counts.get(fold(n[0])) > 1;
+      const openalex = (p.openalex || []).join(" ");
+      n._f = fold(`${n[0]} ${n._detail} ${openalex}`);
+    }
+  }
+  return { group, bindGroups, chips, popular, esc, fold, slug, identifyPeople, toast, copy, download, saved, save, badge };
 })();

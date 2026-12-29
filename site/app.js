@@ -250,11 +250,11 @@
     }
   }
 
-  function authorLine(a, terms) {
+  function authorLine(a, terms, ids) {
     if (!a.length) return "";
     const shown = a.length > 8 ? a.slice(0, 6) : a;
     const rest = a.length - shown.length;
-    return shown.map((n) => `<a href="author/${encodeURIComponent(ABN.slug(n))}.html">${highlight(n, terms)}</a>`).join(", ")
+    return shown.map((n, i) => `<a href="author/${encodeURIComponent(ids?.[i] || ABN.slug(n))}.html">${highlight(n, terms)}</a>`).join(", ")
       + (rest ? `, and ${rest} more` : "");
   }
 
@@ -287,7 +287,7 @@
     ).join("");
     return `<li class="paper" data-i="${i}">
       <h3 class="paper-title"><a href="paper/${esc(p.k)}.html">${highlight(p.t, terms)}</a>${p.new ? '<span class="badge-new">New this month</span>' : ""}</h3>
-      <p class="paper-authors">${authorLine(p.a, terms)}</p>
+      <p class="paper-authors">${authorLine(p.a, terms, p.ai)}</p>
       <p class="paper-venue">${venue}${p.cited ? ` <a class="paper-cited" href="paper/${esc(p.k)}.html#cited-by">Cited by ${p.cited} here</a>` : ""}</p>
       ${absMatch ? `<p class="snippet">${snippet(p.ab, terms)}</p>` : ""}
       ${tags ? `<div class="tags">${tags}</div>` : ""}
@@ -330,9 +330,9 @@
     els.results.setAttribute("aria-busy", "false");
     els.results.innerHTML = r.list.slice(0, state.shown).map((p) => paperHTML(p, r.terms, p._i)).join("");
     ABN.badge();
-    const left = n - state.shown;
+    const left = Math.max(0, n - state.shown);
     els.more.hidden = left <= 0;
-    els.more.textContent = `Show ${Math.min(PAGE, left)} more of ${left.toLocaleString()}`;
+    els.more.textContent = left ? `Show ${Math.min(PAGE, left)} more of ${left.toLocaleString()}` : "";
     writeHash();
   }
 
