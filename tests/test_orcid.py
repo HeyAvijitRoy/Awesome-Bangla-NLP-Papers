@@ -3,7 +3,9 @@ import copy
 import json
 import re
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -56,6 +58,17 @@ class OrcidTests(unittest.TestCase):
     def test_an_orcid_added_by_hand_still_needs_the_name(self):
         self.assertTrue(oc.belongs(person(["X"], True), record(), {}))
         self.assertFalse(oc.belongs(person(["X"], True), record(("Karim", "Mia")), {}))
+
+    def test_a_claim_is_read_without_waiting_for_the_month(self):
+        c = {"rahim": person(["X"], True), "karim": person(["Y"]), "kept": person(["Z"], True)}
+        old = {"kept": {"orcid": ME}}
+        with patch.object(oc, "candidates", return_value=c), patch.object(oc, "fetch", return_value=record(bio="Hello")) as f, \
+                tempfile.TemporaryDirectory() as d, patch.object(oc, "SITE", Path(d)):
+            (Path(d) / "papers.json").write_text('{"papers": []}')
+            self.assertEqual(oc.add_claims(old), 1)
+        self.assertEqual(f.call_count, 1)
+        self.assertEqual(old["rahim"]["bio"], "Hello")
+        self.assertNotIn("karim", old)
 
     def test_markup_and_bad_links_do_not_get_through(self):
         r = record(bio='Hi <script>alert(1)</script> & "you"', **{"researcher-urls": {"researcher-url": [

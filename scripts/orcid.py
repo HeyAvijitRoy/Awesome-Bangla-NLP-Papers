@@ -206,13 +206,37 @@ def write(people: dict) -> None:
     OUT.write_text('{"source":"Public records from orcid.org, shown with the ORCID of each person","people":{\n' + lines + "\n}}\n", encoding="utf-8")
 
 
+def add_claims(people: dict) -> int:
+    """Read the claimed records that the website does not show yet, so nobody waits for the monthly update."""
+    if not (SITE / "papers.json").exists():
+        return 0
+    data = json.loads((SITE / "papers.json").read_text(encoding="utf-8"))
+    ours = {norm(p["t"]) for p in data["papers"]} | {p["doi"].lower() for p in data["papers"] if p.get("doi")}
+    new = 0
+    for a, c in candidates(data, {}).items():
+        if not c["by_hand"] or people.get(a, {}).get("orcid") == c["orcid"]:
+            continue
+        try:
+            record = fetch(requests.Session(), c["orcid"])
+        except (RuntimeError, ValueError) as e:
+            print(f"::warning::{a}: {e}")
+            continue
+        if record and belongs(c, record, {}):
+            people[a] = {"orcid": c["orcid"], **summary(record, ours)}
+            new += 1
+        else:
+            print(f"::warning::{a}: the ORCID record is not public or has another name")
+    return new
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--reuse", action="store_true", help="use the file that is on the website now")
     if ap.parse_args().reuse:
         old = live()
+        new = add_claims(old)
         write(old)
-        print(f"kept {len(old)} ORCID profiles from the website")
+        print(f"kept {len(old) - new} ORCID profiles from the website, read {new} newly claimed")
         return 0
     data = json.loads((SITE / "papers.json").read_text(encoding="utf-8"))
     metadata = json.loads((BIB_DIR / "openalex.json").read_text(encoding="utf-8"))["papers"]
