@@ -10,7 +10,10 @@ ID_NAMES = {"scopus author id": "Scopus", "researcherid": "Web of Science", "loo
 
 
 def a(url: str, name: str) -> str:
-    return f'<a href="{esc(url)}" rel="noopener">{esc(name)}</a>'
+    # Identifier lookups should not replace the researcher's current page.
+    external = bool(re.match(r"^https?://(?:www\.)?(?:orcid\.org|openalex\.org)(?:[/?#]|$)", url, re.I))
+    attrs = 'target="_blank" rel="noopener noreferrer"' if external else 'rel="noopener"'
+    return f'<a href="{esc(url)}" {attrs}>{esc(name)}</a>'
 
 
 def span(r: dict) -> str:
@@ -71,23 +74,25 @@ def after_papers(o: dict, sec) -> str:
     if o.get("other"):
         lis = "".join(f'<li><span class="cv-t">{a(w["u"], w["t"]) if w.get("u") else esc(w["t"])}</span>'
                       f'<span class="cv-m">{esc(w.get("v", ""))}</span><span class="cv-y">{w.get("y", "")}</span></li>' for w in o["other"])
-        more = f' <a href="https://orcid.org/{o["orcid"]}" rel="noopener">See all {o["works"]:,} works on ORCID</a>.' if o.get("works", 0) > len(o["other"]) else ""
+        more = ""
+        if o.get("works", 0) > len(o["other"]):
+            more = " " + a("https://orcid.org/" + o["orcid"], f"See all {o['works']:,} works on ORCID") + "."
         out += sec("Other research", f'<ul class="cv">{lis}</ul>', f"Work outside this list.{more}")
     return out
 
 
 def side(o: dict) -> str:
     L = [(n, u) for n, u in o.get("links", [])] + [(ID_NAMES.get(t.lower(), t), u) for t, _, u in o.get("ids", [])]
-    seen, lis = set(), ""
+    # The profile's ORCID is shown in the Author identifiers section instead.
+    seen, lis = {"https://orcid.org/" + o["orcid"].lower()}, ""
     for n, u in L:
         k = u.rstrip("/").lower()
         if k not in seen:
             seen.add(k)
             lis += f"<li>{a(u, n)}</li>"
-    lis += f"<li>{a('https://orcid.org/' + o['orcid'], 'ORCID')}</li>"
     n = o.get("reviews", 0)
-    return (f'<h2>Links</h2><ul class="side-l">{lis}</ul>'
-            + (f'<p class="side-p">{n:,} peer review{"" if n == 1 else "s"} recorded on ORCID.</p>' if n else ""))
+    links = f'<h2>Links</h2><ul class="side-l">{lis}</ul>' if lis else ""
+    return links + (f'<p class="side-p">{n:,} peer review{"" if n == 1 else "s"} recorded on ORCID.</p>' if n else "")
 
 
 def person_ld(o: dict) -> dict:
