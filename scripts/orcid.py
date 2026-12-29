@@ -220,7 +220,7 @@ def restore_cache() -> None:
     try:
         data = json.loads((SITE / "papers.json").read_text(encoding="utf-8"))
         write(current_cache(candidates(data, {})))
-    except (OSError, requests.RequestException, RuntimeError, ValueError, KeyError, TypeError):
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError):
         write({})
 
 
@@ -292,6 +292,6 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (OSError, requests.RequestException, RuntimeError, ValueError, KeyError, TypeError) as e:
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as e:
         print(f"::warning::ORCID profiles were not updated: {e}")
         restore_cache()
