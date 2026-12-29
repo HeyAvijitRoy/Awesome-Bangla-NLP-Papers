@@ -79,6 +79,16 @@ class AuthorIdentifiersTests(unittest.TestCase):
         self.assertIn("Author identifiers", markup)
         self.assert_new_tab(markup, ORCID_URL)
 
+    def test_review_count_wording_is_preserved(self):
+        for count, expected in (
+            (0, ""),
+            (1, '<p class="side-p">1 peer review recorded on ORCID.</p>'),
+            (2, '<p class="side-p">2 peer reviews recorded on ORCID.</p>'),
+            (1000, '<p class="side-p">1,000 peer reviews recorded on ORCID.</p>'),
+        ):
+            with self.subTest(count=count):
+                self.assertEqual(orcid_view.side({"orcid": ORCID, "reviews": count}), expected)
+
     def test_no_identifiers_has_no_empty_section(self):
         self.assertNotIn("Author identifiers", self.sidebar({}))
 

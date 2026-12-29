@@ -339,7 +339,7 @@ def person_sidebar(ps, coauthors, names, profile, name, path, o=None):
     if o or profile.get("orcid"):
         i = o["orcid"] if o else profile["orcid"]
         label = "ORCID" if o else "ORCID (via OpenAlex)"
-        identifiers.append(f'<li>{label}: {ov.a("https://orcid.org/" + i, i)}</li>')
+        identifiers.append(f'<li>{label}: {ov.a(ov.ORCID_BASE_URL + i, i)}</li>')
     if profile.get("openalex"):
         links = ", ".join(ov.a("https://openalex.org/" + i, i) for i in profile["openalex"])
         identifiers.append(f"<li>OpenAlex: {links}</li>")
@@ -347,7 +347,7 @@ def person_sidebar(ps, coauthors, names, profile, name, path, o=None):
         side += '<h2>Author identifiers</h2><ul class="side-l">' + "".join(identifiers) + "</ul>"
     if o:
         side += ('<p class="pg-fix">The biography, positions and links come from this person’s public '
-                 f'{ov.a("https://orcid.org/" + o["orcid"], "ORCID record")}. Is this you? Change it there and this page follows next month.</p>')
+                 f'{ov.a(ov.ORCID_BASE_URL + o["orcid"], "ORCID record")}. Is this you? Change it there and this page follows next month.</p>')
     else:
         side += (f'<p class="pg-fix">Is this you? Your ORCID biography, positions and links can be shown here. '
                  f'<a href="{esc(fix_url("person", name, path))}">Send us your ORCID</a></p>')

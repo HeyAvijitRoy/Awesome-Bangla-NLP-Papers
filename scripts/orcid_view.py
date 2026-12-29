@@ -6,6 +6,7 @@ import re
 
 esc = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 SHORT = 420
+ORCID_BASE_URL = "https://orcid.org/"
 ID_NAMES = {"scopus author id": "Scopus", "researcherid": "Web of Science", "loop profile": "Loop", "scopus": "Scopus"}
 
 
@@ -76,7 +77,7 @@ def after_papers(o: dict, sec) -> str:
                       f'<span class="cv-m">{esc(w.get("v", ""))}</span><span class="cv-y">{w.get("y", "")}</span></li>' for w in o["other"])
         more = ""
         if o.get("works", 0) > len(o["other"]):
-            more = " " + a("https://orcid.org/" + o["orcid"], f"See all {o['works']:,} works on ORCID") + "."
+            more = " " + a(ORCID_BASE_URL + o["orcid"], f"See all {o['works']:,} works on ORCID") + "."
         out += sec("Other research", f'<ul class="cv">{lis}</ul>', f"Work outside this list.{more}")
     return out
 
@@ -84,7 +85,7 @@ def after_papers(o: dict, sec) -> str:
 def side(o: dict) -> str:
     L = [(n, u) for n, u in o.get("links", [])] + [(ID_NAMES.get(t.lower(), t), u) for t, _, u in o.get("ids", [])]
     # The profile's ORCID is shown in the Author identifiers section instead.
-    seen, lis = {"https://orcid.org/" + o["orcid"].lower()}, ""
+    seen, lis = {ORCID_BASE_URL + o["orcid"].lower()}, ""
     for n, u in L:
         k = u.rstrip("/").lower()
         if k not in seen:
@@ -92,7 +93,10 @@ def side(o: dict) -> str:
             lis += f"<li>{a(u, n)}</li>"
     n = o.get("reviews", 0)
     links = f'<h2>Links</h2><ul class="side-l">{lis}</ul>' if lis else ""
-    return links + (f'<p class="side-p">{n:,} peer review{"" if n == 1 else "s"} recorded on ORCID.</p>' if n else "")
+    if n:
+        suffix = "" if n == 1 else "s"
+        links += f'<p class="side-p">{n:,} peer review{suffix} recorded on ORCID.</p>'
+    return links
 
 
 def person_ld(o: dict) -> dict:
@@ -106,8 +110,8 @@ def person_ld(o: dict) -> dict:
         "alumniOf": [{**org(x), "@type": "EducationalOrganization"} for x in {x["org"]: x for x in o.get("study", [])}.values()],
         "award": [", ".join(x for x in (w.get("role") or w.get("dept"), w["org"], str(w.get("from") or "")) if x) for w in o.get("awards", [])],
         "memberOf": [org(x) for x in {x["org"]: x for x in o.get("member", [])}.values()],
-        "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": o["orcid"], "url": "https://orcid.org/" + o["orcid"]},
-        "sameAs": list(dict.fromkeys(["https://orcid.org/" + o["orcid"]] + [u for _, u in o.get("links", [])] + [u for _, _, u in o.get("ids", [])])),
+        "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": o["orcid"], "url": ORCID_BASE_URL + o["orcid"]},
+        "sameAs": list(dict.fromkeys([ORCID_BASE_URL + o["orcid"]] + [u for _, u in o.get("links", [])] + [u for _, _, u in o.get("ids", [])])),
     }
     return {k: v for k, v in out.items() if v}
 
